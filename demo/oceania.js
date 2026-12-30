@@ -9,7 +9,7 @@ export const oceaniaExamples = [
     { name: 'North Terrace' },
     { name: 'Victoria Square', name2: 'Tarntanyangga' },
   ]],
-  ['auckland', 'Auckland', [{ name: 'Queen Street' }, { name: 'Karangahape Road', arrow: 'right' }]],
+  ['auckland', 'Auckland', [{ name: 'Queen Street', arrow: 'both' }, { name: 'Karangahape Road', arrow: 'right' }, { name: 'Quay St', arrow: 'left', range: { from: 173, to: 1 } }]],
   ['christchurch', 'Christchurch', [{ name: 'Colombo Street' }, { name: 'Bealey Avenue', arrow: 'left' }]],
   ['hamilton-nz', 'Hamilton, NZ', [{ name: 'Victoria Street' }, { name: 'Grey Street', arrow: 'right' }]],
   ['tauranga', 'Tauranga', [{ name: 'Devonport Road' }, { name: 'The Strand', arrow: 'left' }]],

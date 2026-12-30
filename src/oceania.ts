@@ -1,6 +1,7 @@
 import { arrow } from './america.js'
-import { center, frame, plate, put, rect, type Drawing } from './drawing.js'
+import { center, frame, path, plate, put, rect, type Drawing } from './drawing.js'
 import { label } from './fonts.js'
+import { gothic } from './gothic.js'
 import type { Sign } from './names.js'
 
 const types = new Map([
@@ -73,14 +74,87 @@ function adelaide({ name, name2 }: Sign) {
   return d
 }
 
-// Auckland Transport drawing 1009 uses a top-aligned, mixed-case classifier.
 // Other profiles use the same blade construction with local proportions.
 const blades = {
-  auckland: { height: 225, cap: 125, type: 60, face: 'Barlow Condensed', blue: '#00449a', tracking: .035, top: true },
   christchurch: { height: 250, cap: 150, type: 82, face: 'Overpass', blue: '#003a80', tracking: .01, top: false },
   'hamilton-nz': { height: 200, cap: 100, type: 62, face: 'Overpass', blue: '#00509c', tracking: .025, top: false },
   tauranga: { height: 200, cap: 112, type: 58, face: 'Archivo Narrow', blue: '#00428a', tracking: .035, top: true },
 } as const
+
+// Based on https://rtl.co.nz/product/cs143-206/street-name-blades-auckland-council-acc
+// Post-super city street signs, though in practice they are lighter than the picture
+function auckland(sign: Sign) {
+  const name = splitStreet(sign.name).join(' ').trim()
+  const main = label(name,'Overpass',40)
+  let from!: ReturnType<typeof gothic>, to!: ReturnType<typeof gothic>;
+    
+  let left = sign.arrow == "left" || sign.arrow == "both" ? 20 : 0
+  let right = sign.arrow == "right" || sign.arrow == "both" ? 20 : 0
+  let range_x!: number
+  
+  if (sign.range) {
+    let signFrom = (sign.range.from || "").toString()
+    let signTo = (sign.range.to || "").toString()
+    
+    from = gothic(signFrom,12.5,1,.15,.20)
+    to = gothic(signTo,12.5,1,.15,.20)
+    const rangeOffset = (Math.max(signFrom.length, signTo.length) * 3) + 25
+
+    if (left) {
+      left += rangeOffset
+      range_x = rangeOffset + 25
+    }
+    else if (right) {
+      right += rangeOffset
+      range_x = main.width + rangeOffset + 25
+    }
+  }
+  
+  const width = main.width + 60 + left + right
+  let center = width / 2
+  if (right) center -= right / 2
+  if (left) center += left / 2
+
+  const d = plate(width,72,.23,'#2E6CCE',0)
+  put(d,main,center,54,'#fff','center')
+  
+  if (sign.range) {
+    put(d,from,range_x,25,'#fff','center')
+    path(d,'M46.5,4.944L24.561,15.056L3.5,4.944','#fff',4,range_x - 7,33,0.3)
+    put(d,to,range_x,58,'#fff','center')
+  }
+  
+  if (left) path(d,'M15.11,3L5,24.06L15.11,46L16.66,46L6.55,24.061L16.667,3L15.11,3Z','#fff',6,5,7,1.2);
+  if (right) path(d,'M6.55,3L16.66,24.061L6.5,46L5,46L15.11,24.061L5,3L6.5,3Z','#fff',6,d.width - 30,7,1.2)
+
+  return d
+}
+
+// https://rtl.co.nz/product/cs23-200/street-name-blades-wellington-city-council-wcc
+function wellington(sign: Sign) {
+  const name = splitStreet(sign.name).join(' ').trim().toUpperCase()
+  const main = gothic(name,42,.9,.135,.1)
+
+  let left = sign.arrow == "left" || sign.arrow == "both" ? 35 : 0
+  let right = sign.arrow == "right" || sign.arrow == "both" ? 35 : 0
+    
+  const width = left + main.width + 60 + right;
+
+  let center = width / 2
+  if (right) center -= right / 2
+  if (left) center += left / 2
+  
+  const d = plate(width,72,.23,'#fff',0)
+  
+  frame(d,6,'#377E46',4,6)
+  put(d,main,center,57,'#377E46','center')
+  
+  if (left) path(d,'M9 20 L0 10 L9 0 Z','#377E46',10,20,25);
+  if (right) path(d,'M0 0 L9 10 L0 20 Z','#377E46',10,d.width - 30,25)
+
+  return d
+}
+
 
 function nzBlade(city: keyof typeof blades, { name, arrow: direction }: Sign) {
   const { height, cap, type, face, blue, tracking, top } = blades[city]
@@ -100,8 +174,7 @@ function nzBlade(city: keyof typeof blades, { name, arrow: direction }: Sign) {
 }
 
 export const oceania = {
-  melbourne, brisbane, perth, adelaide,
-  auckland: sign => nzBlade('auckland',sign),
+  melbourne, brisbane, perth, adelaide,  wellington, auckland,
   christchurch: sign => nzBlade('christchurch',sign),
   'hamilton-nz': sign => nzBlade('hamilton-nz',sign),
   tauranga: sign => nzBlade('tauranga',sign),

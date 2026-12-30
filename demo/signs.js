@@ -294,7 +294,7 @@ export const examples = [
     { name: 'Bathurst Street', block: '350 - 600' },
     { name: 'Foss Street' },
   ]],
-  ['wellington', 'Wellington', [{ name: 'Te Ara Tupua', name2: 'Wellington' }, { name: 'Cuba Street' }]],
+  ['wellington', 'Wellington', [{ name: 'Te Ara Tupua'}, { name: 'Cuba Street' }]],
   ['bogota', 'Bogotá', [{ name: 'Calle 13', name2: 'Avenida Jiménez' }]],
   ['lima', 'Lima · Historic centre', [{ name: 'Calle de Espaderos' }]],
   ['luanda', 'Luanda · Cazenga', [{ name: 'Rua de Cassange' }]],
