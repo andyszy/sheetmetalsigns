@@ -225,6 +225,31 @@ not agency endorsements or exact reproductions.
 | `tokyo-metro`, `toei` | Device Japanese Gothic faces, including Noto Sans JP. |
 | `stockholm`, `prague` | Overpass 600 instead of [SL Gothic](https://www.red-dot.org/project/sl-stockholm-public-transport-25816/) and [Metron](https://luc.devroye.org/fonts-48695.html). |
 
+### Chicago platform names
+
+```js
+import { drawChicagoPlatform } from 'sheetmetalsigns'
+
+drawChicagoPlatform(ctx, 'Morgan', ['Green', 'Pink'], 768, 96)
+```
+
+This draws a horizontal platform nameplate, not an entrance sign or the
+`chicago` street blade. Pass the display name and the lines **serving that
+platform**, top to bottom, not connecting lines. Use Red, Blue, Brown, Green,
+Orange, Purple, Pink or Yellow (case-insensitive). Repeated lines appear once;
+`[]` leaves the ends gray. Unknown colors throw. Long names shrink without
+stretching or abbreviating. The local Chicago transit font stack needs no download.
+
+The solid and divided end tabs follow the installations at
+[43rd](https://commons.wikimedia.org/wiki/File:43rd_Street_CTA_Station.jpg)
+(Zol87, CC BY-SA 2.0) and
+[Morgan](https://commons.wikimedia.org/wiki/File:Morgan_station_platform_-_Chicago,_IL_-_April_2023.jpg)
+(AlphaBeta135, CC BY 4.0). The route colors and Sign Grey use the screen hex
+column of [CTA's branding guide](https://www.transitchicago.com/developers/branding/#branding).
+An 8:1 face (about 2.4 × 0.30 m in a scene), tab widths and type size are
+visual estimates, not installation specifications. This simplified illustration
+omits grid coordinates, wayfinding panels and logos. No photographs are included.
+
 ## Inputs and geometry
 
 `styleFor({ city, country, lat, lon })` returns a style ID or `undefined`.
