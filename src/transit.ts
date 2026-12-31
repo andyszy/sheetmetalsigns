@@ -22,8 +22,10 @@ const preferred: Partial<Record<TransitSystem, string>> = {
 
 export function transitFont(system: TransitSystem, text: string): { family: string; weight: number; fonts: Font[] } {
   switch (system) {
-    case 'nyc': case 'bart': case 'chicago': case 'caltrain':
+    case 'nyc': case 'bart': case 'chicago':
       return { family: helvetica, weight: 700, fonts: [] }
+    case 'caltrain':
+      return { family: '"Helvetica Neue", "Helvetica Neue LT Std 65 Medium", Helvetica, Arial, sans-serif', weight: 500, fonts: [] }
     case 'sao-paulo':
       return { family: `"Frutiger", ${helvetica}`, weight: 700, fonts: [] }
     case 'washington':

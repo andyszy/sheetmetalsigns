@@ -12,7 +12,7 @@ export type StationBoard = {
   code?: string
   /** Platform line color, #RRGGBB. */
   lineColor?: string
-  /** Chicago line names, NYC route symbols or MTR labels, in platform display order. */
+  /** Chicago line names, NYC symbols (6X, 7X and FX for diamonds) or MTR labels, in platform display order. */
   lines?: readonly string[]
 }
 
@@ -48,7 +48,7 @@ const faces: Record<Exclude<TransitSystem, 'chicago'>, Face> = {
   washington: { ratio: 11, background: '#3c302e', ink: '#fff', height: 77 },
   'la-metro': { ratio: 8, background: '#101010', ink: '#fff', left: true, height: 57 },
   warsaw: { ratio: 8, background: '#fff', ink: '#181818', height: 49 },
-  caltrain: { ratio: 5, background: '#a12532', ink: '#fff', caps: true, height: 53 },
+  caltrain: { ratio: 3.6, background: '#fff', ink: '#171717' },
 }
 
 /** Suggested width / height of a horizontal name panel, not mounting dimensions. */
@@ -64,7 +64,7 @@ function labels(system: TransitSystem, sign: StationBoard) {
   if (system === 'chicago') return { name: sign.name, second: '', third: '', code: '' }
   if (!faces[system]) throw new RangeError(`Unknown transit system: ${system}`)
   const name = faces[system].caps ? sign.name.toUpperCase() : sign.name
-  const single = system === 'tube' || system === 'prague' || system === 'nyc'
+  const single = system === 'tube' || system === 'prague' || system === 'nyc' || system === 'caltrain'
   const code = ['seoul','tokyo-metro','toei','jr-east','mrt','bangkok'].includes(system) ? sign.code?.trim() : ''
   return {
     name: name.normalize('NFC'),
@@ -90,6 +90,9 @@ const newYorkRoutes: Record<string,string> = {
 function platformLines(sign: StationBoard) {
   return [...new Set(sign.lines?.map(s => s.trim()).filter(Boolean))]
 }
+
+// SD-3310, detail 1: these six stations use the smaller Type 2 lettering on the same blank.
+const caltrainType2 = /^(?:Mountain View|California Ave(?:nue|\.)?|Redwood City|Hayward Park|(?:(?:S\.?|South) )?San Francisco)$/i
 
 // Seoul Open Data OA-121 external codes, not the operator's internal station IDs.
 const seoulLine2 = /^(?:20[1-9]|2[1-3]\d|24[0-3]|(?:211|234)-[1-4])$/
@@ -184,6 +187,19 @@ export function drawStationBoard(ctx: CanvasRenderingContext2D, system: TransitS
     ctx.textBaseline = 'alphabetic'
     ctx.textAlign = 'left'
     ctx.wordSpacing = '0px'
+    if (system === 'caltrain') {
+      // ID-1 is a 36 x 10 inch white aluminum plate with 1 1/2 inch corners and two 5/8 inch holes.
+      const unit = Math.min(1,w/36)
+      for (const [inset,color] of [[0,field],[5*unit,ink],[11*unit,field]] as const) {
+        const panel = new Path2D()
+        panel.roundRect(inset,inset,w-2*inset,100-2*inset,15*unit-inset)
+        ctx.fillStyle = color
+        ctx.fill(panel)
+      }
+      for (const y of [15,85]) disc(ink,w/2,y,6.25*unit)
+      text(name,pad,50,room,caltrainType2.test(name) ? 32 : 43)
+      return
+    }
     rect(field,0,0,w,100)
     switch (system) {
       case 'tokyo-metro': case 'toei': {
@@ -281,12 +297,25 @@ export function drawStationBoard(ctx: CanvasRenderingContext2D, system: TransitS
         if (line && !routes.length) rect(line,w-pad*.55,9,pad*.55,91)
         text(name,pad,54,room-reserved,68,ink,-.025,true)
         for (const [i,route] of routes.entries()) {
-          const key = route.length === 1 && Object.keys(newYorkRoutes).find(group => group.includes(route.toUpperCase()))
+          const express = /^[67F]X$/.test(route)
+          const symbol = express ? route[0] : route
+          const key = symbol.length === 1 && Object.keys(newYorkRoutes).find(group => group.includes(symbol.toUpperCase()))
           const color = line ?? (key ? newYorkRoutes[key] : neutral)
           const x = w-pad-reserved+(i+.55)*step
-          disc(color,x,54,step*.88)
+          if (express) {
+            const r = step*.47
+            const diamond = new Path2D()
+            diamond.moveTo(x,54-r)
+            diamond.lineTo(x+r,54)
+            diamond.lineTo(x,54+r)
+            diamond.lineTo(x-r,54)
+            diamond.closePath()
+            ctx.fillStyle = color
+            ctx.fill(diamond)
+          } else disc(color,x,54,step*.88)
           const foreground = line ? contrastingInk(line) : key === 'NQRW' ? '#111' : ink
-          text(route,x-step*.31,54,step*.62,step*.53,foreground)
+          const size = express ? step*.42 : step*.62
+          text(symbol,x-size/2,54,size,express ? size : step*.53,foreground)
         }
         return
       }

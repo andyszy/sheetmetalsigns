@@ -4,14 +4,21 @@ import { drawStationBoard, stationBoardFonts, stationBoardRatio, transitFont } f
 afterEach(() => vi.unstubAllGlobals())
 
 function render(system, sign, width = stationBoardRatio(system)*100) {
-  const text = [], panels = [], discs = []
+  const text = [], panels = [], discs = [], diamonds = []
   vi.stubGlobal('Path2D',class {
     arc(x,y,r) { Object.assign(this,{x,y,r}) }
+    roundRect(x,y,w,h,radius) { Object.assign(this,{x,y,w,h,radius}) }
+    moveTo(x,y) { this.points = [[x,y]] }
+    lineTo(x,y) { this.points.push([x,y]) }
+    closePath() {}
   })
   const ctx = {
     save() {}, restore: vi.fn(), scale() {},
     fillRect(x,y,w,h) { panels.push({ x,y,w,h,color: this.fillStyle }) },
-    fill(path) { discs.push({ ...path,color: this.fillStyle }) },
+    fill(path) {
+      const shapes = path.points ? diamonds : path.radius ? panels : discs
+      shapes.push({ ...path,color: this.fillStyle })
+    },
     measureText(value) {
       const size = parseFloat(this.font.split(' ')[1])
       const width = value.length*(size*.6+parseFloat(this.letterSpacing))
@@ -27,8 +34,24 @@ function render(system, sign, width = stationBoardRatio(system)*100) {
   }
   drawStationBoard(ctx,system,sign,width,100)
   expect(ctx.restore).toHaveBeenCalledOnce()
-  return { text, panels, discs, label: value => text.find(label => label.value === value) }
+  return { text, panels, discs, diamonds, label: value => text.find(label => label.value === value) }
 }
+
+it('draws the San Carlos ID-1 light-pole sign, not the legacy all-caps fence panel', () => {
+  const { panels, discs, label } = render('caltrain',{name:'San Carlos'})
+  const name = label('San Carlos')
+  const [plate, border, face] = panels
+  expect(plate.w/plate.h).toBeCloseTo(36/10)
+  expect(plate.radius/plate.h).toBeCloseTo(1.5/10)
+  expect(face.color).toBe('#fff')
+  expect(name.color).toBe(border.color)
+  expect(name.font).toMatch(/^500 .*"Helvetica Neue"/)
+  expect((name.left+name.right)/2).toBeCloseTo(plate.w/2)
+  expect(discs[0].y+discs[0].r).toBeLessThan(name.top)
+  expect(discs[1].y-discs[1].r).toBeGreaterThan(name.bottom)
+  const type2 = render('caltrain',{name:'Hayward Park'}).text[0]
+  expect(type2.bottom-type2.top).toBeLessThan(name.bottom-name.top)
+})
 
 it('keeps NYC platform bullets separate from long names and omits unsupplied routes', () => {
   const name = '34 St-Herald Sq'
@@ -40,6 +63,20 @@ it('keeps NYC platform bullets separate from long names and omits unsupplied rou
   expect(label(name).font).toContain('Helvetica')
   expect(render('nyc',{name}).discs).toEqual([])
   expect(render('nyc',{name,lines:['B','Q']}).discs.map(d => d.color)).toEqual(['#eb6800','#f6bc26'])
+})
+
+it.each(['6','7','F'])('distinguishes the %s diamond from the circular route on the same platform', route => {
+  const { discs, diamonds, text } = render('nyc',{name:'Station',lines:[route,route+'X',route+'X']})
+  expect(text.map(t => t.value)).toEqual(['Station',route,route])
+  expect(discs).toHaveLength(1)
+  expect(diamonds).toHaveLength(1)
+  expect(diamonds[0].color).toBe(discs[0].color)
+  const [top,right,bottom,left] = diamonds[0].points
+  expect(top[0]).toBe(bottom[0])
+  expect(right[1]).toBe(left[1])
+  expect(top[1]).toBeLessThan(text[2].top)
+  expect(left[0]).toBeGreaterThan(discs[0].x+discs[0].r)
+  expect(text[2].right).toBeLessThan(right[0])
 })
 
 it('stacks MTR Song-style Chinese over English without inferring a line at an interchange', () => {

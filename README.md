@@ -216,7 +216,8 @@ not agency endorsements or exact reproductions.
 
 | System IDs | Type choice |
 | --- | --- |
-| `nyc`, `bart`, `chicago`, `caltrain` | Local Helvetica first, then Helvetica Neue, Arial and sans-serif. See [Paul Shaw on the New York subway](https://mitpress.mit.edu/9780262015486/helvetica-and-the-new-york-city-subway-system/). |
+| `nyc`, `bart`, `chicago` | Local Helvetica first, then Helvetica Neue, Arial and sans-serif. See [Paul Shaw on the New York subway](https://mitpress.mit.edu/9780262015486/helvetica-and-the-new-york-city-subway-system/). |
+| `caltrain` | Local Helvetica Neue 65 Medium (CSS 500), then Helvetica, Arial and sans-serif. [SD-3300, note 6](https://www.caltrain.com/media/36344/download?inline#page=19) specifies mixed case; [§10 14 55, 2.04](https://www.caltrain.com/media/36351/download?inline#page=139) specifies normal spacing. |
 | `sao-paulo` | [Frutiger for signage](https://www.metro.sp.gov.br/wp-content/uploads/2026/08/web_Guia-Rapido_REV-2.pdf), then the Helvetica stack. |
 | `washington` | Local [Helvetica Now Medium](https://www.wmata.com/initiatives/plans-and-projects/wayfinding/wayfinding-faq.html), then the Helvetica stack. |
 | `tube` | Local Johnston100 or New Johnston, then Daikonic Transit Sans 600. London street plates retain Archivo Narrow. |
@@ -234,6 +235,10 @@ keep their licenses and notices with them. An installed font must cover
 unbundled scripts and uncommon Hangul syllables.
 
 ### Station nameboards
+
+Open [the Canvas gallery](demo/stations.html) at `/demo/stations.html` with
+`npm run demo` to compare the station layouts, including both Caltrain sizes
+and the New York express symbols.
 
 ```js
 import { drawStationBoard, stationBoardFonts, stationBoardRatio } from 'sheetmetalsigns'
@@ -264,12 +269,14 @@ the operator and platform explicitly: **do not combine transfers**. Omit
 unknown fields. No station lookup, romanization or translation is performed.
 
 - `nyc`: supply `lines: ['N', 'Q', 'R', 'W']` for ordered route circles.
-  Single-character routes use the [MTA HEX column](https://www.mta.info/document/168976)
+  `6X`, `7X` and `FX` request [diamond variants](https://commons.wikimedia.org/wiki/Category:New_York_City_Subway_bullets):
+  `['7', '7X']` shows a circled 7 and a diamond 7, not the letter X.
+  Both shapes use the [MTA HEX column](https://www.mta.info/document/168976)
   (dark letters on yellow); unrecognized labels are neutral. `lineColor`
-  overrides all supplied circles, or marks the right edge if no labels are given.
+  overrides all supplied markers, or marks the right edge if no labels are given.
 - `mtr`: Chinese `name`, English `name2`. For a particular platform, optional
   `lineColor` marks the left edge and `lines` adds literal short labels on the
-  right. These and the NYC route circles are optional illustration overlays,
+  right. These and the NYC route markers are optional illustration overlays,
   not claims that each photographed nameboard carries service information.
   Without either field both systems draw plain names. Repeated labels appear once.
 - `tokyo-metro`, `toei`, `jr-east`: Japanese `name`, Latin `name2`, kana
@@ -285,7 +292,7 @@ unknown fields. No station lookup, romanization or translation is performed.
   Korean and Singapore codes, the Toei/JR East/Seoul bands, London,
   Stockholm and Warsaw stripes, Prague square or Mexico City field. Missing
   colors leave accents off or neutral unless noted above. Unused fields are
-  ignored. `nyc`, `tube`, `prague` and `chicago` have a single name row.
+  ignored. `nyc`, `tube`, `prague`, `caltrain` and `chicago` have a single name row.
 
 #### Layout references
 
@@ -310,7 +317,7 @@ direction arrows are included. Photo credits below refer to the linked files.
 | `bart` | [16th St Mission](https://commons.wikimedia.org/wiki/File:BART_16th_Street_Mission_platform_January_2026_2.jpg) (4300streetcar, CC BY 4.0): black on the white hanging panel, not the dark wall strip. |
 | `muni` | [Castro](https://commons.wikimedia.org/wiki/File:Old_and_new_signs_at_Castro_station,_October_2019.JPG) (Pi.1415926535, CC BY-SA 3.0): newer light-on-dark mixed case rather than the orange original. |
 | `vta` | [Whisman](https://commons.wikimedia.org/wiki/File:Whisman_VTA_station_sign_1071.JPG) (Pedro Xing, CC0): uppercase identifier adapted from a station pylon, not a verified horizontal platform standard. |
-| `caltrain` | [San Carlos](https://commons.wikimedia.org/wiki/File:San_Carlos_Caltrain_station_sign.jpg) (Hydrogen Iodide, GFDL): legacy white capitals on red; not every [station identification variant](https://www.caltrain.com/engineering-standards). |
+| `caltrain` | [SD-3310, detail 1](https://www.caltrain.com/media/36344/download?inline#page=21) (fifth edition, January 2026): ID-1 light-pole identifier, black on white aluminum, 36 × 10 inches (3.6:1), 1½-inch corners, two ⅝-inch mounting holes. See below for the two type sizes. |
 | `la-metro` | [Historic Broadway](https://commons.wikimedia.org/wiki/File:Historic_Broadway_Station_Platform.jpg) (DJTechYT, CC BY-SA 4.0): white-on-black platform fascia. |
 | `skyline` | [HART station names and locations](https://honolulutransit.org/about/stations/) and [Kahauiki](https://commons.wikimedia.org/wiki/File:Skyline_Kahauiki_Station_platform_2025-11-24.jpg) (Musashi1600, CC BY 4.0): estimated two-level treatment using the dark blue sign palette. |
 | `stockholm` | [T-Centralen](https://commons.wikimedia.org/wiki/File:Stationskylt_f%C3%B6r_gr%C3%B6na_linjen,_s%C3%B6derg%C3%A5ende_t%C3%A5g,_T-Centralen,_20230226.jpg) (AleWi, CC BY-SA 4.0): mixed case below a line strip, destination row omitted. |
@@ -318,6 +325,19 @@ direction arrows are included. Photo credits below refer to the linked files.
 | `warsaw` | [Rondo ONZ](https://commons.wikimedia.org/wiki/File:C10_Rondo_ONZ_-_peron,_Dzie%C5%84_Otwarty_Metra,_2014-11-09.jpg) (Muri, CC BY-SA 4.0): small M2 identification strip, not the large Fangor artwork. |
 | `sao-paulo` | [Armênia](https://commons.wikimedia.org/wiki/File:Arm%C3%AAnia_%E2%80%A2_Metr%C3%B4_Linha_1_de_S%C3%A3o_Paulo_%E2%80%A2_Placa_com_nome.jpg) (Geogast, CC BY 4.0): dark mixed case on white. |
 | `mexico-city` | [Eugenia](https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_Metro_Eugenia_L%C3%ADnea_3_06.jpg) (ProtoplasmaKid, CC BY-SA 4.0): tracked capitals on a line-colored field, with ink adjusted for contrast. |
+
+**Caltrain.** Use `name: 'San Carlos'`, not all caps. It takes Type 1.
+The same blank uses smaller Type 2 lettering for Mountain View, California
+Ave, Redwood City, Hayward Park, S. San Francisco and San Francisco. The
+illustration estimates the inset, hole positions and ink heights (43% and
+32% of the panel) from the two examples. It does not model distance-based
+enlargement. The [design criteria, chapter 3, p. 3-30](https://www.caltrain.com/media/36353/download?inline)
+separate station identifiers on light poles from shelter logos and directional
+signs. The [2007 red San Carlos board](https://commons.wikimedia.org/wiki/File:San_Carlos_Caltrain_station_sign.jpg)
+(Hydrogen Iodide, GFDL) is a different installation. The
+[2025 platform photo](https://commons.wikimedia.org/wiki/File:Two_trains_at_San_Carlos_station,_August_2025.jpg)
+(Pi.1415926535, CC BY-SA 4.0) doesn't establish which plates are installed
+today. This face represents the published standard, not a site survey.
 
 ### Chicago platform names
 
