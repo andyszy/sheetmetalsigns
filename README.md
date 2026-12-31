@@ -216,14 +216,22 @@ not agency endorsements or exact reproductions.
 
 | System IDs | Type choice |
 | --- | --- |
-| `nyc`, `bart`, `chicago`, `sao-paulo` | Local Helvetica first, then Helvetica Neue, Arial and sans-serif. No Helvetica files are distributed. |
+| `nyc`, `bart`, `chicago`, `caltrain` | Local Helvetica first, then Helvetica Neue, Arial and sans-serif. See [Paul Shaw on the New York subway](https://mitpress.mit.edu/9780262015486/helvetica-and-the-new-york-city-subway-system/). |
+| `sao-paulo` | [Frutiger for signage](https://www.metro.sp.gov.br/wp-content/uploads/2026/08/web_Guia-Rapido_REV-2.pdf), then the Helvetica stack. |
 | `washington` | Local [Helvetica Now Medium](https://www.wmata.com/initiatives/plans-and-projects/wayfinding/wayfinding-faq.html), then the Helvetica stack. |
-| `tube` | Daikonic Transit Sans 600, not Johnston. London street plates retain Archivo Narrow. |
-| `metro`, `mrt` | Barlow Condensed for Paris and Singapore, in place of Parisine and [Stroudley](https://jooferj.github.io/resources/tsm/LTA%20Transit%20Signage%20Manual%20Volume%201.pdf). Singapore adds device Chinese and Tamil. |
-| `muni`, `vta`, `skyline`, `mexico-city`, `bangkok` | [Barlow](https://github.com/jpt/barlow) 600, including Hawaiian ʻokina and kahakō. Thai uses device Noto Sans Thai when installed. Barlow is not the Bay Area's [FF Transit](https://mtc.ca.gov/sites/default/files/documents/2026-02/RegionalNetworkIdentityDesignGuide260217.pdf). |
-| `mtr` | Local Source Sans 3, plus MetroSong TC for Han text only (4 MB). |
-| `tokyo-metro`, `toei` | Device Japanese Gothic faces, including Noto Sans JP. |
-| `stockholm`, `prague` | Overpass 600 instead of [SL Gothic](https://www.red-dot.org/project/sl-stockholm-public-transport-25816/) and [Metron](https://luc.devroye.org/fonts-48695.html). |
+| `tube` | Local Johnston100 or New Johnston, then Daikonic Transit Sans 600. London street plates retain Archivo Narrow. |
+| `metro`, `mrt` | Local [Parisine](https://www.ratp.fr/decouvrir/patrimoine/la-typographie-du-metro) for Paris, [Stroudley](https://jooferj.github.io/resources/tsm/LTA%20Transit%20Signage%20Manual%20Volume%201.pdf) for Singapore, then Barlow Condensed 600. Singapore adds device Chinese and Tamil. |
+| `muni`, `vta`, `skyline`, `mexico-city`, `bangkok` | [Barlow](https://github.com/jpt/barlow) 600, including Hawaiian ʻokina and kahakō. Muni and VTA first try the regional guide's [FF Transit](https://mtc.ca.gov/sites/default/files/documents/2026-02/RegionalNetworkIdentityDesignGuide260217.pdf), not necessarily the face in older installations. Thai uses device fonts. |
+| `mtr` | Local Helvetica, Helvetica Neue or Source Sans 3; MetroSong TC for Han text only (4 MB), then device Chinese. This is an open alternative, **not** the [MTR-owned Song-style face](https://www.mtr.com.hk/en/corporate/publications/mtr-typeface-design.html). |
+| `tokyo-metro`, `toei`, `jr-east` | Device Japanese Gothic faces including Hiragino Sans and Noto Sans JP; the Helvetica stack for separate Latin runs. |
+| `seoul` | Local [Seoul Namsan](https://english.seoul.go.kr/seoul-views/seoul-symbols/5-fonts/), then the Gothic A1 700 Hangul subset and device Korean. The Helvetica stack for separate Latin runs. |
+| `stockholm`, `prague`, `warsaw` | Overpass 600. Stockholm and Prague first try local [SL Gothic](https://www.red-dot.org/project/sl-stockholm-public-transport-25816/) and [Metron](https://luc.devroye.org/fonts-48695.html) respectively. |
+| `la-metro` | Local Scala Sans for station identification ([secondary account of the 2012 guidelines](https://brand-genome.github.io/brands/la-metro/)), then DINish 600. The latter is a substitute, not an identification of the photographed face. |
+
+Local family names are CSS preferences, not downloadable assets or a grant
+of rights to those fonts. Only the open files in [FONTS.md](FONTS.md) ship;
+keep their licenses and notices with them. An installed font must cover
+unbundled scripts and uncommon Hangul syllables.
 
 ### Chicago platform names
 
