@@ -15,8 +15,8 @@ export const typefaces = {
   'warsaw-old-town': 'Zapf Humanist 601, according to a reader in Poland.',
   // https://en.wikipedia.org/wiki/Street_signs_of_Istanbul
   istanbul: 'Kent, drawn for the city by Yetkin Başarır.',
-  'buenos-aires': 'A reader suggests Univers; the design credits do not confirm the typeface.',
-  'buenos-aires-blue': 'The installed signs were black. Blue was the original proposal from the design team.',
+  'buenos-aires': 'Casa Estudio confirmed that the original design used Univers. The preview uses Roboto ExtraBold.',
+  'buenos-aires-blue': 'Casa Estudio confirmed that the original design used Univers. Blue was the proposal; the installed signs were black. The preview uses Roboto ExtraBold.',
   montreal: 'Univers 55 for the street type and direction, Univers 65 for the name, according to a local reader.',
   helsinki: 'Helvetica, according to a local reader.',
   'helsinki-old': 'Koru (Katukoru). The preview uses Helsinki Enamel, our own drawing of the historic lettering.',
