@@ -203,3 +203,4 @@ catalog files are changed by this research-only deliverable.
 
 - Branch: `copilot/research-hong-kong-mtr-signs`
 - Repository revision checked: `28b52d0`
+- Research commit: `9de66837f892`
