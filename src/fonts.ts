@@ -4,9 +4,11 @@ import type { Context } from './drawing.js'
 export type Font = { family: string; weight: number; file: string }
 export type FontOptions = { base: string | URL; fontSet?: FontFaceSet }
 type Face = 'Archivo Narrow' | 'Archivo Narrow Regular' | 'Arimo' | 'Arimo Bold' | 'Cabin Bold' | 'Tenor Sans' | 'Barlow' | 'Barlow Condensed' | 'Cabin' | 'Gothic A1' | 'Libre Baskerville' | 'Noto Sans Sundanese' |
+  'Noto Serif Devanagari' | 'Oswald' | 'Oswald Bold' | 'Teko' | 'Teko Regular' |
   'DINish' | 'Encode Sans Condensed' | 'Helsinki Enamel' | 'Overpass' | 'Tinos' | 'Japanese' | 'Chinese' | 'Cinzel' | 'Stardos Stencil' | 'Bengali' | 'Roboto' | 'Roboto Slab'
 
 const capRatio: Record<Face, number> = {
+  'Noto Serif Devanagari': .715, Oswald: .81, 'Oswald Bold': .81, Teko: .636, 'Teko Regular': .626,
   'Noto Sans Sundanese': .75, 'Helsinki Enamel': 1000/1400, Roboto: .711,
   Cinzel: .7, 'Stardos Stencil': .694, Bengali: .75, 'Roboto Slab': .711, Cabin: .7,
   'Archivo Narrow': .686, 'Archivo Narrow Regular': .686, Arimo: .716, 'Arimo Bold': .716, 'Cabin Bold': .7, 'Tenor Sans': .7, Barlow: .7, 'Barlow Condensed': .7, 'Gothic A1': .8,
@@ -107,7 +109,7 @@ export function label(value: string, face: Face, cap: number, tracking = 0, gene
   const { fonts, missing, advance, first } = coverage(value,face,generic,tracking)
   if (!generic && value && first && !fonts.length) fonts.push(first)
   // The local CJK plates were sized for full ems, including their punctuation.
-  const device = face === 'Noto Sans Sundanese' || (missing && (generic || joined.test(value) || rtl.test(value)
+  const device = face === 'Noto Sans Sundanese' || face === 'Noto Serif Devanagari' || (missing && (generic || joined.test(value) || rtl.test(value)
     || /[\p{Script=Greek}\p{Script=Georgian}\p{Script=Armenian}\p{Script=Ethiopic}]/u.test(value)))
   const local = face === 'Bengali' ? '"Kohinoor Bangla", "Noto Sans Bengali", "Nirmala UI", '
     : face === 'Japanese' ? '"Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", '

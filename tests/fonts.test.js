@@ -40,14 +40,14 @@ it('covers demo text except for scripts supplied by device fonts', () => {
     const required = fontsFor(style,sign)
     for (const [,family,text] of svg.matchAll(/<text [^>]*font-family="([^"]+)"[^>]*>([^<]*)<\/text>/g)) {
       if (/Hiragino Sans|PingFang HK|Kohinoor Bangla/.test(family)) continue
-      if (['generic','new-delhi','bengaluru','hyderabad','chennai','ahmedabad','pune','yangon','addis-ababa','amman','khartoum'].includes(style)
+      if (['generic','new-delhi','bengaluru','hyderabad','chennai','ahmedabad','yangon','addis-ababa','amman','khartoum'].includes(style)
           && !/[\p{Script=Latin}\p{Script=Cyrillic}]/u.test(text)) {
         expect(family).toContain('system-ui')
         continue
       }
       const fonts = required.filter(f => family.includes(`&quot;${f.family}&quot;`)).map(f => face(f.file))
       const device = /[\p{Script=Greek}\p{Script=Thai}\p{Script=Han}\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Devanagari}]/u
-      const missing = [...text].filter(c => !device.test(c) && !fonts.some(f => f.hasGlyphForCodePoint(c.codePointAt(0))))
+      const missing = [...text].filter(c => (style === 'pune' || !device.test(c)) && !fonts.some(f => f.hasGlyphForCodePoint(c.codePointAt(0))))
       expect(missing,`${style}: ${text}`).toEqual([])
     }
   }

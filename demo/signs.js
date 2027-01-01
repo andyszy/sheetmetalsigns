@@ -240,6 +240,7 @@ export const examples = [
   ['yangon', 'Yangon · ရန်ကုန်', [{ name: 'ဦးဝိစာရလမ်း', name2: 'U Wisara Rd' }]],
   ['ho-chi-minh-city', 'Ho Chi Minh City · Hồ Chí Minh', [{ name: 'Nguyễn Huệ', name2: 'Đường' }]],
   ['bandung', 'Bandung', [{ name: 'Jl. Braga', name2: 'ᮏ᮪ᮜ᮪ ᮘᮢᮌ' }]],
+  ['surabaya', 'Surabaya · Kota Lama', [{ name: 'Jl. Veteran', name2: 'Societeitstraat' }]],
   ['kuala-lumpur', 'Kuala Lumpur', [
     { name: 'Jalan Tuanku Abdul Rahman', name2: 'Jalan Batu Road', block: '50100' },
   ]],

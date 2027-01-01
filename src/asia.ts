@@ -114,7 +114,7 @@ function beijing(sign: Sign) {
 function chengdu(sign: Sign) {
   const [name,pinyin] = names(sign)
   const main = local(name,36,/^\p{Script=Han}{2,5}$/u.test(name) ? .9 : 0)
-  const sub = label(pinyin.toUpperCase(),'Archivo Narrow Regular',16,.12)
+  const sub = label(pinyin.toUpperCase(),'Barlow',16,.16)
   const end = sign.suffixDirection?.toUpperCase()
   const compass = end && ['N','E','S','W'].includes(end) ? end : ''
   const w = Math.max(312,main.width+60,sub.width+(compass ? 110 : 40))

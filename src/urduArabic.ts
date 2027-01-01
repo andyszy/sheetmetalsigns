@@ -114,7 +114,7 @@ function riyadh(sign: Sign) {
 function khartoum(sign: Sign) {
   const [name,english] = names(sign)
   const main = label(name,'Overpass',26,0,true)
-  const sub = label(english,'Barlow Condensed',21)
+  const sub = label(english,'Teko',21,.015)
   const d = plate(Math.max(220,main.width+38,sub.width+38),138,.36,'#202f50',1)
   frame(d,2,'#c3c1ae',3)
   line(d,main,d.width/2,english ? 46 : 69,58,'#fff8de')

@@ -73,9 +73,9 @@ function kolkata(sign: Sign) {
 }
 
 function pune({ name, name2 }: Sign) {
-  const city = label('पुणे महानगरपालिका','Overpass',11,0,true)
-  const main = label(name.trim(),'Overpass',29,0,true)
-  const second = label(name2?.trim() ?? '','Overpass',29,0,true)
+  const city = label('पुणे महानगरपालिका','Noto Serif Devanagari',11,0,true)
+  const main = label(name.trim(),'Noto Serif Devanagari',29,0,true)
+  const second = label(name2?.trim() ?? '','Noto Serif Devanagari',29,0,true)
   const rule = 20+city.ascent+city.descent
   const h = rule+42+main.ascent+main.descent+(second.width ? 13+second.ascent+second.descent : 0)
   const w = Math.max(h*2.5,Math.max(city.width,main.width,second.width)+h*.66)

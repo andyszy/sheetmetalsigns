@@ -32,6 +32,7 @@ const fields = {
   'addis-ababa': ['name2', 'Romanization'],
   'ho-chi-minh-city': ['name2', 'Street type (above)'],
   bandung: ['name2', 'Sundanese name'],
+  surabaya: ['name2', 'Former name'],
   'kuala-lumpur': ['name2', 'Former name'],
   'helsinki-old': ['name2', 'Second line'],
   bogota: ['name2', 'Common name'],

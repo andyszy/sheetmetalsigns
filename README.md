@@ -10,7 +10,7 @@ fabrication specifications.
 [![Street signs from London, Tokyo, Oakland, Stanford, Paris and New York](maker/public/street-signs.png)](https://tactile.earth/signs/)
 
 [Try Sign Maker](https://tactile.earth/signs/) to preview your street on
-170 designs with 379 examples and download a transparent PNG. Local examples appear by default;
+171 designs with 380 examples and download a transparent PNG. Local examples appear by default;
 type a name to compare it across cities, or clear it to restore the examples.
 These are city-inspired illustrations, not exact reproductions of municipal standards.
 For example, Athens uses drawn capitals based on the [Ermou plaque](https://commons.wikimedia.org/wiki/File:Place_name_sign,_Odos_Ermou_(cropped).jpg).
@@ -87,6 +87,7 @@ logos, coats of arms or photographs are reproduced.
 | 48 | [Alexandria](https://tactile.earth/signs/#alexandria) | [Arabic–French blue enamel](https://bdd.cealex.org/rues_alexandrie/rues_alexandrie_EN/), [Rue Adib Bey Isaac](https://commons.wikimedia.org/wiki/Category:Street_signs_in_Alexandria). Other periods and languages coexist. |
 | 50 | [Johannesburg](https://tactile.earth/signs/#johannesburg) | [JRA street-name drawing](https://jra.org.za/wp-content/uploads/2023/08/GL-1.1-SAMPLE.pdf) allows variants. Vilakazi Street in Soweto uses the existing Cape Town light blade here, not a new municipal design. |
 | 52 | [Riyadh](https://tactile.earth/signs/#riyadh) | [Saudi street naming rules](https://momah.gov.sa/sites/default/files/2025-01/Bureau%20of%20Experts%20at%20the%20C.pdf): prominent Arabic with optional English below. The green background is an interpretation. |
+| 54 | [Surabaya](https://tactile.earth/signs/#surabaya) | Jl. Veteran with optional former name (`name2`). [Mengsky’s photograph](https://commons.wikimedia.org/wiki/File:Pojok_jalan_Veteran_Surabaya.jpg) ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)) is a reference only. Independently drawn, simplified border, no crest; not a citywide standard. |
 | 55 | [Pune](https://tactile.earth/signs/#pune) | [Shivaji Maharaj Road](https://commons.wikimedia.org/wiki/File:Marathi_sign_board_of_Chhatrapati_Shivaji_Maharaj_Road_in_Pune.jpg): Marathi municipal heading, violet pointed ends and optional second line. Emblems omitted. |
 | 56 | [Khartoum](https://tactile.earth/signs/#khartoum) | [Al-Mak Nimir Street](https://commons.wikimedia.org/wiki/File:Al-Mak_Nimir_Street_(Khartoum)_001.jpg): Arabic above Latin, retaining the photographed capitalization. |
 | 57, 67 | [Nanjing](https://tactile.earth/signs/#nanjing), [Shenyang](https://tactile.earth/signs/#shenyang) | Shared China layout based on [Nanjing guidelines](https://news.ifeng.com/c/7fa4r7Ifn8y), [Zhuangyuanjing](https://commons.wikimedia.org/wiki/File:Sign_of_Zhuangyuanjing_Lane.jpg) and [Shenyang’s colour and Pinyin rules](https://news.sohu.com/20110308/n279703461.shtml). End markers are illustrative; no terminus dots. |
@@ -294,7 +295,7 @@ San Francisco, New York, both Los Angeles styles, Honolulu and Chicago use centr
 San Francisco fits stock blanks by changing letter widths and spacing; names
 too long for the narrowest series get a longer blank. Unsupported runs use
 Overpass. Characters outside the bundled coverage, including Japanese,
-Chinese, Bengali, Arabic, Hebrew, Thai, Devanagari, Gurmukhi, Kannada,
+Chinese, Bengali, Arabic, Hebrew, Thai, Devanagari outside Pune, Gurmukhi, Kannada,
 Gujarati, Tamil, Telugu, Ethiopic, Myanmar and uncommon Hangul,
 require device fonts. Plain signs measure them
 on a canvas when available and estimate by script otherwise. See [FONTS.md](FONTS.md) for file sizes and licenses.

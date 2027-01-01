@@ -1,9 +1,14 @@
 // References describe physical plates, not the fonts bundled by the renderer.
 export const typefaces = {
   accra: 'Ghana’s street naming guide specifies Arial Bold. The preview uses Arimo Bold.',
-  pune: 'Marathi lettering on the Shivaji Maharaj Road sign. The two emblems are omitted.',
+  pune: 'Noto Serif Devanagari approximates the Marathi lettering on Shivaji Maharaj Road. The two emblems are omitted.',
+  surabaya: 'Teko approximates the angular capitals on Jl. Veteran. The crest is omitted.',
+  lagos: 'Oswald Bold approximates the heavy capitals on Broad Street.',
+  'dar-es-salaam': 'Oswald approximates the narrow capitals on Mt. Mahenge.',
+  khartoum: 'Teko approximates the Latin lettering on Al-Mak Nimir Street.',
+  chengdu: 'Widely spaced Barlow approximates the Pinyin on Baisi Jie.',
   abidjan: 'Older Cocody street plates. The municipal crest is omitted.',
-  'addis-ababa': 'Ethiopic above Latin on the Tewodros Street sign. The preview needs an Ethiopic device font.',
+  'addis-ababa': 'Oswald approximates the Latin line on Tewodros Street. The preview needs an Ethiopic device font.',
   yangon: 'Burmese above Latin on U Wisara Road. The preview needs a Myanmar device font.',
   // City of Sydney, standard drawing 6.2.1 (linked in README).
   sydney: 'Gill Sans Regular for both street names and numbers.',
