@@ -27,6 +27,8 @@ export { abbreviate, styleFor, type Location, type Sign, type StyleId } from './
 export type { Box, Context, Measurement, Point, Size } from './drawing.js'
 export type { Font, FontOptions } from './fonts.js'
 export { transitFont, loadTransitFonts, type TransitSystem } from './transit.js'
+export { chicagoLines, chicagoSignRatios, drawChicagoPlatform, drawChicagoSign, type ChicagoSign } from './chicago-platform.js'
+export { drawStationBoard, stationBoardFonts, stationBoardRatio, type StationBoard } from './station-board.js'
 
 const styles = {
   'san-francisco': sanFrancisco, 'new-york': newYork, 'los-angeles': losAngeles,

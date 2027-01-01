@@ -228,14 +228,186 @@ not agency endorsements or exact reproductions.
 
 | System IDs | Type choice |
 | --- | --- |
-| `nyc`, `bart`, `chicago`, `sao-paulo` | Local Helvetica first, then Helvetica Neue, Arial and sans-serif. No Helvetica files are distributed. |
+| `nyc`, `bart`, `chicago` | Local Helvetica first, then Helvetica Neue, Arial and sans-serif. See [Paul Shaw on the New York subway](https://mitpress.mit.edu/9780262015486/helvetica-and-the-new-york-city-subway-system/). |
+| `caltrain` | Local Helvetica Neue 65 Medium (CSS 500), then Helvetica, Arial and sans-serif. [SD-3300, note 6](https://www.caltrain.com/media/36344/download?inline#page=19) specifies mixed case; [§10 14 55, 2.04](https://www.caltrain.com/media/36351/download?inline#page=139) specifies normal spacing. |
+| `sao-paulo` | [Frutiger for signage](https://www.metro.sp.gov.br/wp-content/uploads/2026/08/web_Guia-Rapido_REV-2.pdf), then the Helvetica stack. |
 | `washington` | Local [Helvetica Now Medium](https://www.wmata.com/initiatives/plans-and-projects/wayfinding/wayfinding-faq.html), then the Helvetica stack. |
-| `tube` | Daikonic Transit Sans 600, not Johnston. London street plates retain Archivo Narrow. |
-| `metro`, `mrt` | Barlow Condensed for Paris and Singapore, in place of Parisine and [Stroudley](https://jooferj.github.io/resources/tsm/LTA%20Transit%20Signage%20Manual%20Volume%201.pdf). Singapore adds device Chinese and Tamil. |
-| `muni`, `vta`, `skyline`, `mexico-city`, `bangkok` | [Barlow](https://github.com/jpt/barlow) 600, including Hawaiian ʻokina and kahakō. Thai uses device Noto Sans Thai when installed. Barlow is not the Bay Area's [FF Transit](https://mtc.ca.gov/sites/default/files/documents/2026-02/RegionalNetworkIdentityDesignGuide260217.pdf). |
-| `mtr` | Local Source Sans 3, plus MetroSong TC for Han text only (4 MB). |
-| `tokyo-metro`, `toei` | Device Japanese Gothic faces, including Noto Sans JP. |
-| `stockholm`, `prague` | Overpass 600 instead of [SL Gothic](https://www.red-dot.org/project/sl-stockholm-public-transport-25816/) and [Metron](https://luc.devroye.org/fonts-48695.html). |
+| `tube` | Local Johnston100 or New Johnston, then Daikonic Transit Sans 600. London street plates retain Archivo Narrow. |
+| `metro`, `mrt` | Local [Parisine](https://www.ratp.fr/decouvrir/patrimoine/la-typographie-du-metro) for Paris, [Stroudley](https://jooferj.github.io/resources/tsm/LTA%20Transit%20Signage%20Manual%20Volume%201.pdf) for Singapore, then Barlow Condensed 600. Singapore adds device Chinese and Tamil. |
+| `muni`, `vta`, `skyline`, `mexico-city`, `bangkok` | [Barlow](https://github.com/jpt/barlow) 600, including Hawaiian ʻokina and kahakō. Muni and VTA first try the regional guide's [FF Transit](https://mtc.ca.gov/sites/default/files/documents/2026-02/RegionalNetworkIdentityDesignGuide260217.pdf), not necessarily the face in older installations. Thai uses device fonts. |
+| `mtr` | Local Helvetica, Helvetica Neue or Source Sans 3; MetroSong TC for Han text only (4 MB), then device Chinese. This is an open alternative, **not** the [MTR-owned Song-style face](https://www.mtr.com.hk/en/corporate/publications/mtr-typeface-design.html). |
+| `tokyo-metro`, `toei`, `jr-east` | Device Japanese Gothic faces including Hiragino Sans and Noto Sans JP; the Helvetica stack for separate Latin runs. |
+| `seoul` | Local [Seoul Namsan](https://english.seoul.go.kr/seoul-views/seoul-symbols/5-fonts/), then the Gothic A1 700 Hangul subset and device Korean. The Helvetica stack for separate Latin runs. |
+| `stockholm`, `prague`, `warsaw` | Overpass 600. Stockholm and Prague first try local [SL Gothic](https://www.red-dot.org/project/sl-stockholm-public-transport-25816/) and [Metron](https://luc.devroye.org/fonts-48695.html) respectively. |
+| `la-metro` | Local Scala Sans for station identification ([secondary account of the 2012 guidelines](https://brand-genome.github.io/brands/la-metro/)), then DINish 600. The latter is a substitute, not an identification of the photographed face. |
+
+Local family names are CSS preferences, not downloadable assets or a grant
+of rights to those fonts. Only the open files in [FONTS.md](FONTS.md) ship;
+keep their licenses and notices with them. An installed font must cover
+unbundled scripts and uncommon Hangul syllables.
+
+### Station nameboards
+
+Open [the Canvas gallery](demo/stations.html) at `/demo/stations.html` with
+`npm run demo` to compare the station layouts, including both Caltrain sizes
+and the New York express symbols.
+
+```js
+import { drawStationBoard, stationBoardFonts, stationBoardRatio } from 'sheetmetalsigns'
+
+const system = 'mtr'
+const sign = { name: '九龍塘', name2: 'Kowloon Tong' }
+const height = 128
+const width = height * stationBoardRatio(system)
+const files = stationBoardFonts(system, sign)
+drawStationBoard(ctx, system, sign, width, height)
+```
+
+`drawStationBoard(ctx, system, sign, width, height)` paints a horizontal
+platform name at the current origin, in pixels. It needs no DOM or network
+request. It measures with **currently available** faces, so it can draw
+immediately. For consistent lettering register the `{ family, weight, file }`
+entries in `files` with the drawing context's font set, then repaint. For
+example, `await loadTransitFonts('mtr', '九龍塘 Kowloon Tong', { base: '/fonts/' })`
+loads the example's one asset. An empty list means device lettering only.
+Use `stationBoardFonts` for exact subsets across display case, rows and
+scripts. The suggested ratios are width divided by height. Long names fit
+by reducing type size, not by condensing the glyphs or adding abbreviations.
+
+`StationBoard` requires `name`. Optional `name2`, `name3`, `code` and
+`lineColor` are strings; `lines` is a readonly string array. Supply actual
+display text, including punctuation, translations and leading zeroes. Pick
+the operator and platform explicitly: **do not combine transfers**. Omit
+unknown fields. No station lookup, romanization or translation is performed.
+
+- `nyc`: supply `lines: ['N', 'Q', 'R', 'W']` for ordered route circles.
+  `6X`, `7X` and `FX` request [diamond variants](https://commons.wikimedia.org/wiki/Category:New_York_City_Subway_bullets):
+  `['7', '7X']` shows a circled 7 and a diamond 7, not the letter X.
+  Both shapes use the [MTA HEX column](https://www.mta.info/document/168976)
+  (dark letters on yellow); unrecognized labels are neutral. `lineColor`
+  overrides all supplied markers, or marks the right edge if no labels are given.
+- `mtr`: Chinese `name`, English `name2`. For a particular platform, optional
+  `lineColor` marks the left edge and `lines` adds literal short labels on the
+  right. These and the NYC route markers are optional illustration overlays,
+  not claims that each photographed nameboard carries service information.
+  Without either field both systems draw plain names. Repeated labels appear once.
+- `tokyo-metro`, `toei`, `jr-east`: Japanese `name`, Latin `name2`, kana
+  `name3`; optional `code` such as `G04`, `A06` or `JY01`. `seoul`: Hangul,
+  English, then optional Chinese, with a public `code` such as `213`.
+  [Seoul OA-121](https://datafile.seoul.go.kr/bigfile/iot/sheet/csv/download.do?srvType=S&infId=OA-121&serviceKind=1)
+  identifies Line 2 external codes 201–243, 211-1–211-4 and 234-1–234-4.
+  Only those default to green (estimated `#00a84d`); other codes are neutral.
+- `mrt`: English, Chinese, Tamil. `bangkok`: Thai, English. Both take an
+  optional `code`. `skyline`: Hawaiian name above the English location.
+  `warsaw` is **Metro only**, not PKP. `chicago` uses `lines` as described below.
+- `lineColor` must be `#RRGGBB` where used. It colors supplied Japanese,
+  Korean and Singapore codes, the Toei/JR East/Seoul bands, London,
+  Stockholm and Warsaw stripes, Prague square or Mexico City field. Missing
+  colors leave accents off or neutral unless noted above. Unused fields are
+  ignored. `nyc`, `tube`, `prague`, `caltrain` and `chicago` have a single name row.
+
+#### Layout references
+
+These are original [MIT](LICENSE) illustrations, not installation drawings.
+Unless noted, proportions, tracking, weights and shades are visual estimates
+for **one** variant. Photos are linked for comparison, not traced or shipped.
+No agency logos, station pictograms, murals, maps, exits, next stops or
+direction arrows are included. Photo credits below refer to the linked files.
+
+| System | Reference and choice |
+| --- | --- |
+| `nyc` | [Times Sq-42 St](https://commons.wikimedia.org/wiki/File:42nd_Street_Times_Square_Station_Sign_001.jpg) (Kidfly182, CC BY-SA 4.0): left-aligned white mixed case below the fine rule on black. |
+| `mtr` | [Kowloon Tong](https://commons.wikimedia.org/wiki/File:MTR_ERL_Kowloon_Tong_Station_Name_Sign.jpg) (LN5806, CC BY-SA 3.0): dark overhead name field, larger Chinese over English. Not the station-specific tiled wall or calligraphy. |
+| `tube` | [London Underground Signs Manual](https://foi.tfl.gov.uk/FOI-0092-2526/lu-signs-manual.pdf): uppercase frieze, not a roundel. Standard 2,500 × 250 mm panel, 50 mm line strip and 90 mm lettering. |
+| `metro` | [Edgar Quinet](https://commons.wikimedia.org/wiki/File:Panneau_Station_Edgar_Quinet_M%C3%A9tro_Paris_Ligne_6_-_Paris_XIV_%28FR75%29_-_2022-07-04_-_1.jpg) (Chabe01, CC BY-SA 4.0): mixed case, white on deep blue. |
+| `tokyo-metro`, `toei` | [Aoyama-itchome](https://commons.wikimedia.org/wiki/File:TokyoMetro-G04-Aoyama-itchome-station-sign-20240606-053812.jpg) and [Takanawadai](https://commons.wikimedia.org/wiki/File:Toei-subway-A06-Takanawadai-station-sign-20220306-153039.jpg) (LERK, CC BY-SA 4.0): code ring, large Japanese beside kana over Latin. Toei has a thinner ring and top stripe. See [Tokyo Metro’s sign revision](https://www.tokyometro.jp/corporate/newsletter/2015/153341.html). |
+| `jr-east` | [Tokyo](https://commons.wikimedia.org/wiki/File:Tokyo_Station_name_sign_JY01_20250829_104600.jpg) (Taufik, CC0): square code, kana below the main name, Latin below the band. |
+| `seoul` | [Gangnam](https://commons.wikimedia.org/wiki/File:Seoul-metro-222-Gangnam-station-sign-20181121-142734.jpg) (LERK, CC BY-SA 4.0): the identification portion only, with a numbered disc beside spaced Hangul. |
+| `mrt` | [Fort Canning](https://commons.wikimedia.org/wiki/File:Fort_Canning_Station_platform_05-12-2024.jpg) (LN9267, CC BY-SA 4.0): simplified dark screen-door strip, English and code between smaller scripts. |
+| `bangkok` | [Bang O](https://commons.wikimedia.org/wiki/File:MRT_Bang_O_-_Traditional_station_sign.jpg) (Rachasak Ragkamnerd, CC BY-SA 4.0): Blue Line variant only, white Thai over gold English, code at right. |
+| `washington` | [Fort Totten](https://commons.wikimedia.org/wiki/File:Fort_Totten_station_name_sign.jpg) (Ben Schumin, CC BY-SA 3.0): centered white name on a long brown rail. |
+| `bart` | [16th St Mission](https://commons.wikimedia.org/wiki/File:BART_16th_Street_Mission_platform_January_2026_2.jpg) (4300streetcar, CC BY 4.0): black on the white hanging panel, not the dark wall strip. |
+| `muni` | [Castro](https://commons.wikimedia.org/wiki/File:Old_and_new_signs_at_Castro_station,_October_2019.JPG) (Pi.1415926535, CC BY-SA 3.0): newer light-on-dark mixed case rather than the orange original. |
+| `vta` | [Whisman](https://commons.wikimedia.org/wiki/File:Whisman_VTA_station_sign_1071.JPG) (Pedro Xing, CC0): uppercase identifier adapted from a station pylon, not a verified horizontal platform standard. |
+| `caltrain` | [SD-3310, detail 1](https://www.caltrain.com/media/36344/download?inline#page=21) (fifth edition, January 2026): ID-1 light-pole identifier, black on white aluminum, 36 × 10 inches (3.6:1), 1½-inch corners, two ⅝-inch mounting holes. See below for the two type sizes. |
+| `la-metro` | [Historic Broadway](https://commons.wikimedia.org/wiki/File:Historic_Broadway_Station_Platform.jpg) (DJTechYT, CC BY-SA 4.0): white-on-black platform fascia. |
+| `skyline` | [HART station names and locations](https://honolulutransit.org/about/stations/) and [Kahauiki](https://commons.wikimedia.org/wiki/File:Skyline_Kahauiki_Station_platform_2025-11-24.jpg) (Musashi1600, CC BY 4.0): estimated two-level treatment using the dark blue sign palette. |
+| `stockholm` | [T-Centralen](https://commons.wikimedia.org/wiki/File:Stationskylt_f%C3%B6r_gr%C3%B6na_linjen,_s%C3%B6derg%C3%A5ende_t%C3%A5g,_T-Centralen,_20230226.jpg) (AleWi, CC BY-SA 4.0): mixed case below a line strip, destination row omitted. |
+| `prague` | [Jiřího z Poděbrad](https://commons.wikimedia.org/wiki/File:Ji%C5%99%C3%ADho_z_Pod%C4%9Bbrad,_n%C3%A1zev_stanice.jpg) (Bilykralik16, CC BY-SA 4.0): spaced capitals on this station’s blue field. |
+| `warsaw` | [Rondo ONZ](https://commons.wikimedia.org/wiki/File:C10_Rondo_ONZ_-_peron,_Dzie%C5%84_Otwarty_Metra,_2014-11-09.jpg) (Muri, CC BY-SA 4.0): small M2 identification strip, not the large Fangor artwork. |
+| `sao-paulo` | [Armênia](https://commons.wikimedia.org/wiki/File:Arm%C3%AAnia_%E2%80%A2_Metr%C3%B4_Linha_1_de_S%C3%A3o_Paulo_%E2%80%A2_Placa_com_nome.jpg) (Geogast, CC BY 4.0): dark mixed case on white. |
+| `mexico-city` | [Eugenia](https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_Metro_Eugenia_L%C3%ADnea_3_06.jpg) (ProtoplasmaKid, CC BY-SA 4.0): tracked capitals on a line-colored field, with ink adjusted for contrast. |
+
+**Caltrain.** Use `name: 'San Carlos'`, not all caps. It takes Type 1.
+The same blank uses smaller Type 2 lettering for Mountain View, California
+Ave, Redwood City, Hayward Park, S. San Francisco and San Francisco. The
+illustration estimates the inset, hole positions and ink heights (43% and
+32% of the panel) from the two examples. It does not model distance-based
+enlargement. The [design criteria, chapter 3, p. 3-30](https://www.caltrain.com/media/36353/download?inline)
+separate station identifiers on light poles from shelter logos and directional
+signs. The [2007 red San Carlos board](https://commons.wikimedia.org/wiki/File:San_Carlos_Caltrain_station_sign.jpg)
+(Hydrogen Iodide, GFDL) is a different installation. The
+[2025 platform photo](https://commons.wikimedia.org/wiki/File:Two_trains_at_San_Carlos_station,_August_2025.jpg)
+(Pi.1415926535, CC BY-SA 4.0) doesn't establish which plates are installed
+today. This face represents the published standard, not a site survey.
+
+### Chicago rail signs
+
+```js
+import { drawChicagoPlatform, drawChicagoSign, chicagoSignRatios } from 'sheetmetalsigns'
+
+drawChicagoPlatform(ctx, 'Morgan', ['Green', 'Pink'], 768, 96)
+```
+
+`drawChicagoPlatform` draws a horizontal platform nameplate, not an entrance sign or the
+`chicago` street blade. Pass the display name and the lines **serving that
+platform**, top to bottom, not connecting lines. Use Red, Blue, Brown, Green,
+Orange, Purple, Pink or Yellow (case-insensitive). Repeated lines appear once;
+`[]` leaves the ends gray. Unknown colors throw. Long names shrink without
+stretching or abbreviating. The local Chicago transit font stack needs no download.
+
+The solid and divided end tabs follow the installations at
+[43rd](https://commons.wikimedia.org/wiki/File:43rd_Street_CTA_Station.jpg)
+(Zol87, CC BY-SA 2.0) and
+[Morgan](https://commons.wikimedia.org/wiki/File:Morgan_station_platform_-_Chicago,_IL_-_April_2023.jpg)
+(AlphaBeta135, CC BY 4.0). The route colors and Sign Grey use the screen hex
+column of [CTA's branding guide](https://www.transitchicago.com/developers/branding/#branding).
+An 8:1 face (about 2.4 × 0.30 m in a scene), tab widths and type size are
+visual estimates, not installation specifications. This simplified illustration
+omits grid coordinates, wayfinding panels and logos. No photographs are included.
+
+Sign Maker's **Chicago ‘L’ signs** tab has four editable examples. After
+`npm run maker`, serve `maker/dist/` and open `#chicago-roosevelt` or
+`#chicago-cermak-chinatown` for platforms, `#chicago-entrance` for the stair
+header or `#chicago-overhead` for the two-sided boarding guide. Changing
+the line changes the color and line caption, not the station or destinations.
+
+```js
+const entrance = { role: 'entrance', name: 'Roosevelt', line: 'Red' }
+const guide = { role: 'overhead', line: 'Red', left: '95th/Dan Ryan', right: 'Howard' }
+drawChicagoSign(ctx, entrance, chicagoSignRatios.entrance * 100, 100)
+drawChicagoSign(front, guide, 700, 100)
+drawChicagoSign(back, { ...guide, reverse: true }, 700, 100)
+```
+
+`drawChicagoSign` also accepts `{ role: 'platform', name, lines }`, the same
+face as `drawStationBoard(ctx, 'chicago', { name, lines }, width, height)`.
+`chicagoLines` lists the available colors. The stair and guide each take
+**one** line. The [Red Line](https://www.transitchicago.com/redline/)
+serves [Cermak-Chinatown](https://www.transitchicago.com/station/chna/) and
+the subway at [Roosevelt](https://www.transitchicago.com/station/roos/).
+The elevated Green and Orange lines are transfers, not services on that stair.
+
+The [Roosevelt stair header](https://commons.wikimedia.org/wiki/File:Roosevelt_CTA_Red_Line_Entrance.jpg)
+(Brad Perkins, 2012, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/))
+suggests a 3.7:1 panel with a white lower strip. The rail pictogram is an
+original drawing and the line caption is plain type, not a logo. The
+[overhead guide](https://commons.wikimedia.org/wiki/File:Red_Line_platform_at_Roosevelt_(51246040149).jpg)
+(Jacob G., 2021, CC BY-SA 2.0) suggests a 7:1 panel split roughly 40/20/40.
+The photographed face points left to 95th/Dan Ryan and right to Howard.
+`reverse` swaps only the destinations; the outward arrows and upright
+two-line “Board here” stay in place. Other lines use the same estimated
+layout, not separately verified installations. Neither photo is shipped.
 
 ## Inputs and geometry
 
