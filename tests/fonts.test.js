@@ -40,7 +40,7 @@ it('covers demo text except for scripts supplied by device fonts', () => {
     const required = fontsFor(style,sign)
     for (const [,family,text] of svg.matchAll(/<text [^>]*font-family="([^"]+)"[^>]*>([^<]*)<\/text>/g)) {
       if (/Hiragino Sans|PingFang HK|Kohinoor Bangla/.test(family)) continue
-      if (['generic','new-delhi','bengaluru','hyderabad','chennai','ahmedabad'].includes(style)
+      if (['generic','new-delhi','bengaluru','hyderabad','chennai','ahmedabad','pune','yangon','addis-ababa','amman','khartoum'].includes(style)
           && !/[\p{Script=Latin}\p{Script=Cyrillic}]/u.test(text)) {
         expect(family).toContain('system-ui')
         continue

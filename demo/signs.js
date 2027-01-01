@@ -233,13 +233,21 @@ export const examples = [
     { city: 'Wuhan · 武汉', slug: 'wuhan', name: '江汉路', name2: 'Jianghan Lu' },
     { city: 'Tianjin · 天津', slug: 'tianjin', name: '东马路', name2: 'Dongma Lu' },
     { city: 'Chongqing · 重庆', slug: 'chongqing', name: '民权路', name2: 'Minquan Lu', suffixDirection: 'E' },
+    { city: 'Nanjing · 南京', slug: 'nanjing', name: '状元境', name2: 'Zhuangyuanjing', suffixDirection: 'E' },
+    { city: 'Shenyang · 沈阳', slug: 'shenyang', name: '抚顺路', name2: 'Fushun Lu', suffixDirection: 'E' },
   ]],
+  ['chengdu', 'Chengdu · 成都', [{ name: '白丝街', name2: 'Baisi Jie', suffixDirection: 'W' }]],
+  ['yangon', 'Yangon · ရန်ကုန်', [{ name: 'ဦးဝိစာရလမ်း', name2: 'U Wisara Rd' }]],
   ['ho-chi-minh-city', 'Ho Chi Minh City · Hồ Chí Minh', [{ name: 'Nguyễn Huệ', name2: 'Đường' }]],
   ['bandung', 'Bandung', [{ name: 'Jl. Braga', name2: 'ᮏ᮪ᮜ᮪ ᮘᮢᮌ' }]],
   ['kuala-lumpur', 'Kuala Lumpur', [
     { name: 'Jalan Tuanku Abdul Rahman', name2: 'Jalan Batu Road', block: '50100' },
   ]],
   ['tehran', 'Tehran · تهران', [{ name: 'خیابان ولیعصر', name2: 'Valiasr St.' }]],
+  ['amman', 'Amman · عمّان', [{
+    name: 'ش. ياسر عبد الله محمود العطار', name2: 'Yaser Abdullah Mahmoud Al-Attar St.',
+    district: 'منطقة وادي السير', name3: 'حي الروابي', arrow: 'right',
+  }]],
   ['riyadh', 'Riyadh · الرياض', [{ name: 'طريق الملك فهد', name2: 'King Fahd Road' }]],
   ['guangzhou', 'Guangzhou', [
     { name: '北京路', name2: 'Beijing Lu', name3: '沿江中路 Yanjiang Zhonglu', name4: '广卫路 Guangwei Lu' },
@@ -264,6 +272,7 @@ export const examples = [
     { name: 'মাদার টেরেজা সরণি', name2: 'Mother Teresa Sarani' },
   ]],
   ...indianMetrosExamples,
+  ['pune', 'Pune · पुणे', [{ name: 'छत्रपती शिवाजी महाराज', name2: 'रस्ता' }]],
   ['karachi', 'Karachi', [
     { name: 'شاہراہ فیصل', name2: 'Shahrah-e-Faisal' },
     { name: 'طارق روڈ', name2: 'Tariq Road' },
@@ -322,6 +331,13 @@ export const examples = [
   ['bogota', 'Bogotá', [{ name: 'Calle 13', name2: 'Avenida Jiménez' }]],
   ['lima', 'Lima · Historic centre', [{ name: 'Calle de Espaderos' }]],
   ['luanda', 'Luanda · Cazenga', [{ name: 'Rua de Cassange' }]],
+  ['lagos', 'Lagos · Broad Street', [{ name: 'Broad Str' }]],
+  ['dar-es-salaam', 'Dar es Salaam', [{ name: 'Mt. Mahenge' }]],
+  ['khartoum', 'Khartoum · الخرطوم', [{ name: 'شارع المك نمر', name2: 'aL-MAK NIMIR STREET' }]],
+  ['addis-ababa', 'Addis Ababa · አዲስ አበባ', [{ name: 'ቴዎድሮስ መ/ድ', name2: 'TEWODROS St.' }]],
+  ['abidjan', 'Abidjan · Cocody', [{ name: 'Rue L9' }, { name: 'Rue L8A' }]],
+  ['nairobi', 'Nairobi · Gigiri', [{ name: 'Gigiri Drive' }, { name: 'United Nations Crescent' }]],
+  ['accra', 'Accra · Ghana guide', [{ name: 'Kwame Nkrumah Ave' }]],
   ['alexandria', 'Alexandria · الإسكندرية', [{ name: 'شارع أديب بك إسحاق', name2: 'Rue Adib Bey Isaac' }]],
   ['cape-town', 'South Africa', [
     { city: 'Cape Town', slug: 'cape-town', name: 'Long Street' },
@@ -358,8 +374,6 @@ export const examples = [
     { name: 'महात्मा गांधी मार्ग', name2: 'Mahatma Gandhi Marg' },
     { name: 'Хрещатик', name2: 'Khreshchatyk' },
     { name: 'Αθηνάς', name2: 'Athinas' },
-    { city: 'Lagos', slug: 'lagos', name: 'Daddy Showkey Street' },
     { city: 'Kinshasa', slug: 'kinshasa', name: 'Avenue des Aviateurs' },
-    { city: 'Dar es Salaam', slug: 'dar-es-salaam', name: 'Samora Avenue' },
   ]],
 ]

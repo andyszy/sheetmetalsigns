@@ -111,4 +111,41 @@ function riyadh(sign: Sign) {
   return d
 }
 
-export const urduArabic = { karachi, lahore, cairo, tehran, alexandria, riyadh }
+function khartoum(sign: Sign) {
+  const [name,english] = names(sign)
+  const main = label(name,'Overpass',26,0,true)
+  const sub = label(english,'Barlow Condensed',21)
+  const d = plate(Math.max(220,main.width+38,sub.width+38),138,.36,'#202f50',1)
+  frame(d,2,'#c3c1ae',3)
+  line(d,main,d.width/2,english ? 46 : 69,58,'#fff8de')
+  line(d,sub,d.width/2,103,32,'#fff8de')
+  return d
+}
+
+function amman(sign: Sign) {
+  const [name,english] = names(sign)
+  const main = label(name,'Overpass',19,0,true)
+  const sub = label(english.toUpperCase(),'Tinos',11)
+  const region = label(String(sign.district ?? '').trim(),'Overpass',13,0,true)
+  const area = label(sign.name3?.trim() ?? '','Overpass',19,0,true)
+  const arrow = sign.arrow === 'left' || sign.arrow === 'right'
+  const side = region.width || area.width || arrow ? Math.max(155,region.width+30,area.width+30) : 0
+  const w = Math.max(270,main.width+30,sub.width+30)
+  const d = plate(w+side,154,.38,'#101d32',1)
+  const ink = '#f1f1e9'
+  frame(d,8,ink,1)
+  if (side) {
+    rect(d,side,8,1,138,0,ink)
+    for (const y of [54,100]) rect(d,8,y,side-8,1,0,ink)
+    line(d,region,side/2+4,31,32,ink)
+    line(d,area,side/2+4,77,34,ink)
+    if (arrow) path(d,sign.arrow === 'left' ? 'M52 -8H-24V-17L-52 0L-24 17V8H52Z'
+      : 'M-52 -8H24V-17L52 0L24 17V8H-52Z',ink,0,side/2+4,123)
+  }
+  if (english) rect(d,side || 8,82,w-(side ? 8 : 16),6,0,ink)
+  line(d,main,side+w/2,english ? 45 : 77,53,ink)
+  line(d,sub,side+w/2,117,32,ink)
+  return d
+}
+
+export const urduArabic = { karachi, lahore, cairo, tehran, alexandria, riyadh, khartoum, amman }

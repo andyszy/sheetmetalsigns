@@ -36,7 +36,7 @@ const styles = {
   'los-angeles-historic': historicLA, honolulu, waikiki, chicago,
   ...europe, ...poland, ...turkiye, ...americas, ...chile, ...asia, ...east, ...india, ...urduArabic, ...neighbourhoods,
   ...oceania, ...northAmerica, ...britain, ...brazil, ...indianMetros, ...japan,
-  ...cityPlates, ...districts, lagos: generic, kinshasa: generic, 'dar-es-salaam': generic,
+  ...cityPlates, ...districts, kinshasa: generic,
 }
 
 function layout(style: StyleId, sign: Sign) {

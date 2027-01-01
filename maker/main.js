@@ -17,12 +17,19 @@ const oneWay = { '': 'None', left: 'Left', right: 'Right' }
 const twoWay = { ...oneWay, both: 'Both ways' }
 const pedestrian = { ...twoWay, pedestrian: 'Pedestrian street' }
 const arrows = {
+  amman: oneWay,
   oakland: oneWay, berkeley: oneWay, 'mountain-view': oneWay, stanford: oneWay, 'warsaw-old-town': oneWay,
   'new-york-downtown': oneWay, istanbul: twoWay, izmir: twoWay, santiago: twoWay,
   talca: twoWay, temuco: twoWay, 'las-condes-el-golf': twoWay,
   'buenos-aires': pedestrian, 'buenos-aires-blue': pedestrian,
 }
 const fields = {
+  pune: ['name2', 'Second line'],
+  chengdu: ['name2', 'Pinyin'],
+  amman: ['name2', 'English name'],
+  khartoum: ['name2', 'English name'],
+  yangon: ['name2', 'English name'],
+  'addis-ababa': ['name2', 'Romanization'],
   'ho-chi-minh-city': ['name2', 'Street type (above)'],
   bandung: ['name2', 'Sundanese name'],
   'kuala-lumpur': ['name2', 'Former name'],
@@ -106,6 +113,7 @@ const fields = {
 }
 
 const extraFields = {
+  amman: ['name3', 'Neighbourhood'],
   istanbul: ['name2', 'Neighbourhood'],
   izmir: ['name2', 'Neighbourhood'],
   ankara: ['name2', 'Neighbourhood'],
@@ -191,7 +199,7 @@ async function render() {
 }
 
 function select(id, sample) {
-  const previousAxis = additional.get('suffixDirection')?.value
+  const previousAxis = id === style ? additional.get('suffixDirection')?.value : undefined
   style = id
   localExample = sample
   const example = sample ?? examples.find(([key]) => key === id)[2][0]
@@ -220,6 +228,7 @@ function select(id, sample) {
     additional.set(key, input)
   }
   if (id === 'mumbai') add('district', 'English district', sample?.district)
+  if (id === 'amman') add('district', 'District', sample?.district)
   if (id === 'istanbul') add('block', 'TN number', sample?.block)
   if (id === 'new-delhi') {
     add('name4', 'Urdu name', sample?.name4)
@@ -251,13 +260,17 @@ function select(id, sample) {
     save.before(label)
     additional.set('outer', side)
   }
-  if (id === 'beijing') {
+  if (id === 'beijing' || id === 'chengdu') {
     const label = document.createElement('label')
     const axis = document.createElement('select')
-    for (const [value, title] of [['N', 'South → North'], ['E', 'West → East'], ['S', 'North → South'], ['W', 'East → West']]) {
+    const directions = id === 'chengdu'
+      ? [['', 'None'], ['N', 'North'], ['E', 'East'], ['S', 'South'], ['W', 'West']]
+      : [['N', 'South → North'], ['E', 'West → East'], ['S', 'North → South'], ['W', 'East → West']]
+    for (const [value, title] of directions) {
       axis.add(new Option(title, value))
     }
-    axis.value = sample ? sample.suffixDirection ?? 'N' : previousAxis ?? selected.suffixDirection ?? 'N'
+    const fallback = id === 'chengdu' ? '' : 'N'
+    axis.value = sample ? sample.suffixDirection ?? fallback : previousAxis ?? selected.suffixDirection ?? fallback
     axis.onchange = render
     label.append('Street direction', axis)
     save.before(label)

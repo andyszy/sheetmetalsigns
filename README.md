@@ -10,7 +10,7 @@ fabrication specifications.
 [![Street signs from London, Tokyo, Oakland, Stanford, Paris and New York](maker/public/street-signs.png)](https://tactile.earth/signs/)
 
 [Try Sign Maker](https://tactile.earth/signs/) to preview your street on
-159 designs with 366 examples and download a transparent PNG. Local examples appear by default;
+170 designs with 379 examples and download a transparent PNG. Local examples appear by default;
 type a name to compare it across cities, or clear it to restore the examples.
 These are city-inspired illustrations, not exact reproductions of municipal standards.
 For example, Athens uses drawn capitals based on the [Ermou plaque](https://commons.wikimedia.org/wiki/File:Place_name_sign,_Odos_Ermou_(cropped).jpg).
@@ -58,16 +58,15 @@ The links in the right column show the reference photos.
 
 ## City coverage and plate references
 
-The next 20 gaps after `b71cc0d` are listed by world rank below. The ranking is
-[UN DESA, World Urbanization Prospects 2025, Cities, F18/F19](https://population.un.org/wup/downloads?tab=Cities)
-([2025 rank extract](https://github.com/wesslvc/seji/blob/e25791072b6772a8dc8ffe0162fe970ab57660cf/abyss/js/city-stats.js)).
+Selected cities are listed below by world rank, using the 2025 population column in
+[UN DESA, World Urbanization Prospects 2025, Cities, F21](https://population.un.org/wup/downloads?tab=Cities).
 It uses mid-2025 DEGURBA urban centres, not municipal populations or 2026 projections.
 Counting aliases and examples such as Seoul, Osaka and Nagoya, all of the first
-52 now have an example. The next gap is Surat (53). Hajipur is the UN label
+52 and 63 of the first 76 have an example. The next gap is Surat (53). Hajipur is the UN label
 for an urban centre in Bihar, not a claim about the population of the town.
 
-Use the fragment after `#` as the library ID. Nine new designs and eleven
-examples on existing designs cover these places. Colours, proportions, lettering
+Use the fragment after `#` as the library ID. Photographed examples represent
+individual installations, not citywide standards. Colours, proportions, lettering
 and transliterations are illustrative unless specifically documented. No official
 logos, coats of arms or photographs are reproduced.
 
@@ -75,7 +74,8 @@ logos, coats of arms or photographs are reproduced.
 | ---: | --- | --- |
 | 20 | [Ho Chi Minh City](https://tactile.earth/signs/#ho-chi-minh-city) | [Vietnamese street-name format](https://luattoanquoc.com/kich-thuoc-bien-ten-duong-pho-duoc-quy-dinh-nhu-the-nao/): small `name2` above the name, inset white border. [Nguyễn Huệ junction](https://commons.wikimedia.org/wiki/Category:Street_signs_in_Vietnam). |
 | 23, 43, 45, 46, 47, 51 | [Shenzhen](https://tactile.earth/signs/#shenzhen), [Suzhou](https://tactile.earth/signs/#suzhou), [Hangzhou](https://tactile.earth/signs/#hangzhou), [Wuhan](https://tactile.earth/signs/#wuhan), [Tianjin](https://tactile.earth/signs/#tianjin), [Chongqing](https://tactile.earth/signs/#chongqing) | Share Beijing's layout. [GB 17733-2008](https://www.lzxq.gov.cn/doc/003/021/791/00302179132_fab7181e.pdf) puts Han above Pinyin; blue east–west, green north–south. Compass ends are illustrative, not verified installation bearings. |
-| 26, 30, 42 | [Lagos](https://tactile.earth/signs/#lagos), [Kinshasa](https://tactile.earth/signs/#kinshasa), [Dar es Salaam](https://tactile.earth/signs/#dar-es-salaam) | Plain signs only. [Lagos renaming](https://www.premiumtimesng.com/news/more-news/807821-google-maps-updates-renamed-lagos-streets-amid-controversy.html), [Kinshasa avenue markers](https://digitalcongo.org/detail2992-kinshasa-ngobila-lance-l-operation-d-immatriculation-des-parcelles-et-avenues) and [Dar es Salaam street sign](https://commons.wikimedia.org/wiki/File:Street_name,_Tanzania.jpg) do not establish a common design or a specific appearance for these streets. |
+| 26 | [Lagos](https://tactile.earth/signs/#lagos) | [Broad Street](https://commons.wikimedia.org/wiki/File:Sign-Post_of_Broad_Street,_Lagos,_Nigeria.jpg): yellow capitals and edge bands, with the photographed `STR` abbreviation. |
+| 30 | [Kinshasa](https://tactile.earth/signs/#kinshasa) | Plain example only. The [avenue marker programme](https://digitalcongo.org/detail2992-kinshasa-ngobila-lance-l-operation-d-immatriculation-des-parcelles-et-avenues) does not establish a layout for this street. |
 | 28 | [Luanda](https://tactile.earth/signs/#luanda) | [Rua de Cassange in Cazenga](https://luanda.gov.ao/web/noticias/ruas-do-tala-hady-no-munic%C3%ADpio-do-cazenga-ganham-nomes-oficiais-em-dia-de-visita-do-governador-provincial-de-luanda). Brass on stone is one [permitted material combination](https://lex.ao/docs/presidente-da-republica/2019/decreto-presidencial-n-o-162-19-de-20-de-maio/), not a verified installation. |
 | 31 | [Bogotá](https://tactile.earth/signs/#bogota) | [Vial, not house-number plates](https://bogota.gov.co/mi-ciudad/hacienda/nomenclatura-vial-y-domiciliaria-en-bogota-que-es-y-mas-informacion). `name2` gives the [common name on this stretch of Calle 13](https://www.canalcapital.gov.co/general/los-verdaderos-nombres-de-algunas-avenidas-de-bogota/). |
 | 32 | [Lima](https://tactile.earth/signs/#lima) | Historic [yellow name-only plaque](https://andina.pe/agencia/noticia-aniversario-lima-un-recorrido-sus-cuadras-y-jirones-antano-781754.aspx), not modern signage. Espaderos is a former block name on Jirón de la Unión. |
@@ -83,9 +83,20 @@ logos, coats of arms or photographs are reproduced.
 | 38 | [Tehran](https://tactile.earth/signs/#tehran) | [Newer white-on-blue Persian and Latin plates](https://wiki.openstreetmap.org/wiki/Iran/Tagging_rules), not the earlier wall plaques. |
 | 40 | [Bandung](https://tactile.earth/signs/#bandung) | [Latin over Sundanese](https://bandungbergerak.id/article/detail/1546038703/aksara-sunda-di-papan-nama-jalan-antara-simbol-dan-salah-tulis), using the [abbreviated Braga inscription](https://id.wikipedia.org/wiki/Jalan_Braga). |
 | 41 | [Kuala Lumpur](https://tactile.earth/signs/#kuala-lumpur) | [Jalan Tuanku Abdul Rahman](https://commons.wikimedia.org/wiki/File:Batu_Road_street_sign_(new_%26_old),_central_Kuala_Lumpur.jpg): clear `name2` to remove the smaller white former-name plate. “Jalan Batu Road” retains the photographed redundancy. |
+| 42 | [Dar es Salaam](https://tactile.earth/signs/#dar-es-salaam) | [Mt. Mahenge](https://commons.wikimedia.org/wiki/File:Street_name,_Tanzania.jpg): dark lettering and an inset rule on yellow. |
 | 48 | [Alexandria](https://tactile.earth/signs/#alexandria) | [Arabic–French blue enamel](https://bdd.cealex.org/rues_alexandrie/rues_alexandrie_EN/), [Rue Adib Bey Isaac](https://commons.wikimedia.org/wiki/Category:Street_signs_in_Alexandria). Other periods and languages coexist. |
 | 50 | [Johannesburg](https://tactile.earth/signs/#johannesburg) | [JRA street-name drawing](https://jra.org.za/wp-content/uploads/2023/08/GL-1.1-SAMPLE.pdf) allows variants. Vilakazi Street in Soweto uses the existing Cape Town light blade here, not a new municipal design. |
 | 52 | [Riyadh](https://tactile.earth/signs/#riyadh) | [Saudi street naming rules](https://momah.gov.sa/sites/default/files/2025-01/Bureau%20of%20Experts%20at%20the%20C.pdf): prominent Arabic with optional English below. The green background is an interpretation. |
+| 55 | [Pune](https://tactile.earth/signs/#pune) | [Shivaji Maharaj Road](https://commons.wikimedia.org/wiki/File:Marathi_sign_board_of_Chhatrapati_Shivaji_Maharaj_Road_in_Pune.jpg): Marathi municipal heading, violet pointed ends and optional second line. Emblems omitted. |
+| 56 | [Khartoum](https://tactile.earth/signs/#khartoum) | [Al-Mak Nimir Street](https://commons.wikimedia.org/wiki/File:Al-Mak_Nimir_Street_(Khartoum)_001.jpg): Arabic above Latin, retaining the photographed capitalization. |
+| 57, 67 | [Nanjing](https://tactile.earth/signs/#nanjing), [Shenyang](https://tactile.earth/signs/#shenyang) | Shared China layout based on [Nanjing guidelines](https://news.ifeng.com/c/7fa4r7Ifn8y), [Zhuangyuanjing](https://commons.wikimedia.org/wiki/File:Sign_of_Zhuangyuanjing_Lane.jpg) and [Shenyang’s colour and Pinyin rules](https://news.sohu.com/20110308/n279703461.shtml). End markers are illustrative; no terminus dots. |
+| 59 | [Addis Ababa](https://tactile.earth/signs/#addis-ababa) | [Tewodros Street](https://commons.wikimedia.org/wiki/File:Men_by_Sign_for_Tewodros_Street_-_Addis_Ababa_-_Ethiopia_(8744257688).jpg): dark Ethiopic above blue Latin on white. |
+| 60 | [Abidjan](https://tactile.earth/signs/#abidjan) | [Cocody](https://commons.wikimedia.org/wiki/File:Signal%C3%A9tique_de_rue_-_Cocody_-_Abidjan.jpg): blue Rue L9 and Rue L8A plates without the crest, not the full [road-class system](https://www.aip.ci/cote-divoire-aip-le-mclu-presente-la-typologie-des-plaques-de-signalisation-dadressage/). |
+| 62 | [Amman](https://tactile.earth/signs/#amman) | [Al-Attar Street](https://commons.wikimedia.org/wiki/File:Official_street_sign_of_Yaser_Abdullah_Al-Attar_Street_in_Amman.jpg): Arabic over English. The left panel takes `district`, `name3` (neighbourhood) and `arrow` (left or right). |
+| 64 | [Chengdu](https://tactile.earth/signs/#chengdu) | [Baisi Jie](https://commons.wikimedia.org/wiki/File:Street_sign_of_Baisi_%28white_silk%29_Street_in_Chengdu.jpg): blue with one optional `suffixDirection` after the Pinyin, independent of colour. |
+| 65 | [Nairobi](https://tactile.earth/signs/#nairobi) | [Gigiri Drive and United Nations Crescent](https://commons.wikimedia.org/wiki/File:Gigiri-drive-united-nations-crescent-gigiri-2025.jpg): narrow dark capitals on a light blade. |
+| 70 | [Yangon](https://tactile.earth/signs/#yangon) | [U Wisara Road](https://commons.wikimedia.org/wiki/File:Zawgyi_Street.jpg): [Burmese spelling](https://www.moi.gov.mm/iprd/news/24960) above English on blue. |
+| 71 | [Accra](https://tactile.earth/signs/#accra) | [Ghana operational guide, pp. 18–20](https://luspa.gov.gh/wp-content/uploads/2024/02/STREET-NAMING-AND-PROPERTY-NUMBERING-OPERATIONAL-GUIDE.pdf#page=34): Kwame Nkrumah Ave on the 1 m × 250 mm blank. Black on white is one permitted option, not a claim about the installed colour. |
 
 For the China card, `suffixDirection` is the right-hand compass end (`N` by
 default, or `E`, `S`, `W`). `#beijing`, `#ahmedabad` and `#cape-town` still
@@ -284,7 +295,7 @@ San Francisco fits stock blanks by changing letter widths and spacing; names
 too long for the narrowest series get a longer blank. Unsupported runs use
 Overpass. Characters outside the bundled coverage, including Japanese,
 Chinese, Bengali, Arabic, Hebrew, Thai, Devanagari, Gurmukhi, Kannada,
-Gujarati, Tamil, Telugu and uncommon Hangul,
+Gujarati, Tamil, Telugu, Ethiopic, Myanmar and uncommon Hangul,
 require device fonts. Plain signs measure them
 on a canvas when available and estimate by script otherwise. See [FONTS.md](FONTS.md) for file sizes and licenses.
 

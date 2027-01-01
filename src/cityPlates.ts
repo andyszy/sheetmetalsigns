@@ -74,4 +74,60 @@ function lima({ name }: Sign) {
   return d
 }
 
-export const cityPlates = { 'ho-chi-minh-city': hoChiMinhCity, bandung, 'kuala-lumpur': kualaLumpur, luanda, bogota, lima }
+function lagos({ name }: Sign) {
+  const street = label(name.trim().toUpperCase(),'Roboto',33)
+  const yellow = '#ffec22'
+  const d = plate(Math.max(218,street.width+22),66,.2,yellow,0)
+  rect(d,0,7,d.width,52,0,'#854533')
+  center(d,street,49,yellow)
+  return d
+}
+
+function darEsSalaam({ name }: Sign) {
+  const street = label(name.trim().toUpperCase(),'Barlow Condensed',31)
+  const d = plate(Math.max(204,street.width+42),62,.16,'#eca62c',2)
+  const ink = '#201d1b'
+  rect(d,5,5,d.width-22,52,1,ink,1.5)
+  center(d,street,46,ink,d.width/2-6)
+  return d
+}
+
+function nairobi({ name }: Sign) {
+  const street = label(name.trim().toUpperCase(),'Barlow Condensed',28,.04)
+  const d = plate(Math.max(280,street.width+58),46,.15,'#fff9ed',0)
+  center(d,street,37,'#283f68')
+  return d
+}
+
+function abidjan({ name }: Sign) {
+  const street = label(name.trim().toUpperCase(),'Arimo Bold',22,.025)
+  const d = plate(Math.max(200,street.width+60),85,.3,'#223f73',0)
+  frame(d,4,'#efe3c5',1.5)
+  center(d,street,54,'#efe3c5')
+  return d
+}
+
+function accra({ name }: Sign) {
+  const street = label(name.trim(),'Arimo Bold',30)
+  const d = plate(400,100,.25,'#fff',0)
+  street.scale = Math.min(1,372/street.width)
+  center(d,street,50+15*street.scale,'#111')
+  for (const x of [6,200,394]) for (const y of [6,94]) rect(d,x-2,y-2,4,4,2,'#888')
+  return d
+}
+
+function addisAbaba({ name, name2 }: Sign) {
+  const local = label(name.trim(),'Overpass',24,0,true)
+  const latin = label(name2?.trim() ?? '','Archivo Narrow',23,.02)
+  const h = local.ascent+local.descent+30+(latin.width ? 34 : 0)
+  const d = plate(Math.max(252,local.width+34,latin.width+34),h,.3,'#fafafa',0)
+  frame(d,2,'#90a8c4',4)
+  center(d,local,15+local.ascent,'#16171b')
+  center(d,latin,h-15,'#183d76')
+  return d
+}
+
+export const cityPlates = {
+  'ho-chi-minh-city': hoChiMinhCity, bandung, 'kuala-lumpur': kualaLumpur, luanda, bogota, lima,
+  lagos, 'dar-es-salaam': darEsSalaam, nairobi, abidjan, accra, 'addis-ababa': addisAbaba,
+}

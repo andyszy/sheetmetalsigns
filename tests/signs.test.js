@@ -15,6 +15,9 @@ describe('local naming', () => {
       ['蘇州','CN','suzhou'], ['Hangchow','CN','hangzhou'], ['武漢','CN','wuhan'],
       ['Tientsin','CN','tianjin'], ['الإسكندرية','EG','alexandria'], ['Jozi','ZA','johannesburg'],
       ['Chungking','CN','chongqing'], ['Ar-Riyāḑ','SA','riyadh'],
+      ['南京市','CN','nanjing'], ['瀋陽','CN','shenyang'],
+      ['成都','CN','chengdu'], ['पुणे','IN','pune'], ['ရန်ကုန်','MM','yangon'],
+      ['አዲስ አበባ','ET','addis-ababa'], ['الخرطوم','SD','khartoum'], ['عمان','JO','amman'],
     ]) {
       expect(styleFor({city,country}),city).toBe(slug)
       expect(styleFor({city,country:'US'}),city).toBeUndefined()

@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest'
 import { asia } from '../src/asia.ts'
+import { urduArabic } from '../src/urduArabic.ts'
 
 const labels = d => d.items.filter(item => item.kind === 'text')
 
@@ -13,6 +14,24 @@ it('changes the shared Chinese plate by axis, not by city', () => {
   expect(labels(east).map(t => t.value)).toEqual(['西','W','东','E',road.name,'SHENNAN DADAO'])
   expect(labels(west).slice(0,4).map(t => t.value)).toEqual(['东','E','西','W'])
   expect(labels(north).slice(0,4).map(t => t.value)).toEqual(['南','S','北','N'])
+})
+
+it('keeps Chengdu blue with one optional compass end after the Pinyin', () => {
+  const road = {name:'白丝街',name2:'Baisi Jie'}
+  const west = asia.chengdu({...road,suffixDirection:'W'})
+  const north = asia.chengdu({...road,suffixDirection:'N'})
+  expect(west.items[0].color).toBe(north.items[0].color)
+  expect(labels(west).slice(-3).map(t => t.value)).toEqual(['BAISI JIE','西','W'])
+  expect(labels(asia.chengdu(road)).at(-1).value).toBe('BAISI JIE')
+})
+
+it('keeps Amman’s area panel independent of the street and optional arrow', () => {
+  const road = {name:'شارع',name2:'Street'}
+  const area = {district:'منطقة وادي السير',name3:'حي الروابي'}
+  const full = urduArabic.amman({...road,...area,arrow:'left'})
+  expect(labels(full).map(t => t.value)).toEqual([area.district,area.name3,road.name,'STREET'])
+  expect(urduArabic.amman(road).width).toBeLessThan(full.width)
+  expect(urduArabic.amman({...road,...area,arrow:'right'}).items).not.toEqual(full.items)
 })
 
 it('keeps the Zaa’beel badge and district off the standard Dubai plate', () => {
