@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sheetmetalsigns — Station nameboards</title>
+  <style>
+    body { margin: 24px auto; width: min(94%, 1320px); background: #d2e1eb; color: #182e40; font: 16px system-ui, sans-serif }
+    h1 { margin: 0 0 6px; letter-spacing: -.04em }
+    p { margin: 0 0 24px }
+    main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 470px), 1fr)); gap: 22px 32px }
+    figure { margin: 0; border-top: 1px solid #96afc1; min-width: 0; display: grid; grid-template-rows: auto 1fr }
+    figcaption { padding: 8px 0 12px; font-weight: 600 }
+    canvas { place-self: center; max-width: 100%; height: auto; filter: drop-shadow(0 2px 2px #15304442) }
+    [role=alert] { color: #932136 }
+  </style>
+</head>
+<body>
+  <h1>Station nameboards</h1>
+  <p>Platform lettering studies · Illustrations, not current service information</p>
+  <main aria-busy="true"></main>
+  <script type="module">
+    import { drawStationBoard, stationBoardFonts, stationBoardRatio } from '../dist/station-board.js'
+    import { load } from '../dist/fonts.js'
+
+    const examples = [
+      ['caltrain', 'Caltrain · ID-1 Type 1', { name:'San Carlos' }],
+      ['caltrain', 'Caltrain · ID-1 Type 2', { name:'S. San Francisco' }],
+      ['nyc', 'New York · station name', { name:'Times Sq-42 St' }],
+      ['nyc', 'New York · Flushing', { name:'Times Sq-42 St', lines:['7','7X'] }],
+      ['nyc', 'New York · Pelham', { name:'Parkchester', lines:['6','6X'] }],
+      ['nyc', 'New York · Culver', { name:'York St', lines:['F','FX'] }],
+      ['mtr', 'Hong Kong · MTR', { name:'九龍塘', name2:'Kowloon Tong' }],
+      ['mtr', 'Hong Kong · optional line label', { name:'九龍塘', name2:'Kowloon Tong', lineColor:'#00af41', lines:['KTL'] }],
+      ['bart', 'Bay Area · BART', { name:'16th St Mission' }],
+      ['muni', 'San Francisco · Muni', { name:'Castro' }],
+      ['chicago', 'Chicago · CTA', { name:'Morgan', lines:['Green','Pink'] }],
+      ['washington', 'Washington · Metro', { name:'Fort Totten' }],
+      ['tube', 'London · Underground', { name:'King’s Cross St Pancras', lineColor:'#0098d4' }],
+      ['metro', 'Paris · Métro', { name:'Edgar Quinet' }],
+      ['vta', 'Santa Clara Valley · VTA', { name:'Whisman' }],
+      ['la-metro', 'Los Angeles · Metro', { name:'Historic Broadway' }],
+      ['tokyo-metro', 'Tokyo Metro', { name:'青山一丁目', name2:'Aoyama-itchome', name3:'あおやまいっちょうめ', code:'G04', lineColor:'#ffcc00' }],
+      ['toei', 'Tokyo · Toei', { name:'高輪台', name2:'Takanawadai', name3:'たかなわだい', code:'A06', lineColor:'#e85298' }],
+      ['jr-east', 'Tokyo · JR East', { name:'東京', name2:'Tōkyō', name3:'とうきょう', lineColor:'#80c342', code:'JY01' }],
+      ['seoul', 'Seoul · Line 2', { name:'강남', name2:'Gangnam', name3:'江南', code:'222' }],
+      ['mrt', 'Singapore · MRT', { name:'Fort Canning', name2:'福康宁', code:'DT20', lineColor:'#005ec4' }],
+      ['bangkok', 'Bangkok · MRT', { name:'บางอ้อ', name2:'Bang O', code:'BL08' }],
+      ['stockholm', 'Stockholm · Tunnelbana', { name:'T-Centralen', lineColor:'#45ae79' }],
+      ['prague', 'Prague · Metro', { name:'Jiřího z Poděbrad', lineColor:'#48852f' }],
+      ['warsaw', 'Warsaw · Metro', { name:'Rondo ONZ', lineColor:'#cf2928' }],
+      ['sao-paulo', 'São Paulo · Metrô', { name:'Armênia' }],
+      ['mexico-city', 'Mexico City · Metro', { name:'Eugenia', lineColor:'#9f9825' }],
+      ['skyline', 'Honolulu · Skyline', { name:'Hō‘ae‘ae', name2:'West Loch' }],
+    ]
+    const gallery = document.querySelector('main')
+    try {
+      for (const [system, title, sign] of examples) {
+        const figure = document.createElement('figure')
+        const caption = document.createElement('figcaption')
+        caption.textContent = title
+        const canvas = document.createElement('canvas')
+        canvas.setAttribute('aria-label', [sign.name, sign.name2, sign.name3, sign.code, ...sign.lines ?? []].filter(Boolean).join(', '))
+        canvas.width = 280*stationBoardRatio(system)
+        canvas.height = 280
+        canvas.style.width = `${canvas.width/2}px`
+        await load(stationBoardFonts(system,sign), { base:new URL('../fonts/',import.meta.url) })
+        drawStationBoard(canvas.getContext('2d'),system,sign,canvas.width,canvas.height)
+        figure.append(caption,canvas)
+        gallery.append(figure)
+      }
+    } catch (error) {
+      const note = document.createElement('p')
+      note.setAttribute('role','alert')
+      note.textContent = `Could not draw signs: ${error.message}`
+      gallery.prepend(note)
+      throw error
+    } finally {
+      gallery.setAttribute('aria-busy','false')
+    }
+  </script>
+</body>
+</html>
