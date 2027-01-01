@@ -3,7 +3,7 @@ import { coverage, load, type Font, type FontOptions } from './fonts.js'
 export type TransitSystem = 'nyc' | 'tube' | 'metro' | 'bart' | 'muni' | 'vta' | 'skyline' |
   'tokyo-metro' | 'toei' | 'mtr' | 'mrt' | 'mexico-city' | 'sao-paulo' | 'bangkok' |
   'stockholm' | 'prague' | 'chicago' | 'washington' | 'seoul' | 'jr-east' | 'la-metro' |
-  'warsaw' | 'caltrain'
+  'warsaw' | 'caltrain' | 'berlin' | 'vienna'
 
 const tube = { family: 'SMS Daikonic Transit Sans', weight: 600, file: 'DaikonicTransitSans-VF.woff2' }
 const song = { family: 'SMS MetroSong TC', weight: 600, file: 'MetroSongTC-Medium.woff2' }
@@ -22,7 +22,7 @@ const preferred: Partial<Record<TransitSystem, string>> = {
 
 export function transitFont(system: TransitSystem, text: string): { family: string; weight: number; fonts: Font[] } {
   switch (system) {
-    case 'nyc': case 'bart': case 'chicago':
+    case 'nyc': case 'bart': case 'chicago': case 'vienna':
       return { family: helvetica, weight: 700, fonts: [] }
     case 'caltrain':
       return { family: '"Helvetica Neue", "Helvetica Neue LT Std 65 Medium", Helvetica, Arial, sans-serif', weight: 500, fonts: [] }
@@ -47,8 +47,8 @@ export function transitFont(system: TransitSystem, text: string): { family: stri
       return { family: `Helvetica, "Helvetica Neue", "Source Sans 3", ${chinese}sans-serif`, weight: song.weight, fonts }
     }
     case 'mrt': case 'bangkok': case 'metro': case 'muni': case 'vta': case 'skyline':
-    case 'mexico-city': case 'stockholm': case 'prague': case 'la-metro': case 'warsaw': {
-      const face = system === 'la-metro' ? 'DINish'
+    case 'mexico-city': case 'stockholm': case 'prague': case 'la-metro': case 'warsaw': case 'berlin': {
+      const face = system === 'la-metro' || system === 'berlin' ? 'DINish'
         : system === 'metro' || system === 'mrt' ? 'Barlow Condensed'
         : system === 'stockholm' || system === 'prague' || system === 'warsaw' ? 'Overpass' : 'Barlow'
       const { fonts } = coverage(text.normalize('NFC'),face)

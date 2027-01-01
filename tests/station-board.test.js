@@ -37,6 +37,34 @@ function render(system, sign, width = stationBoardRatio(system)*100) {
   return { text, panels, discs, diamonds, label: value => text.find(label => label.value === value) }
 }
 
+it('keeps a single sharp S on the Berlin strip and ignores platform metadata', () => {
+  const sign = { name:'Yorckstraße', name2:'Berlin', code:'Y', lines:['U7'], lineColor:'#009bd5' }
+  const { text, panels } = render('berlin',sign)
+  expect(text.map(t => t.value)).toEqual(['YORCKSTRAẞE'])
+  expect(panels).toEqual(render('berlin',{name:sign.name}).panels)
+  const [font] = stationBoardFonts('berlin',sign)
+  expect(font.family).toBe('SMS DINish')
+  expect(text[0].font).toContain(font.family)
+})
+
+it('colors only the Vienna name field from explicit platform data', () => {
+  const sign = { name:'Schwedenplatz', lines:['U1','U4'], name2:'Wien', name3:'Vienna' }
+  const plain = render('vienna',sign)
+  const red = render('vienna',{...sign,lineColor:'#c8102e'})
+  expect(plain.panels).toEqual(render('vienna',{name:sign.name}).panels)
+  expect(red.panels).toEqual([{ x:0,y:0,w:800,h:100,color:'#c8102e' }])
+  expect(red.text).toEqual([expect.objectContaining({ value:sign.name,color:'#fff' })])
+  expect(stationBoardFonts('vienna',sign)).toEqual([])
+})
+
+it.each([['berlin','Parchimer Allee'],['vienna','Großfeldsiedlung']])('fits and centers long %s names', (system,name) => {
+  const [label] = render(system,{name},350).text
+  expect(label.left).toBeGreaterThan(0)
+  expect(label.left+label.right).toBeCloseTo(350)
+  expect(label.top+label.bottom).toBeCloseTo(100)
+  expect(label.extra).toEqual([])
+})
+
 it('draws the San Carlos ID-1 light-pole sign, not the legacy all-caps fence panel', () => {
   const { panels, discs, label } = render('caltrain',{name:'San Carlos'})
   const name = label('San Carlos')

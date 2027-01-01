@@ -127,6 +127,7 @@ export const examples = [
   ['rome', 'Rome', [{ name: 'Via del Corso' }, { name: 'Piazza Navona' }]],
   ['venice', 'Venice', [{ name: 'Calle Larga' }, { name: 'Ponte de Rialto' }]],
   ['florence', 'Florence', [{ name: 'Via dei Calzaiuoli' }, { name: 'Ponte Vecchio' }]],
+  ['bologna', 'Bologna', [{ name: 'Piazza Sergio Vieira de Mello' }, { name: 'Via A. Cavalieri Ducati' }]],
   ['madrid', 'Madrid', [{ name: 'Calle del Sol' }, { name: 'Gran Vía' }]],
   ['barcelona', 'Barcelona', [{ name: 'Plaça de Catalunya' }, { name: 'Carrer de Mallorca' }, { name: 'La Rambla' }]],
   ['amsterdam', 'Amsterdam', [{ name: 'Prinsengracht' }, { name: 'Damrak' }]],

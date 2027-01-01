@@ -118,6 +118,18 @@ function florence({ name }: Sign) {
   return d
 }
 
+function bologna({ name }: Sign) {
+  const full = text(name)
+  const parts = /^(via|viale|piazza|piazzale|vicolo|corso|largo|corte|strada) (.+)$/i.exec(full)
+  const kind = label(parts?.[1].toLowerCase() ?? '','Archivo Narrow Regular',15)
+  const street = label(parts?.[2] ?? full,'Archivo Narrow',34)
+  const d = plate(Math.max(264,street.width+46),104,.23,'#fff',10)
+  frame(d,5,'#19488e',3,7)
+  put(d,kind,d.width-18,31,'#111','right')
+  center(d,street,kind.width ? 76 : 65,'#111')
+  return d
+}
+
 function madrid({ name }: Sign) {
   const words = capitals(name).match(/^(CALLE DE LA|CALLE DEL|CALLE DE|PLAZA DE|CALLE|PLAZA) (.+)$/)
   const w = 192
@@ -423,7 +435,7 @@ function moscow({ name, name2, block }: Sign) {
 }
 
 export const europe = {
-  lisbon, rome, venice, florence, madrid, barcelona, amsterdam, vienna, prague, budapest,
+  lisbon, rome, venice, florence, bologna, madrid, barcelona, amsterdam, vienna, prague, budapest,
   copenhagen, stockholm, helsinki, 'helsinki-old': helsinkiOld, brussels, dublin, edinburgh, liverpool, athens, zurich,
   warsaw, szczecin, moscow,
 }

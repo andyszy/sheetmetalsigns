@@ -10,6 +10,7 @@ export const typefaces = {
   abidjan: 'Older Cocody street plates. The municipal crest is omitted.',
   'addis-ababa': 'Oswald approximates the Latin line on Tewodros Street. The preview needs an Ethiopic device font.',
   yangon: 'Burmese above Latin on U Wisara Road. The preview needs a Myanmar device font.',
+  bologna: 'Photographed plates use a small street type above the mixed-case name. The preview uses Archivo Narrow and omits the dedication.',
   // City of Sydney, standard drawing 6.2.1 (linked in README).
   sydney: 'Gill Sans Regular for both street names and numbers.',
   melbourne: 'Narrow lettering as on Rush Place. The council logo is omitted.',

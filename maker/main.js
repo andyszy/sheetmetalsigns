@@ -1,4 +1,4 @@
-import { chicagoLines, draw, letteringFor, loadFonts, measure, styleFor, toSVG, transitFont } from '../dist/index.js'
+import { chicagoLines, draw, letteringFor, loadFonts, loadTransitFonts, measure, styleFor, toSVG } from '../dist/index.js'
 import { drawStation, showStations, stations } from './stations.js'
 import { typefaces } from './typefaces.js'
 import { examples } from '../demo/signs.js'
@@ -174,11 +174,17 @@ async function render() {
     let stacks
     if (station) {
       const board = station.role === 'overhead'
-        ? { role: station.role, line: sign.line, left: sign.name, right: detail.value.trim() || detail.placeholder, reverse: sign.face === 'Reverse' }
-        : { role: station.role, line: sign.line, name: sign.name }
+        ? { ...station, line: sign.line, left: sign.name, right: detail.value.trim() || detail.placeholder, reverse: sign.face === 'Reverse' }
+        : { ...station, line: sign.line ?? station.line, name: sign.name }
+      const face = await loadTransitFonts(board.system, sign.name, fonts)
+      if (current !== revision) return
       drawStation(canvas, board, 2400)
-      stacks = [transitFont('chicago', sign.name).family]
-      document.querySelector('#reference').textContent = 'Chicago rail signs: local bold sans serif, with estimated proportions. No agency logos or embedded fonts.'
+      stacks = [face.family]
+      document.querySelector('#reference').textContent = {
+        chicago: 'Chicago rail signs: local bold sans serif, with estimated proportions. No agency logos or embedded fonts.',
+        berlin: 'Berlin U7: DINish approximates the spaced capitals on the white station strips.',
+        vienna: 'Vienna U1: local bold sans serif on red. Typeface, colour and proportions are estimates.',
+      }[board.system]
     } else {
       await loadFonts(style, sign, fonts)
       if (current !== revision) return
@@ -245,7 +251,7 @@ function select(id, sample) {
       save.before(label)
       additional.set(key, input)
     }
-    choice('line', 'Line', chicagoLines, station.line)
+    if (station.system === 'chicago') choice('line', 'Line', chicagoLines, station.line)
     if (overhead) choice('face', 'Board face', ['Front', 'Reverse'], 'Front')
     render()
     return
@@ -447,7 +453,7 @@ function showSelection() {
     clearTimeout(timer)
     transit.hash = station.slug
     local.parentElement.hidden = true
-    showStations(document.querySelector('#station-cards'), station)
+    showStations(document.querySelector('#station-cards'), station, fonts)
     select(station.slug, station)
     return
   }

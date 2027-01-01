@@ -215,6 +215,20 @@ try {
   const board = page.waitForEvent('download')
   await page.click('#save')
   assert.equal((await board).suggestedFilename(),'chicago-overhead-sign.png')
+  for (const [slug, height, name] of [['berlin-yorckstrasse',240,'Yorckstraße'],['vienna-kagran',300,'Kagran']]) {
+    await page.click(`#station-cards a[href="#${slug}"]`)
+    await page.waitForSelector(`canvas[aria-label^="${name},"]`)
+    assert.equal(await page.locator('.fields select').count(),0)
+    await page.fill('#street','Großfeldsiedlung Parchimer Allee')
+    await page.waitForSelector('canvas[aria-label^="Großfeldsiedlung Parchimer Allee,"]')
+    const download = page.waitForEvent('download')
+    await page.click('#save')
+    const file = await download
+    assert.equal(file.suggestedFilename(),`${slug}-sign.png`)
+    const png = await readFile(await file.path())
+    assert.equal(png.readUInt32BE(16),2400)
+    assert.equal(png.readUInt32BE(20),height)
+  }
   assert.equal(await page.evaluate(() => document.body.scrollWidth),380)
   await page.click('#streets')
   await page.waitForSelector('canvas[aria-label*="Akbar Road"]')

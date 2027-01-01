@@ -10,7 +10,7 @@ fabrication specifications.
 [![Street signs from London, Tokyo, Oakland, Stanford, Paris and New York](maker/public/street-signs.png)](https://tactile.earth/signs/)
 
 [Try Sign Maker](https://tactile.earth/signs/) to preview your street on
-171 designs with 380 examples and download a transparent PNG. Local examples appear by default;
+172 designs with 382 examples and download a transparent PNG. Local examples appear by default;
 type a name to compare it across cities, or clear it to restore the examples.
 These are city-inspired illustrations, not exact reproductions of municipal standards.
 For example, Athens uses drawn capitals based on the [Ermou plaque](https://commons.wikimedia.org/wiki/File:Place_name_sign,_Odos_Ermou_(cropped).jpg).
@@ -105,6 +105,14 @@ open the original examples. `styleFor` returns the city ID even when the
 renderer is shared; the plain examples do not introduce a country-wide fallback.
 
 ### Other local references
+
+[Bologna](https://tactile.earth/signs/#bologna) follows the photographed
+[Piazza Sergio Vieira de Mello](https://commons.wikimedia.org/wiki/File:Bologna_-_piazza_Sergio_Vieira_de_Mello_-_segnale_di_nome-strada.jpg)
+and [Via A. Cavalieri Ducati](https://commons.wikimedia.org/wiki/File:Via_A._Cavalieri_Ducati.JPG)
+plates: a blue inset border on white, black street type at the upper right and a
+larger mixed-case name below. The [municipal regulation](https://www.comune.bologna.it/myportal/C_A944/api/content/download?id=68188c7b2f8c79009ab87273)
+documents the colours. [OFL Archivo Narrow](FONTS.md) approximates the lettering;
+the geometry is independently drawn and the dedication is omitted.
 
 [Fukuoka · Tenjin 2006](https://tactile.earth/signs/#fukuoka-tenjin) is a separate
 historical design. Its gray face and green marker strip are based on
@@ -228,7 +236,8 @@ not agency endorsements or exact reproductions.
 
 | System IDs | Type choice |
 | --- | --- |
-| `nyc`, `bart`, `chicago` | Local Helvetica first, then Helvetica Neue, Arial and sans-serif. See [Paul Shaw on the New York subway](https://mitpress.mit.edu/9780262015486/helvetica-and-the-new-york-city-subway-system/). |
+| `nyc`, `bart`, `chicago`, `vienna` | Local Helvetica first, then Helvetica Neue, Arial and sans-serif. See [Paul Shaw on the New York subway](https://mitpress.mit.edu/9780262015486/helvetica-and-the-new-york-city-subway-system/). |
+| `berlin` | DINish 600 for the tracked U7 capitals. This and Vienna's Helvetica stack are substitutes, not identifications of the original lettering. |
 | `caltrain` | Local Helvetica Neue 65 Medium (CSS 500), then Helvetica, Arial and sans-serif. [SD-3300, note 6](https://www.caltrain.com/media/36344/download?inline#page=19) specifies mixed case; [§10 14 55, 2.04](https://www.caltrain.com/media/36351/download?inline#page=139) specifies normal spacing. |
 | `sao-paulo` | [Frutiger for signage](https://www.metro.sp.gov.br/wp-content/uploads/2026/08/web_Guia-Rapido_REV-2.pdf), then the Helvetica stack. |
 | `washington` | Local [Helvetica Now Medium](https://www.wmata.com/initiatives/plans-and-projects/wayfinding/wayfinding-faq.html), then the Helvetica stack. |
@@ -300,6 +309,11 @@ unknown fields. No station lookup, romanization or translation is performed.
 - `mrt`: English, Chinese, Tamil. `bangkok`: Thai, English. Both take an
   optional `code`. `skyline`: Hawaiian name above the English location.
   `warsaw` is **Metro only**, not PKP. `chicago` uses `lines` as described below.
+- `berlin`: one white U-Bahn strip, uppercase with `ß` rendered as `ẞ`.
+  `vienna`: one mixed-case U-Bahn name on the platform's `lineColor`
+  (e.g. `{ name: 'Kagran', lineColor: '#c8102e' }` for U1). Choose a
+  dark enough field for white letters; without a color the field is gray.
+  Neither draws other rows, codes or route labels.
 - `lineColor` must be `#RRGGBB` where used. It colors supplied Japanese,
   Korean and Singapore codes, the Toei/JR East/Seoul bands, London,
   Stockholm and Warsaw stripes, Prague square or Mexico City field. Missing
@@ -314,12 +328,20 @@ for **one** variant. Photos are linked for comparison, not traced or shipped.
 No agency logos, station pictograms, murals, maps, exits, next stops or
 direction arrows are included. Photo credits below refer to the linked files.
 
+For Berlin and Vienna, [Transit Design Kit's signage presets](https://github.com/seventhmoon/transit-design-kit/tree/main/skills/rail-signage)
+did not cover these boards. Both use the existing Canvas renderer. Library
+redistribution adds no assets; retain the existing DINish license when shipping
+the font. Scenes, exports and merchandise gain no rights to reference photos,
+agency marks or local fonts; check the installed font's terms before embedding.
+
 | System | Reference and choice |
 | --- | --- |
 | `nyc` | [Times Sq-42 St](https://commons.wikimedia.org/wiki/File:42nd_Street_Times_Square_Station_Sign_001.jpg) (Kidfly182, CC BY-SA 4.0): left-aligned white mixed case below the fine rule on black. |
 | `mtr` | [Kowloon Tong](https://commons.wikimedia.org/wiki/File:MTR_ERL_Kowloon_Tong_Station_Name_Sign.jpg) (LN5806, CC BY-SA 3.0): dark overhead name field, larger Chinese over English. Not the station-specific tiled wall or calligraphy. |
 | `tube` | [London Underground Signs Manual](https://foi.tfl.gov.uk/FOI-0092-2526/lu-signs-manual.pdf): uppercase frieze, not a roundel. Standard 2,500 × 250 mm panel, 50 mm line strip and 90 mm lettering. |
 | `metro` | [Edgar Quinet](https://commons.wikimedia.org/wiki/File:Panneau_Station_Edgar_Quinet_M%C3%A9tro_Paris_Ligne_6_-_Paris_XIV_%28FR75%29_-_2022-07-04_-_1.jpg) (Chabe01, CC BY-SA 4.0): mixed case, white on deep blue. |
+| `berlin` | [BVG U7](https://www.bvg.de/de/verbindungen/linienuebersicht/u7), as documented in the 2023 archive of @UbahnBLN photos: [Parchimer Allee](https://github.com/aletrento/ubahn/blob/de11054424c56e5a68af7f3e9ee277c13ec0c906/img/Parchimer_Allee.jpeg) (roughly 10:1, capitals about three quarters of the strip height) and [Yorckstraße](https://github.com/aletrento/ubahn/blob/de11054424c56e5a68af7f3e9ee277c13ec0c906/img/Yorckstrasse.jpeg) (continuous band). Name area only, not the surrounding tilework or a system-wide BVG standard. |
+| `vienna` | [Wiener Linien U1 stops](https://www.wienerlinien.at/bf/lines/metro/U1__2.html). [Alamy photo captions 2XAJE7T and 2XAJE7P](https://www.alamy.com/stock-photo/u-bahn-station-sign-vienna-austria.html) describe red fields at Alte Donau and Schwedenplatz on 17 August 2022. [White lettering on line colors](https://madegooddesigns.com/vienna-u-bahn-font/); omit the separate [exit information](https://homepage.univie.ac.at/horst.prillinger/ubahn/english/stations.html). Centering, ratio and U1 red are illustrative, not measurements from the photos. |
 | `tokyo-metro`, `toei` | [Aoyama-itchome](https://commons.wikimedia.org/wiki/File:TokyoMetro-G04-Aoyama-itchome-station-sign-20240606-053812.jpg) and [Takanawadai](https://commons.wikimedia.org/wiki/File:Toei-subway-A06-Takanawadai-station-sign-20220306-153039.jpg) (LERK, CC BY-SA 4.0): code ring, large Japanese beside kana over Latin. Toei has a thinner ring and top stripe. See [Tokyo Metro’s sign revision](https://www.tokyometro.jp/corporate/newsletter/2015/153341.html). |
 | `jr-east` | [Tokyo](https://commons.wikimedia.org/wiki/File:Tokyo_Station_name_sign_JY01_20250829_104600.jpg) (Taufik, CC0): square code, kana below the main name, Latin below the band. |
 | `seoul` | [Gangnam](https://commons.wikimedia.org/wiki/File:Seoul-metro-222-Gangnam-station-sign-20181121-142734.jpg) (LERK, CC BY-SA 4.0): the identification portion only, with a numbered disc beside spaced Hangul. |
@@ -376,7 +398,9 @@ An 8:1 face (about 2.4 × 0.30 m in a scene), tab widths and type size are
 visual estimates, not installation specifications. This simplified illustration
 omits grid coordinates, wayfinding panels and logos. No photographs are included.
 
-Sign Maker's **Chicago ‘L’ signs** tab has four editable examples. After
+Sign Maker's **Station signs** tab includes two editable examples each for
+[Berlin U7](https://tactile.earth/signs/#berlin-yorckstrasse) and
+[Vienna U1](https://tactile.earth/signs/#vienna-kagran), plus four for Chicago. After
 `npm run maker`, serve `maker/dist/` and open `#chicago-roosevelt` or
 `#chicago-cermak-chinatown` for platforms, `#chicago-entrance` for the stair
 header or `#chicago-overhead` for the two-sided boarding guide. Changing

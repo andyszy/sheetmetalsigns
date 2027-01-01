@@ -30,6 +30,8 @@ const faces: Record<Exclude<TransitSystem, 'chicago'>, Face> = {
   nyc: { ratio: 6, background: '#080808', ink: '#fff' },
   tube: { ratio: 10, background: '#fff', ink: '#0019a8', caps: true },
   metro: { ratio: 6, background: '#080f39', ink: '#fff', height: 78 },
+  berlin: { ratio: 10, background: '#faf9f5', ink: '#161616', caps: true, tracking: .075, height: 78 },
+  vienna: { ratio: 8, background: '#515962', ink: '#fff', height: 61 },
   bart: { ratio: 9, background: '#fff', ink: '#101317' },
   muni: { ratio: 5, background: '#26262a', ink: '#fff', left: true, height: 58 },
   vta: { ratio: 5, background: '#f4f4f2', ink: '#24262a', caps: true, left: true, height: 44 },
@@ -63,8 +65,10 @@ function labels(system: TransitSystem, sign: StationBoard) {
   if (!sign.name.trim()) throw new RangeError('A station name is required')
   if (system === 'chicago') return { name: sign.name, second: '', third: '', code: '' }
   if (!faces[system]) throw new RangeError(`Unknown transit system: ${system}`)
-  const name = faces[system].caps ? sign.name.toUpperCase() : sign.name
-  const single = system === 'tube' || system === 'prague' || system === 'nyc' || system === 'caltrain'
+  // Keep the single sharp S on the Yorckstraße strip rather than expanding it to SS.
+  const display = system === 'berlin' ? sign.name.replaceAll('ß','ẞ') : sign.name
+  const name = faces[system].caps ? display.toUpperCase() : display
+  const single = ['tube','prague','nyc','caltrain','berlin','vienna'].includes(system)
   const code = ['seoul','tokyo-metro','toei','jr-east','mrt','bangkok'].includes(system) ? sign.code?.trim() : ''
   return {
     name: name.normalize('NFC'),
@@ -121,7 +125,7 @@ export function drawStationBoard(ctx: CanvasRenderingContext2D, system: TransitS
   const w = width/height*100
   const pad = Math.min(22,w*.055)
   const room = w-2*pad
-  const field = system === 'mexico-city' && line ? line : face.background
+  const field = (system === 'mexico-city' || system === 'vienna') && line ? line : face.background
   const ink = system === 'mexico-city' && line ? contrastingInk(line) : face.ink
   function rect(color: string, x: number, y: number, width: number, height: number) {
     ctx.fillStyle = color

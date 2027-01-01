@@ -36,6 +36,20 @@ describe('local naming', () => {
     expect(styleFor({city:'City of Sydney Council',country:'AU'})).toBe('sydney')
     expect(styleFor({city:'Warszawa',country:'PL'})).toBe('warsaw')
   })
+  it('separates Bologna’s lowercase street type from its mixed-case name', () => {
+    expect(styleFor({city:'Bologna',country:'IT'})).toBe('bologna')
+    expect(styleFor({city:'Bulåggna',country:'IT'})).toBe('bologna')
+    expect(styleFor({city:'Bulåggna',country:'US'})).toBeUndefined()
+    const sign = {name:'Via A. Cavalieri Ducati'}
+    const svg = toSVG('bologna',sign)
+    expect(svg).toMatch(/<rect [^>]+fill="#fff"\/><rect [^>]+stroke="#19488e"[^>]*\/>/)
+    expect(svg).toMatch(/>via<\/text><text [^>]+text-anchor="middle"[^>]*>A\. Cavalieri Ducati<\/text>/)
+    expect(toSVG('bologna',{name:'Sergio Vieira de Mello'}).match(/<text /g)).toHaveLength(1)
+    const longer = measure('bologna',{name:'Piazza Sergio Vieira de Mello'})
+    const short = measure('bologna',sign)
+    expect(longer.width).toBeGreaterThan(short.width)
+    expect(longer.height).toBe(short.height)
+  })
   it('uses Sydney stock blades and preserves descending address ranges', () => {
     const sign = {name:'George Street',block:'341 - 275'}
     expect(toSVG('sydney',sign)).toMatch(/>George St<.*>341 - 275</)
