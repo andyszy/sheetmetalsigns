@@ -1,4 +1,5 @@
-import { draw, letteringFor, loadFonts, measure, styleFor, toSVG } from '../dist/index.js'
+import { chicagoLines, draw, letteringFor, loadFonts, measure, styleFor, toSVG, transitFont } from '../dist/index.js'
+import { drawStation, showStations, stations } from './stations.js'
 import { typefaces } from './typefaces.js'
 import { examples } from '../demo/signs.js'
 
@@ -12,6 +13,8 @@ const styles = document.querySelector('#styles')
 const canvas = document.querySelector('canvas')
 const message = document.querySelector('[role=alert]')
 const save = document.querySelector('#save')
+const streets = document.querySelector('#streets')
+const transit = document.querySelector('#transit')
 const fonts = { base: './fonts/' }
 const oneWay = { '': 'None', left: 'Left', right: 'Right' }
 const twoWay = { ...oneWay, both: 'Both ways' }
@@ -136,7 +139,7 @@ const extraFields = {
   'london-banglatown': ['district', 'Postcode district'],
 }
 
-let style
+let style, station
 const additional = new Map()
 let localExample
 let revision = 0
@@ -159,14 +162,27 @@ async function render() {
   const from = additional.get('from')?.value.trim(), to = additional.get('to')?.value.trim()
   if (from && to) sign.range = { from, to }
   try {
-    await loadFonts(style, sign, fonts)
-    if (current !== revision) return
-    const { width, height } = measure(style, sign)
-    canvas.width = 2400
-    canvas.height = Math.round(canvas.width * height / width)
-    draw(canvas.getContext('2d'), style, sign, canvas)
+    let stacks
+    if (station) {
+      const board = station.role === 'overhead'
+        ? { role: station.role, line: sign.line, left: sign.name, right: detail.value.trim() || detail.placeholder, reverse: sign.face === 'Reverse' }
+        : { role: station.role, line: sign.line, name: sign.name }
+      drawStation(canvas, board, 2400)
+      stacks = [transitFont('chicago', sign.name).family]
+      document.querySelector('#reference').textContent = 'Chicago rail signs: local bold sans serif, with estimated proportions. No agency logos or embedded fonts.'
+    } else {
+      await loadFonts(style, sign, fonts)
+      if (current !== revision) return
+      const { width, height } = measure(style, sign)
+      canvas.width = 2400
+      canvas.height = Math.round(canvas.width * height / width)
+      draw(canvas.getContext('2d'), style, sign, canvas)
+      stacks = letteringFor(style, sign)
+      document.querySelector('#reference').textContent = typefaces[style] ? `On the street: ${typefaces[style]}` : ''
+      canvas.setAttribute('aria-label', [sign.name, sign.name2, sign.name3, sign.name4, sign.block, sign.district].filter(Boolean).join(', '))
+    }
     const lettering = new Set()
-    for (const stack of letteringFor(style, sign)) {
+    for (const stack of stacks) {
       for (const face of stack.replaceAll('"', '').split(', ')) {
         if (face === 'system-ui') {
           lettering.add('Device fonts')
@@ -178,8 +194,6 @@ async function render() {
       }
     }
     document.querySelector('#lettering').textContent = `Preview font choices: ${[...lettering].join(' · ') || 'Drawn lettering'}`
-    document.querySelector('#reference').textContent = typefaces[style] ? `On the street: ${typefaces[style]}` : ''
-    canvas.setAttribute('aria-label', [sign.name, sign.name2, sign.name3, sign.name4, sign.block, sign.district].filter(Boolean).join(', '))
     canvas.hidden = false
     save.disabled = false
   } catch (error) {
@@ -195,12 +209,14 @@ function select(id, sample) {
   style = id
   localExample = sample
   const example = sample ?? examples.find(([key]) => key === id)[2][0]
-  street.placeholder = example.name
-  if (sample) street.value = ''
-  const [key, title] = fields[id] ?? []
+  const overhead = station?.role === 'overhead'
+  street.previousElementSibling.textContent = overhead ? 'Front left destination' : station ? 'Station name' : 'Street name'
+  street.placeholder = overhead ? example.left : example.name
+  if (sample) street.value = station ? street.placeholder : ''
+  const [key, title] = overhead ? ['right', 'Front right destination'] : fields[id] ?? []
   detail.parentElement.hidden = !key
   detail.previousElementSibling.textContent = title ?? ''
-  detail.maxLength = key === 'name2' ? 60 : 24
+  detail.maxLength = overhead || key === 'name2' ? 60 : 24
   detail.placeholder = sample?.[key] ?? ''
   detail.value = sample ? [sample[key], key === 'block' && !id.startsWith('philadelphia') ? sample.suffixDirection : null].filter(v => v != null).join(' ') : ''
   const [extra, caption] = extraFields[id] ?? []
@@ -209,6 +225,22 @@ function select(id, sample) {
   third.value = sample?.[extra] ?? ''
   for (const input of additional.values()) input.parentElement.remove()
   additional.clear()
+  if (station) {
+    function choice(key, title, values, value) {
+      const label = document.createElement('label')
+      const input = document.createElement('select')
+      input.replaceChildren(...values.map(name => new Option(name)))
+      input.value = value
+      input.onchange = render
+      label.append(title, input)
+      save.before(label)
+      additional.set(key, input)
+    }
+    choice('line', 'Line', chicagoLines, station.line)
+    if (overhead) choice('face', 'Board face', ['Front', 'Reverse'], 'Front')
+    render()
+    return
+  }
   function add(key, title, value) {
     const label = document.createElement('label')
     const input = document.createElement('input')
@@ -292,6 +324,7 @@ function choose(card, sample, showSample, writeHash = true) {
   const changed = active !== card
   active = card
   selected = sample
+  streets.hash = sample.slug ?? card.id
   if (writeHash) history.replaceState(null, '', `#${sample.slug ?? card.id}`)
   card.radio.checked = true
   const grouped = card.choices.some(sign => sign.city)
@@ -358,6 +391,7 @@ samples.onchange = () => {
 }
 let timer
 street.oninput = () => {
+  if (station) return render()
   samples.checked = !street.value.trim()
   if (samples.checked) select(style, selected)
   else if (localExample) select(style)
@@ -372,17 +406,37 @@ function tryExample(sample) {
 }
 local.onchange = () => tryExample(active.choices[local.selectedIndex])
 document.querySelector('#sample').onclick = () => {
+  if (station) {
+    location.hash = stations[(stations.indexOf(station) + 1) % stations.length].slug
+    return
+  }
   const { choices } = active
   tryExample(localExample ? choices[(choices.indexOf(selected) + 1) % choices.length] : selected)
 }
 save.onclick = () => {
   const link = document.createElement('a')
-  link.download = `${selected.slug ?? style}-sign.png`
+  link.download = `${station?.slug ?? selected?.slug ?? style}-sign.png`
   link.href = canvas.toDataURL()
   link.click()
 }
 function showSelection() {
   const slug = location.hash === '#buenos-aires-casa' ? 'buenos-aires' : location.hash.slice(1)
+  station = stations.find(sign => sign.slug === slug)
+  document.querySelector('h1').textContent = station ? 'Station Sign Maker' : 'Street Sign Maker'
+  document.querySelector('#stations').hidden = !station
+  document.querySelector('#street-styles').hidden = !!station
+  document.querySelector('.guide').hidden = !!station
+  const [current, other] = station ? [transit, streets] : [streets, transit]
+  current.setAttribute('aria-current', 'page')
+  other.removeAttribute('aria-current')
+  if (station) {
+    clearTimeout(timer)
+    transit.hash = station.slug
+    local.parentElement.hidden = true
+    showStations(document.querySelector('#station-cards'), station)
+    select(station.slug, station)
+    return
+  }
   const card = cards.find(card => card.id === slug || card.choices.some(sign => sign.slug === slug)) ?? cards[0]
   samples.checked = true
   choose(card, card.choices.find(sign => sign.slug === slug) ?? card.choices[0], true, false)
