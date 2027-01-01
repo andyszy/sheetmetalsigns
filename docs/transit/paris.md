@@ -64,7 +64,9 @@ have been recorded.
 | Reference | What it may help inspect | Status on 2027-01-01 |
 | --- | --- | --- |
 | [Entrance signs in the Paris Métro](https://commons.wikimedia.org/wiki/Category:Entrance_signs_in_the_Paris_Metro) | Street-level entrances and access-marker variants | Category inspected through search result; individual author/licence not verified. |
+| [Belleville access-panel photo](https://commons.wikimedia.org/wiki/File:Panneau_Acc%C3%A8s_Station_M%C3%A9tro_Belleville_Boulevard_Belleville_-_Paris_XX_(FR75)_-_2022-01-07_-_1.jpg) | Contemporary entrance/access example; filename dates the photograph 2022-01-07 | File surfaced in the entrance category; author and exact licence not verified. |
 | [Signs in Louvre–Rivoli station](https://commons.wikimedia.org/wiki/Category:Signs_in_Louvre_-_Rivoli_metro_station) | Station/Line 1 nameplate and other station signs | Category inspected through search result; individual author/licence not verified. |
+| [Louvre–Rivoli Line 1 station-sign photo](https://commons.wikimedia.org/wiki/File:Panneau_Station_Louvre_Rivoli_M%C3%A9tro_Paris_Ligne_1_-_Paris_I_(FR75)_-_2022-06-29_-_1.jpg) | Platform/station nameplate candidate; filename dates the photograph 2022-06-29 | File surfaced in the station-sign category; author and exact licence not verified. |
 | [Paris Métro line signs by RATP](https://commons.wikimedia.org/wiki/Category:Signs_of_Paris_M%C3%A9tro_lines_by_RATP) | Line-sign and route-information examples | Category inspected through search result; individual author/licence not verified. |
 
 ## Sources and limitations
