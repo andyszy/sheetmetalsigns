@@ -21,6 +21,8 @@ the Tube map.
 | Evidence | Source | Checked |
 | --- | --- | --- |
 | London Underground signs manual: New Johnston Medium, mixed-case direction lettering, standard type sizes, panel and symbol rules | [LU Signs Manual (FOI copy)](https://foi.tfl.gov.uk/FOI-0092-2526/lu-signs-manual.pdf) and the historical [TfL-hosted PDF](http://content.tfl.gov.uk/lu-signs-manual.pdf) | 2027-01-01 |
+| Line Diagram Standard: Johnston 100 Medium and route/diagram construction units | [TfL Line Diagram Standard, issue 4](https://content.tfl.gov.uk/tfl-line-diagram-standard.pdf) | 2027-01-01 |
+| Official standards catalogue | [TfL Design Standards](https://tfl.gov.uk/info-for/suppliers-and-contractors/design-standards) | 2027-01-01 |
 | Corporate typeface, weights, headings/body copy and basic elements | [TfL Basic Elements Standard, issue 08](https://tfl.gov.uk/cdn/static/cms/documents/tfl-basic-elements-standards-issue-08.pdf) | 2027-01-01 |
 | Typeface/licensing application | [TfL font requests](https://tfl.gov.uk/info-for/business-and-advertisers/font-requests) and [Johnston 100 licence request](https://tfl.gov.uk/forms/12405.aspx) | 2027-01-01 |
 | Corporate, line and route colours | [TfL Colour Standard](https://content.tfl.gov.uk/tfl-colour-standard.pdf) | 2027-01-01 |
@@ -79,6 +81,9 @@ open substitute:
 | Condensed direction text in a preview | Archivo Narrow 700 or Barlow Condensed 600 | OFL | Approximation only; derive layout, do not claim official type |
 | Compact display text | DINish 600 or Oswald 600/700 | OFL | Approximation only |
 | Geometric bold transit-style text | Overpass 600 or Daikonic Transit Sans | OFL | Daikonic is separately attributed; neither is Johnston |
+| Johnston-like geometric fallback | [Cabin](https://github.com/google/fonts/tree/main/ofl/cabin) or [Jost](https://github.com/google/fonts/tree/main/ofl/jost) | SIL OFL 1.1 | External redistributable alternatives; verify the exact upstream files and licences before bundling |
+| Display-style approximation | [Hammersmith One](https://github.com/google/fonts/tree/main/ofl/hammersmithone) | SIL OFL 1.1 | Display-oriented approximation, not TfL-approved |
+| Johnston-derived research source | [Railway font OFL text](https://github.com/laird/traintracker/blob/c0a875571a1d8a818938eb6e5c32d8e0723e9a/fonts/OFL-railway.txt) | SIL OFL 1.1 | Record as a non-approved approximation only; verify the exact upstream provenance |
 
 The existing `FONTS.md` is the inventory of provenance and exact license
 files. Future renderer integration should declare “TfL-inspired” or
@@ -130,10 +135,26 @@ files. Future renderer integration should declare “TfL-inspired” or
 - “Way out” text is a mixed-case phrase, in Underground yellow on an
   Underground black patch. The surrounding exit panel may remain white and
   dark blue.
+- A template illustration in the signs manual has an approximately 980:240
+  (4.083:1) width-to-height proportion. This is a manual template proportion,
+  not a claim that every station panel uses the same physical dimensions.
+- The manual uses a 5:4 construction box for cardinal arrows and a separate
+  square construction for diagonal arrows. Arrow artwork must be
+  independently drawn and not copied from the manual.
 - A running-man/exit pictogram is separately protected and/or standardised;
   use an original simple direction glyph in a demo rather than tracing or
   bundling TfL artwork.
 - Exact arrows and destination/exit names vary by decision point.
+
+### Line diagrams and diagrams on signs
+
+The TfL Line Diagram Standard specifies Johnston 100 Medium and uses
+station-name x-height (`x`) as the construction unit. It defines route
+thickness as `1x`, station ticks as `0.66x` square, parallel strokes as
+`0.33x`, 45°/90° turns, `3x` inner radius, open-centre black interchange
+circles, flags beneath circles, and arrowheads where lines leave the
+diagram. This standard applies to diagrams, not automatically to all
+physical station signs.
 
 ### Interchange
 
@@ -188,6 +209,12 @@ Always preserve the attribution and share-alike obligations where applicable.
 | Wembley Park, roundel | [Wikimedia Commons: Wembley Park stn roundel.JPG](https://commons.wikimedia.org/wiki/File:Wembley_Park_stn_roundel.JPG) | Sunil060902 | CC BY-SA 3.0; the file page also records GFDL 1.2 or later | Entrance/platform roundel context |
 | Queensway, roundel | [Wikimedia Commons: Queensway station roundel.JPG](https://commons.wikimedia.org/wiki/File:Queensway_station_roundel.JPG) | Sunil060902 | CC BY-SA 3.0 Unported | Roundel/station-name context |
 | Piccadilly Circus, Way Out | [Wikimedia Commons: Piccadilly Circus Tube; Way Out sign.jpg](https://commons.wikimedia.org/wiki/File:Piccadilly_Circus_Tube;_Way_Out_sign.jpg) | Juntung Wu | GFDL 1.2; the Commons migration category may record CC BY-SA 3.0-migrated | Black/yellow “Way Out” context |
+| Brixton entrance | [Wikimedia Commons: Brixton tube station entrance.JPG](https://commons.wikimedia.org/wiki/File:Brixton_tube_station_entrance.JPG) | Sunil060902 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Photograph dated 2008-08-21; entrance context |
+| Stratford signage collage | [Wikimedia Commons: Stratford station signage.jpg](https://commons.wikimedia.org/wiki/File:Stratford_station_signage.jpg) | Sunil060902 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Photograph/creation dated 2008-08-11; platform/interchange context |
+| London Bridge Underground entrance | [Wikimedia Commons: London Bridge station concourse - London Underground entrance.jpg](https://commons.wikimedia.org/wiki/File:London_Bridge_station_concourse_-_London_Underground_entrance.jpg) | Rexogamer | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Photograph dated 2023-02-02; entrance/concourse context |
+| Piccadilly Circus entrance | [Wikimedia Commons: Eingang zur London Underground am Piccadilly Circus.jpg](https://commons.wikimedia.org/wiki/File:Eingang_zur_London_Underground_am_Piccadilly_Circus.jpg) | Martin Dunst | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Entrance context; photo date unresolved |
+| Liverpool Street empty platform | [Wikimedia Commons: Empty-Platform-LivStStn-P1650756 (50730252013).jpg](https://commons.wikimedia.org/wiki/File:Empty-Platform-LivStStn-P1650756_%2850730252013%29.jpg) | citytransportinfo | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Platform context; photo date unresolved |
+| 2009 Stock at platform | [Wikimedia Commons: London Underground 2009 Stock front.jpg](https://commons.wikimedia.org/wiki/File:London_Underground_2009_Stock_front.jpg) | Tom Page | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | Platform/train context; photo date unresolved |
 | London Underground signs category | [Wikimedia Commons category](https://commons.wikimedia.org/wiki/Category:London_Underground_signs) | Multiple authors; individual attribution required | Mixed; per-file licences | Discovery index only |
 | Way Out signs category | [Wikimedia Commons category](https://commons.wikimedia.org/wiki/Category:Way_Out_signs_on_the_London_Underground) | Multiple authors; individual attribution required | Mixed; per-file licences | Discovery index only |
 
@@ -301,6 +328,13 @@ are not official station sign schedules.
   verified by a current station page.
 - The 2025/2026 mode/route brand palette, including new Overground names,
   should be copied only from the current primary PDF.
+- The public listings checked do not state publication dates for the Signs
+  Manual or Line Diagram Standard. The TfL Colour Standard issue 11 is dated
+  August 2026; its issue/history metadata should be checked directly before
+  values are frozen.
+- No confidently sourced modern Commons photograph dedicated specifically
+  to a TfL “Way out” or directional sign was established in the follow-up
+  evidence pass. Use the primary signs manual for that geometry.
 - Wikimedia search categories are discovery sources, not proof of individual
   reuse rights. Each exact file page must be verified.
 - “New Johnston Medium” and “Johnston 100” are related but not established
@@ -321,4 +355,4 @@ should be text-only station names and wayfinding phrases with a clear
 ## Repository status
 
 - Branch: `copilot/research-london-underground-signs`
-- Revision at research time: `28b52d0`
+- Branch revision before this documentation update: `1ffa0d0`
