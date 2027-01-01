@@ -339,15 +339,15 @@ signs. The [2007 red San Carlos board](https://commons.wikimedia.org/wiki/File:S
 (Pi.1415926535, CC BY-SA 4.0) doesn't establish which plates are installed
 today. This face represents the published standard, not a site survey.
 
-### Chicago platform names
+### Chicago rail signs
 
 ```js
-import { drawChicagoPlatform } from 'sheetmetalsigns'
+import { drawChicagoPlatform, drawChicagoSign, chicagoSignRatios } from 'sheetmetalsigns'
 
 drawChicagoPlatform(ctx, 'Morgan', ['Green', 'Pink'], 768, 96)
 ```
 
-This draws a horizontal platform nameplate, not an entrance sign or the
+`drawChicagoPlatform` draws a horizontal platform nameplate, not an entrance sign or the
 `chicago` street blade. Pass the display name and the lines **serving that
 platform**, top to bottom, not connecting lines. Use Red, Blue, Brown, Green,
 Orange, Purple, Pink or Yellow (case-insensitive). Repeated lines appear once;
@@ -363,6 +363,39 @@ column of [CTA's branding guide](https://www.transitchicago.com/developers/brand
 An 8:1 face (about 2.4 × 0.30 m in a scene), tab widths and type size are
 visual estimates, not installation specifications. This simplified illustration
 omits grid coordinates, wayfinding panels and logos. No photographs are included.
+
+Sign Maker's **Chicago ‘L’ signs** tab has four editable examples. After
+`npm run maker`, serve `maker/dist/` and open `#chicago-roosevelt` or
+`#chicago-cermak-chinatown` for platforms, `#chicago-entrance` for the stair
+header or `#chicago-overhead` for the two-sided boarding guide. Changing
+the line changes the color and line caption, not the station or destinations.
+
+```js
+const entrance = { role: 'entrance', name: 'Roosevelt', line: 'Red' }
+const guide = { role: 'overhead', line: 'Red', left: '95th/Dan Ryan', right: 'Howard' }
+drawChicagoSign(ctx, entrance, chicagoSignRatios.entrance * 100, 100)
+drawChicagoSign(front, guide, 700, 100)
+drawChicagoSign(back, { ...guide, reverse: true }, 700, 100)
+```
+
+`drawChicagoSign` also accepts `{ role: 'platform', name, lines }`, the same
+face as `drawStationBoard(ctx, 'chicago', { name, lines }, width, height)`.
+`chicagoLines` lists the available colors. The stair and guide each take
+**one** line. The [Red Line](https://www.transitchicago.com/redline/)
+serves [Cermak-Chinatown](https://www.transitchicago.com/station/chna/) and
+the subway at [Roosevelt](https://www.transitchicago.com/station/roos/).
+The elevated Green and Orange lines are transfers, not services on that stair.
+
+The [Roosevelt stair header](https://commons.wikimedia.org/wiki/File:Roosevelt_CTA_Red_Line_Entrance.jpg)
+(Brad Perkins, 2012, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/))
+suggests a 3.7:1 panel with a white lower strip. The rail pictogram is an
+original drawing and the line caption is plain type, not a logo. The
+[overhead guide](https://commons.wikimedia.org/wiki/File:Red_Line_platform_at_Roosevelt_(51246040149).jpg)
+(Jacob G., 2021, CC BY-SA 2.0) suggests a 7:1 panel split roughly 40/20/40.
+The photographed face points left to 95th/Dan Ryan and right to Howard.
+`reverse` swaps only the destinations; the outward arrows and upright
+two-line “Board here” stay in place. Other lines use the same estimated
+layout, not separately verified installations. Neither photo is shipped.
 
 ## Inputs and geometry
 

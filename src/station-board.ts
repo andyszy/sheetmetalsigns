@@ -1,4 +1,4 @@
-import { drawChicagoPlatform } from './chicago-platform.js'
+import { chicagoSignRatios, drawChicagoPlatform } from './chicago-platform.js'
 import type { Font } from './fonts.js'
 import { transitFont, type TransitSystem } from './transit.js'
 
@@ -53,7 +53,7 @@ const faces: Record<Exclude<TransitSystem, 'chicago'>, Face> = {
 
 /** Suggested width / height of a horizontal name panel, not mounting dimensions. */
 export function stationBoardRatio(system: TransitSystem): number {
-  if (system === 'chicago') return 8
+  if (system === 'chicago') return chicagoSignRatios.platform
   const ratio = faces[system]?.ratio
   if (!ratio) throw new RangeError(`Unknown transit system: ${system}`)
   return ratio
