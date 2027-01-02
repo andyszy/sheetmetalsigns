@@ -13,7 +13,7 @@ function render(system, sign, width = stationBoardRatio(system)*100) {
     closePath() {}
   })
   const ctx = {
-    save() {}, restore: vi.fn(), scale() {},
+    save() {}, restore: vi.fn(), scale() {}, strokeText() {},
     fillRect(x,y,w,h) { panels.push({ x,y,w,h,color: this.fillStyle }) },
     fill(path) {
       const shapes = path.points ? diamonds : path.radius ? panels : discs
@@ -40,11 +40,20 @@ function render(system, sign, width = stationBoardRatio(system)*100) {
 it('keeps a single sharp S on the Berlin strip and ignores platform metadata', () => {
   const sign = { name:'Yorckstraße', name2:'Berlin', code:'Y', lines:['U7'], lineColor:'#009bd5' }
   const { text, panels } = render('berlin',sign)
-  expect(text.map(t => t.value)).toEqual(['YORCKSTRAẞE'])
+  expect(text.map(t => t.value)).toEqual(['YORCKSTRAßE'])
   expect(panels).toEqual(render('berlin',{name:sign.name}).panels)
   const [font] = stationBoardFonts('berlin',sign)
   expect(font.family).toBe('SMS DINish')
-  expect(text[0].font).toContain(font.family)
+  expect(text[0].font).toContain('"Comic Sans MS", "SMS DINish"')
+})
+
+it('loads the Parchimer face for both the mixed-case input and rendered capitals only at that stop', () => {
+  const name = 'Parchimer Allee'
+  const [font] = stationBoardFonts('berlin',{name})
+  expect(transitFont('berlin',name).fonts).toEqual([font])
+  expect(font.family).toBe('SMS Encode Sans Condensed')
+  expect(render('berlin',{name}).text[0].font).toContain(font.family)
+  expect(render('berlin',{name:'Berliner Straße'}).text[0].font).toContain('SMS DINish')
 })
 
 it('colors only the Vienna name field from explicit platform data', () => {
@@ -61,7 +70,11 @@ it.each([['berlin','Parchimer Allee'],['vienna','Großfeldsiedlung']])('fits and
   const [label] = render(system,{name},350).text
   expect(label.left).toBeGreaterThan(0)
   expect(label.left+label.right).toBeCloseTo(350)
-  expect(label.top+label.bottom).toBeCloseTo(100)
+  if (system === 'berlin') expect(label.top+label.bottom).toBeCloseTo(100)
+  else {
+    expect((label.top+label.y)/2).toBeCloseTo(50)
+    expect(label.bottom).toBeLessThan(100)
+  }
   expect(label.extra).toEqual([])
 })
 

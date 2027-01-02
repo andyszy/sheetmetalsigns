@@ -121,12 +121,12 @@ function florence({ name }: Sign) {
 function bologna({ name }: Sign) {
   const full = text(name)
   const parts = /^(via|viale|piazza|piazzale|vicolo|corso|largo|corte|strada) (.+)$/i.exec(full)
-  const kind = label(parts?.[1].toLowerCase() ?? '','Archivo Narrow Regular',15)
-  const street = label(parts?.[2] ?? full,'Archivo Narrow',34)
-  const d = plate(Math.max(264,street.width+46),104,.23,'#fff',10)
+  const kind = label(parts?.[1].toLowerCase() ?? '','Cabin Bold',18,.025)
+  const street = label(parts?.[2] ?? full,'DINish Condensed',33,.018)
+  const d = plate(Math.max(264,street.width+38),104,.23,'#fff',10)
   frame(d,5,'#19488e',3,7)
-  put(d,kind,d.width-18,31,'#111','right')
-  center(d,street,kind.width ? 76 : 65,'#111')
+  put(d,kind,d.width-23,30,'#111','right')
+  center(d,street,kind.width ? 78 : 65,'#111')
   return d
 }
 

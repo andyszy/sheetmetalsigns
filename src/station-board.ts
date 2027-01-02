@@ -1,6 +1,6 @@
 import { chicagoSignRatios, drawChicagoPlatform } from './chicago-platform.js'
 import type { Font } from './fonts.js'
-import { transitFont, type TransitSystem } from './transit.js'
+import { berlinVariant, transitFont, type TransitSystem } from './transit.js'
 
 export type StationBoard = {
   name: string
@@ -65,9 +65,10 @@ function labels(system: TransitSystem, sign: StationBoard) {
   if (!sign.name.trim()) throw new RangeError('A station name is required')
   if (system === 'chicago') return { name: sign.name, second: '', third: '', code: '' }
   if (!faces[system]) throw new RangeError(`Unknown transit system: ${system}`)
-  // Keep the single sharp S on the Yorckstraße strip rather than expanding it to SS.
+  // The photographed Yorckstraße has a round lowercase ß among capitals.
   const display = system === 'berlin' ? sign.name.replaceAll('ß','ẞ') : sign.name
-  const name = faces[system].caps ? display.toUpperCase() : display
+  const name = system === 'berlin' && berlinVariant(display) === 'yorck' ? display.toUpperCase().replace('ẞ','ß')
+    : faces[system].caps ? display.toUpperCase() : display
   const single = ['tube','prague','nyc','caltrain','berlin','vienna'].includes(system)
   const code = ['seoul','tokyo-metro','toei','jr-east','mrt','bangkok'].includes(system) ? sign.code?.trim() : ''
   return {
@@ -117,6 +118,7 @@ export function drawStationBoard(ctx: CanvasRenderingContext2D, system: TransitS
   if (system === 'chicago') return drawChicagoPlatform(ctx,sign.name,sign.lines ?? [],width,height)
   if (!Number.isFinite(width+height) || width <= 0 || height <= 0) throw new RangeError('Expected positive drawing dimensions')
   const { name, second, third, code } = labels(system,sign)
+  const berlin = system === 'berlin' ? berlinVariant(name) : undefined
   const face = faces[system]
   const line = sign.lineColor ?? (system === 'seoul' && seoulLine2.test(code) ? seoulGreen : undefined)
   if (line !== undefined && !/^#[\da-f]{6}$/i.test(line)) throw new RangeError('Expected lineColor in #RRGGBB format')
@@ -145,12 +147,15 @@ export function drawStationBoard(ctx: CanvasRenderingContext2D, system: TransitS
     function measure() {
       ctx.font = `${weight} ${size}px ${family}`
       ctx.letterSpacing = `${tracking*size}px`
+      if (berlin === 'parchimer') ctx.wordSpacing = `${size*.21}px`
       const m = ctx.measureText(value)
       const left = m.actualBoundingBoxLeft ?? 0
       const right = m.actualBoundingBoxRight ?? m.width
       const ascent = m.actualBoundingBoxAscent ?? size*.75
       const descent = m.actualBoundingBoxDescent ?? size*.2
-      return { width: left+right, height: ascent+descent, left, baseline: (ascent-descent)/2 }
+      // On the U1 panels center the letter bodies, not the tail of a g.
+      const baseline = system === 'vienna' ? Math.min(ascent/2,48-descent) : (ascent-descent)/2
+      return { width: left+right, height: ascent+descent, left, baseline }
     }
     let box = measure()
     const shrink = Math.min(available/box.width,maxHeight/box.height)
@@ -164,7 +169,14 @@ export function drawStationBoard(ctx: CanvasRenderingContext2D, system: TransitS
     color = ink, tracking = 0, left = false) {
     const box = fit(value,available,maxHeight,tracking)
     ctx.fillStyle = color
-    ctx.fillText(value,x+box.left+(left ? 0 : (available-box.width)/2),y+box.baseline)
+    const start = x+box.left+(left ? 0 : (available-box.width)/2)
+    if (berlin === 'parchimer') {
+      ctx.strokeStyle = color
+      ctx.lineJoin = 'round'
+      ctx.lineWidth = box.height*.035
+      ctx.strokeText(value,start,y+box.baseline)
+    }
+    ctx.fillText(value,start,y+box.baseline)
   }
 
   function japaneseCode(x: number, y: number, d: number) {
@@ -206,6 +218,13 @@ export function drawStationBoard(ctx: CanvasRenderingContext2D, system: TransitS
     }
     rect(field,0,0,w,100)
     switch (system) {
+      case 'berlin':
+        if (berlin) {
+          const edge = Math.min(12,pad)
+          text(name,edge,50,w-2*edge,78,ink,berlin === 'yorck' ? .19 : .12)
+          return
+        }
+        break
       case 'tokyo-metro': case 'toei': {
         const strip = system === 'toei' && line ? 13 : 0
         if (strip && line) rect(line,0,0,w,strip)

@@ -87,15 +87,20 @@ function shanghai(sign: Sign) {
   return d
 }
 
+function compassEnds(sign: Sign) {
+  const horizontal = /^[EW]$/i.test(sign.suffixDirection ?? '')
+  const ends = horizontal ? ['西W','东E'] : ['南S','北N']
+  if (/^[WS]$/i.test(sign.suffixDirection ?? '')) ends.reverse()
+  return { ends, color: horizontal ? '#1555ab' : '#087653' }
+}
+
 function beijing(sign: Sign) {
   const [name,pinyin] = names(sign)
   const main = local(name,pinyin ? 34 : 39,.16)
   const sub = label(pinyin.toUpperCase(),'Archivo Narrow',16,.08)
   const w = Math.max(300,main.width+130,sub.width+130)
-  const horizontal = /^[EW]$/i.test(sign.suffixDirection ?? '')
-  const ends = horizontal ? ['西W','东E'] : ['南S','北N']
-  if (/^[WS]$/i.test(sign.suffixDirection ?? '')) ends.reverse()
-  const d = plate(w,96,.4,horizontal ? '#1555ab' : '#087653',3)
+  const { ends, color } = compassEnds(sign)
+  const d = plate(w,96,.4,color,3)
   frame(d,3,white,2,1)
   for (const right of [false,true]) {
     const x = right ? w-27 : 27
@@ -111,34 +116,65 @@ function beijing(sign: Sign) {
   return d
 }
 
+function nanjing(sign: Sign) {
+  const [name,pinyin] = names(sign)
+  const main = local(name,pinyin ? 35 : 39,.55)
+  const sub = label(pinyin.toUpperCase(),'Archivo Narrow',16,.04)
+  const w = Math.max(380,main.width+160,sub.width+160)
+  const { ends, color } = compassEnds(sign)
+  const d = plate(w,96,.4,color,10)
+  for (const [i,direction] of ends.entries()) {
+    const x = i ? w-54 : 54
+    center(d,local(direction[0],20),39,white,x)
+    center(d,label(direction[1],'Arimo Bold',18),81,white,x)
+  }
+  rect(d,20,65,16,16,8,white)
+  polygon(d,[[w-35,66],[w-20,73],[w-35,80]],white)
+  center(d,main,pinyin ? 47 : 65)
+  center(d,sub,81)
+  return d
+}
+
 function chengdu(sign: Sign) {
   const [name,pinyin] = names(sign)
-  const main = local(name,36,/^\p{Script=Han}{2,5}$/u.test(name) ? .9 : 0)
-  const sub = label(pinyin.toUpperCase(),'Barlow',16,.16)
+  const tracking = /^\p{Script=Han}{2,5}$/u.test(name) ? 1.4 : 0
+  const main = local(name,36,tracking)
+  if (/\p{Script=Han}/u.test(name)) main.weight = 400
+  // The narrow I occupies the same cell as B on the Baisi Jie plate.
+  const roman = pinyin.toUpperCase().normalize('NFC')
+  const letters = /^[\p{Script=Latin} .'-]*$/u.test(roman) ? Array.from(roman) : [roman]
+  const pitch = 15*.88
+  const cells = letters.map(ch => label(ch,'Archivo Narrow Regular',15))
+  const subWidth = cells.reduce((width,cell) => width+Math.max(pitch,cell.width),0)
   const end = sign.suffixDirection?.toUpperCase()
   const compass = end && ['N','E','S','W'].includes(end) ? end : ''
-  const w = Math.max(312,main.width+60,sub.width+(compass ? 110 : 40))
+  const w = Math.max(312,main.width-main.spacing+60,subWidth+(compass ? 110 : 40))
   const d = plate(w,100,.4,'#083d85',6)
   frame(d,3,'#19202b',6,4)
   center(d,main,55)
-  center(d,sub,83,white,(w-(compass ? 48 : 0))/2)
+  let left = (w-subWidth-(compass ? 48 : 0))/2
+  for (const cell of cells) {
+    const width = Math.max(pitch,cell.width)
+    center(d,cell,83,white,left+width/2)
+    left += width
+  }
   if (compass) {
-    const x = (w+sub.width-48)/2+8
+    const x = left+5
     path(d,'M0 0L8 8L0 16',white,1.5,x,67)
-    center(d,local('北东南西'['NESW'.indexOf(compass)],16),83,white,x+21)
-    center(d,label(compass,'Archivo Narrow',15),83,white,x+40)
+    center(d,{...local('北东南西'['NESW'.indexOf(compass)],16),weight:400},83,white,x+21)
+    center(d,label(compass,'Archivo Narrow Regular',15),83,white,x+40)
   }
   return d
 }
 
 function yangon({ name, name2 }: Sign) {
   const burmese = label(name.trim(),'Overpass',22,0,true)
-  const latin = label(name2?.trim().toUpperCase() ?? '','Archivo Narrow',21)
-  const h = burmese.ascent+burmese.descent+28+(latin.width ? 31 : 0)
+  const latin = label(name2?.trim().toUpperCase() ?? '','Arimo Bold',17)
+  const h = burmese.ascent+burmese.descent+28+(latin.width ? 32 : 0)
   const d = plate(Math.max(170,burmese.width+30,latin.width+30),h,.32,'#365b8f',0)
   frame(d,3,'#a5a6aa',6)
   center(d,burmese,14+burmese.ascent)
-  center(d,latin,h-14)
+  center(d,latin,h-21)
   return d
 }
 
@@ -305,6 +341,6 @@ function jerusalem(sign: Sign) {
 export const asia = {
   singapore, bangkok, taipei, shanghai, beijing, macau,
   shenzhen: beijing, suzhou: beijing, hangzhou: beijing, wuhan: beijing, tianjin: beijing, chongqing: beijing,
-  nanjing: beijing, shenyang: beijing, chengdu, yangon,
+  nanjing, shenyang: beijing, chengdu, yangon,
   mumbai, dhaka, dubai, 'dubai-zaabeel': zaabeel, jerusalem,
 } satisfies Record<string,(sign: Sign) => Drawing>

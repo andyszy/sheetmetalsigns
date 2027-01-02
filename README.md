@@ -10,7 +10,7 @@ fabrication specifications.
 [![Street signs from London, Tokyo, Oakland, Stanford, Paris and New York](maker/public/street-signs.png)](https://tactile.earth/signs/)
 
 [Try Sign Maker](https://tactile.earth/signs/) to preview your street on
-172 designs with 382 examples and download a transparent PNG. Local examples appear by default;
+173 designs with 382 examples and download a transparent PNG. Local examples appear by default;
 type a name to compare it across cities, or clear it to restore the examples.
 These are city-inspired illustrations, not exact reproductions of municipal standards.
 For example, Athens uses drawn capitals based on the [Ermou plaque](https://commons.wikimedia.org/wiki/File:Place_name_sign,_Odos_Ermou_(cropped).jpg).
@@ -90,7 +90,7 @@ logos, coats of arms or photographs are reproduced.
 | 54 | [Surabaya](https://tactile.earth/signs/#surabaya) | Jl. Veteran with optional former name (`name2`). [Mengsky’s photograph](https://commons.wikimedia.org/wiki/File:Pojok_jalan_Veteran_Surabaya.jpg) ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)) is a reference only. Independently drawn, simplified border, no crest; not a citywide standard. |
 | 55 | [Pune](https://tactile.earth/signs/#pune) | [Shivaji Maharaj Road](https://commons.wikimedia.org/wiki/File:Marathi_sign_board_of_Chhatrapati_Shivaji_Maharaj_Road_in_Pune.jpg): Marathi municipal heading, violet pointed ends and optional second line. Emblems omitted. |
 | 56 | [Khartoum](https://tactile.earth/signs/#khartoum) | [Al-Mak Nimir Street](https://commons.wikimedia.org/wiki/File:Al-Mak_Nimir_Street_(Khartoum)_001.jpg): Arabic above Latin, retaining the photographed capitalization. |
-| 57, 67 | [Nanjing](https://tactile.earth/signs/#nanjing), [Shenyang](https://tactile.earth/signs/#shenyang) | Shared China layout based on [Nanjing guidelines](https://news.ifeng.com/c/7fa4r7Ifn8y), [Zhuangyuanjing](https://commons.wikimedia.org/wiki/File:Sign_of_Zhuangyuanjing_Lane.jpg) and [Shenyang’s colour and Pinyin rules](https://news.sohu.com/20110308/n279703461.shtml). End markers are illustrative; no terminus dots. |
+| 57, 67 | [Nanjing](https://tactile.earth/signs/#nanjing), [Shenyang](https://tactile.earth/signs/#shenyang) | [Nanjing guidelines](https://news.ifeng.com/c/7fa4r7Ifn8y) and [Zhuangyuanjing](https://commons.wikimedia.org/wiki/File:Sign_of_Zhuangyuanjing_Lane.jpg): dot at left and arrow at right, without dividers. [Shenyang](https://news.sohu.com/20110308/n279703461.shtml) retains the shared China layout. |
 | 59 | [Addis Ababa](https://tactile.earth/signs/#addis-ababa) | [Tewodros Street](https://commons.wikimedia.org/wiki/File:Men_by_Sign_for_Tewodros_Street_-_Addis_Ababa_-_Ethiopia_(8744257688).jpg): dark Ethiopic above blue Latin on white. |
 | 60 | [Abidjan](https://tactile.earth/signs/#abidjan) | [Cocody](https://commons.wikimedia.org/wiki/File:Signal%C3%A9tique_de_rue_-_Cocody_-_Abidjan.jpg): blue Rue L9 and Rue L8A plates without the crest, not the full [road-class system](https://www.aip.ci/cote-divoire-aip-le-mclu-presente-la-typologie-des-plaques-de-signalisation-dadressage/). |
 | 62 | [Amman](https://tactile.earth/signs/#amman) | [Al-Attar Street](https://commons.wikimedia.org/wiki/File:Official_street_sign_of_Yaser_Abdullah_Al-Attar_Street_in_Amman.jpg): Arabic over English. The left panel takes `district`, `name3` (neighbourhood) and `arrow` (left or right). |
@@ -111,7 +111,8 @@ renderer is shared; the plain examples do not introduce a country-wide fallback.
 and [Via A. Cavalieri Ducati](https://commons.wikimedia.org/wiki/File:Via_A._Cavalieri_Ducati.JPG)
 plates: a blue inset border on white, black street type at the upper right and a
 larger mixed-case name below. The [municipal regulation](https://www.comune.bologna.it/myportal/C_A944/api/content/download?id=68188c7b2f8c79009ab87273)
-documents the colours. [OFL Archivo Narrow](FONTS.md) approximates the lettering;
+documents the colours, not whether the 2011 Piazza lettering is current.
+[Cabin Bold and DINish Condensed](FONTS.md) approximate the hand lettering;
 the geometry is independently drawn and the dedication is omitted.
 
 [Fukuoka · Tenjin 2006](https://tactile.earth/signs/#fukuoka-tenjin) is a separate
@@ -237,7 +238,7 @@ not agency endorsements or exact reproductions.
 | System IDs | Type choice |
 | --- | --- |
 | `nyc`, `bart`, `chicago`, `vienna` | Local Helvetica first, then Helvetica Neue, Arial and sans-serif. See [Paul Shaw on the New York subway](https://mitpress.mit.edu/9780262015486/helvetica-and-the-new-york-city-subway-system/). |
-| `berlin` | DINish 600 for the tracked U7 capitals. This and Vienna's Helvetica stack are substitutes, not identifications of the original lettering. |
+| `berlin` | Yorckstraße: local Comic Sans MS Bold if installed, otherwise DINish. Parchimer Allee: Encode Sans Condensed. Other names: DINish. These and Vienna's Helvetica stack are substitutes, not identifications of the original lettering. |
 | `caltrain` | Local Helvetica Neue 65 Medium (CSS 500), then Helvetica, Arial and sans-serif. [SD-3300, note 6](https://www.caltrain.com/media/36344/download?inline#page=19) specifies mixed case; [§10 14 55, 2.04](https://www.caltrain.com/media/36351/download?inline#page=139) specifies normal spacing. |
 | `sao-paulo` | [Frutiger for signage](https://www.metro.sp.gov.br/wp-content/uploads/2026/08/web_Guia-Rapido_REV-2.pdf), then the Helvetica stack. |
 | `washington` | Local [Helvetica Now Medium](https://www.wmata.com/initiatives/plans-and-projects/wayfinding/wayfinding-faq.html), then the Helvetica stack. |
@@ -330,8 +331,8 @@ direction arrows are included. Photo credits below refer to the linked files.
 
 For Berlin and Vienna, [Transit Design Kit's signage presets](https://github.com/seventhmoon/transit-design-kit/tree/main/skills/rail-signage)
 did not cover these boards. Both use the existing Canvas renderer. Library
-redistribution adds no assets; retain the existing DINish license when shipping
-the font. Scenes, exports and merchandise gain no rights to reference photos,
+redistribution adds no assets; retain the DINish and Encode Sans Condensed licenses
+when shipping those fonts. Scenes, exports and merchandise gain no rights to reference photos,
 agency marks or local fonts; check the installed font's terms before embedding.
 
 | System | Reference and choice |
@@ -491,7 +492,7 @@ San Francisco, New York, both Los Angeles styles, Honolulu and Chicago use centr
 San Francisco fits stock blanks by changing letter widths and spacing; names
 too long for the narrowest series get a longer blank. Unsupported runs use
 Overpass. Characters outside the bundled coverage, including Japanese,
-Chinese, Bengali, Arabic, Hebrew, Thai, Devanagari outside Pune, Gurmukhi, Kannada,
+Chinese, Bengali, Arabic outside Khartoum, Hebrew, Thai, Devanagari outside Pune, Gurmukhi, Kannada,
 Gujarati, Tamil, Telugu, Ethiopic, Myanmar and uncommon Hangul,
 require device fonts. Plain signs measure them
 on a canvas when available and estimate by script otherwise. See [FONTS.md](FONTS.md) for file sizes and licenses.

@@ -21,8 +21,8 @@ it('keeps Chengdu blue with one optional compass end after the Pinyin', () => {
   const west = asia.chengdu({...road,suffixDirection:'W'})
   const north = asia.chengdu({...road,suffixDirection:'N'})
   expect(west.items[0].color).toBe(north.items[0].color)
-  expect(labels(west).slice(-3).map(t => t.value)).toEqual(['BAISI JIE','西','W'])
-  expect(labels(asia.chengdu(road)).at(-1).value).toBe('BAISI JIE')
+  expect(labels(west).slice(-2).map(t => t.value)).toEqual(['西','W'])
+  expect(labels(asia.chengdu(road)).slice(1).map(t => t.value).join('')).toBe('BAISI JIE')
 })
 
 it('keeps Amman’s area panel independent of the street and optional arrow', () => {

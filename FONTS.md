@@ -16,6 +16,31 @@ to distribute a font or trace a modern redraw. If rights are unclear, use an ide
 open substitute or independently draw lettering from cleared references and retain its
 source and provenance. Label approximations as such; never present them as official fonts.
 
+### Typography review before release
+
+Give new or changed lettering a separate high-effort ("extra hard") visual review.
+For uncertain matches or batches, get an independent second read (for example,
+Opus 5.6) of the photographs and renders before sharing the proposed font names.
+Ask what differs, not whether the proposal looks good. Resolve disagreements
+against the source, not by model vote.
+
+1. Record the installation, date and source. Distinguish a same-name photo from
+   a related plate or a specification. A dated example is not a current standard.
+2. Record the distinctive features of each line and script before selecting a
+   face. Render the exact inscription after fonts load. Compare at least three
+   candidates (including the existing face when revising) at
+   equal visible letter height, checking distinctive glyphs (a, g, l, sharp S,
+   digits and punctuation), joins, stroke weight, proportions and terminals.
+3. Compare the whole plate at matched blade height and at thumbnail size. Check
+   ink margins, baselines, descenders, tracking, word gaps, rules and markers.
+   Measure line width relative to cap height and plate aspect ratio where the
+   photo allows. Investigate discrepancies above 10% rather than letting the
+   plate grow to hide a poor fit. Check short and long edits, actual PNG output
+   and local-font fallbacks.
+4. Keep a private before/after proof and note remaining differences, including
+   anything an oblique or blurry photo cannot establish. Passing fit tests do
+   not establish likeness. Fix visible mismatches before publishing.
+
 ## Inventory
 
 | Family / weight | Version | Source | License | Reserved font name | Changes | Size |
@@ -40,11 +65,13 @@ source and provenance. Label approximations as such; never present them as offic
 | Cinzel 600 | Version 2.000 | [@fontsource/cinzel 5.3.1](https://www.npmjs.com/package/@fontsource/cinzel/v/5.3.1) | [OFL 1.1](fonts/cinzel-OFL.txt) | None | latin, unchanged | 15,204 |
 | Cinzel 600 | Version 2.000 | [@fontsource/cinzel 5.3.1](https://www.npmjs.com/package/@fontsource/cinzel/v/5.3.1) | [OFL 1.1](fonts/cinzel-OFL.txt) | None | latin-ext, unchanged | 8,352 |
 | DINish 600 | Version 4.007 | [@fontsource/dinish 5.2.1](https://www.npmjs.com/package/@fontsource/dinish/v/5.2.1) | [OFL 1.1](fonts/dinish-OFL.txt) | None | latin, unchanged | 28,704 |
+| DINish Condensed 600 | Version 4.007 | [@fontsource/dinish-condensed 5.2.1](https://www.npmjs.com/package/@fontsource/dinish-condensed/v/5.2.1) | [OFL 1.1](fonts/dinish-condensed-OFL.txt) | None | latin, unchanged | 27,868 |
 | Encode Sans Condensed 500 | Version 2.000 | [@fontsource/encode-sans-condensed 5.3.1](https://www.npmjs.com/package/@fontsource/encode-sans-condensed/v/5.3.1) | [OFL 1.1](fonts/encode-sans-condensed-OFL.txt) | Encode Sans | latin, unchanged | 23,180 |
 | Encode Sans Condensed 500 | Version 2.000 | [@fontsource/encode-sans-condensed 5.3.1](https://www.npmjs.com/package/@fontsource/encode-sans-condensed/v/5.3.1) | [OFL 1.1](fonts/encode-sans-condensed-OFL.txt) | Encode Sans | latin-ext, unchanged | 21,084 |
 | Gothic A1 700 | Version 2.50 | [@fontsource/gothic-a1 5.3.1](https://www.npmjs.com/package/@fontsource/gothic-a1/v/5.3.1) | [OFL 1.1](fonts/gothic-a1-OFL.txt) | None | KS X 1001 syllables, ASCII digits, space and punctuation; unhinted | 108,376 |
 | Libre Baskerville 700 | Version 2.005 | [@fontsource/libre-baskerville 5.3.1](https://www.npmjs.com/package/@fontsource/libre-baskerville/v/5.3.1) | [OFL 1.1](fonts/libre-baskerville-OFL.txt) | None | latin, unchanged | 20,436 |
 | Libre Baskerville 700 | Version 2.005 | [@fontsource/libre-baskerville 5.3.1](https://www.npmjs.com/package/@fontsource/libre-baskerville/v/5.3.1) | [OFL 1.1](fonts/libre-baskerville-OFL.txt) | None | latin-ext, unchanged | 21,708 |
+| Noto Naskh Arabic 700 | Version 2.021 | [@fontsource/noto-naskh-arabic 5.3.1](https://www.npmjs.com/package/@fontsource/noto-naskh-arabic/v/5.3.1) | [OFL 1.1](fonts/noto-naskh-arabic-OFL.txt) | None | arabic, unchanged | 53,024 |
 | Noto Sans Sundanese 600 | Version 2.005 | [@fontsource/noto-sans-sundanese 5.3.1](https://www.npmjs.com/package/@fontsource/noto-sans-sundanese/v/5.3.1) | [OFL 1.1](fonts/noto-sans-sundanese-OFL.txt) | None | sundanese, unchanged | 5,352 |
 | Noto Serif Devanagari 700 | Version 2.006 | [@fontsource/noto-serif-devanagari 5.3.1](https://www.npmjs.com/package/@fontsource/noto-serif-devanagari/v/5.3.1) | [OFL 1.1](fonts/noto-serif-devanagari-OFL.txt) | None | devanagari, unchanged | 55,408 |
 | Oswald 600 | Version 4.103 | [@fontsource/oswald 5.3.1](https://www.npmjs.com/package/@fontsource/oswald/v/5.3.1) | [OFL 1.1](fonts/oswald-OFL.txt) | None | latin, unchanged | 12,740 |
@@ -59,6 +86,8 @@ source and provenance. Label approximations as such; never present them as offic
 | Roboto 800 | Version 3.015 | [@fontsource/roboto 5.3.1](https://www.npmjs.com/package/@fontsource/roboto/v/5.3.1) | [OFL 1.1](fonts/roboto-OFL.txt) | None | latin-ext, unchanged | 15,216 |
 | Roboto Slab 600 | Version 2.002 | [@fontsource/roboto-slab 5.3.1](https://www.npmjs.com/package/@fontsource/roboto-slab/v/5.3.1) | [Apache 2.0](fonts/roboto-slab-Apache.txt) | None | latin, unchanged | 14,352 |
 | Roboto Slab 600 | Version 2.002 | [@fontsource/roboto-slab 5.3.1](https://www.npmjs.com/package/@fontsource/roboto-slab/v/5.3.1) | [Apache 2.0](fonts/roboto-slab-Apache.txt) | None | latin-ext, unchanged | 9,400 |
+| Roboto Slab 900 | Version 2.002 | [@fontsource/roboto-slab 5.3.1](https://www.npmjs.com/package/@fontsource/roboto-slab/v/5.3.1) | [Apache 2.0](fonts/roboto-slab-Apache.txt) | None | latin, unchanged | 14,340 |
+| Roboto Slab 900 | Version 2.002 | [@fontsource/roboto-slab 5.3.1](https://www.npmjs.com/package/@fontsource/roboto-slab/v/5.3.1) | [Apache 2.0](fonts/roboto-slab-Apache.txt) | None | latin-ext, unchanged | 9,368 |
 | Stardos Stencil 400 | Version 1.001 | [@fontsource/stardos-stencil 5.3.1](https://www.npmjs.com/package/@fontsource/stardos-stencil/v/5.3.1) | [OFL 1.1](fonts/stardos-stencil-OFL.txt) | Stardos | latin, unchanged | 14,840 |
 | Teko 400 | Version 2.000 | [@fontsource/teko 5.3.1](https://www.npmjs.com/package/@fontsource/teko/v/5.3.1) | [OFL 1.1](fonts/teko-OFL.txt) | None | latin, unchanged | 7,744 |
 | Teko 400 | Version 2.000 | [@fontsource/teko 5.3.1](https://www.npmjs.com/package/@fontsource/teko/v/5.3.1) | [OFL 1.1](fonts/teko-OFL.txt) | None | latin-ext, unchanged | 4,076 |

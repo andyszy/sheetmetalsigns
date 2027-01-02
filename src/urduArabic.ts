@@ -113,21 +113,21 @@ function riyadh(sign: Sign) {
 
 function khartoum(sign: Sign) {
   const [name,english] = names(sign)
-  const main = label(name,'Overpass',26,0,true)
-  const sub = label(english,'Teko',21,.015)
-  const d = plate(Math.max(220,main.width+38,sub.width+38),138,.36,'#202f50',1)
+  const main = /\p{Script=Arabic}/u.test(name) ? label(name,'Noto Naskh Arabic',33) : label(name,'Overpass',29,0,true)
+  const sub = label(english,'Oswald Bold',22,-.032)
+  const d = plate(Math.max(220,main.width+38,sub.width+38),138,.36,'#34466a',1)
   frame(d,2,'#c3c1ae',3)
-  line(d,main,d.width/2,english ? 46 : 69,58,'#fff8de')
-  line(d,sub,d.width/2,103,32,'#fff8de')
+  line(d,main,d.width/2,english ? 45 : 69,58,'#fff8de')
+  center(d,sub,113,'#fff8de')
   return d
 }
 
 function amman(sign: Sign) {
   const [name,english] = names(sign)
-  const main = label(name,'Overpass',19,0,true)
-  const sub = label(english.toUpperCase(),'Tinos',11)
-  const region = label(String(sign.district ?? '').trim(),'Overpass',13,0,true)
-  const area = label(sign.name3?.trim() ?? '','Overpass',19,0,true)
+  const main = label(name,'Overpass',14,0,true)
+  const sub = label(english.toUpperCase(),'Roboto Slab Black',8,-.01)
+  const region = label(String(sign.district ?? '').trim(),'Overpass',11,0,true)
+  const area = label(sign.name3?.trim() ?? '','Overpass',17,0,true)
   const arrow = sign.arrow === 'left' || sign.arrow === 'right'
   const side = region.width || area.width || arrow ? Math.max(155,region.width+30,area.width+30) : 0
   const w = Math.max(270,main.width+30,sub.width+30)

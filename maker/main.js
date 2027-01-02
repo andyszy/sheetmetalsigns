@@ -43,6 +43,7 @@ const fields = {
   alexandria: ['name2', 'French name'],
   riyadh: ['name2', 'English name'],
   beijing: ['name2', 'Pinyin'],
+  nanjing: ['name2', 'Pinyin'],
   ...Object.fromEntries(examples.filter(([id]) => id.endsWith('-chinatown'))
     .map(([id]) => [id, ['name2', 'Chinese name']])),
   'seattle-olmsted': ['block', 'Block'],
@@ -181,8 +182,8 @@ async function render() {
       drawStation(canvas, board, 2400)
       stacks = [face.family]
       document.querySelector('#reference').textContent = {
-        chicago: 'Chicago rail signs: local bold sans serif, with estimated proportions. No agency logos or embedded fonts.',
-        berlin: 'Berlin U7: DINish approximates the spaced capitals on the white station strips.',
+        chicago: 'Chicago rail signs: Helvetica where installed, then Helvetica Neue, Arial or sans-serif. Proportions are estimated.',
+        berlin: 'Berlin U7 approximations: local Comic Sans MS for Yorckstraße when available, Encode Sans Condensed for Parchimer Allee, otherwise DINish. Original faces unconfirmed.',
         vienna: 'Vienna U1: local bold sans serif on red. Typeface, colour and proportions are estimates.',
       }[board.system]
     } else {
@@ -299,7 +300,7 @@ function select(id, sample) {
     save.before(label)
     additional.set('outer', side)
   }
-  if (id === 'beijing' || id === 'chengdu') {
+  if (id === 'beijing' || id === 'nanjing' || id === 'chengdu') {
     const label = document.createElement('label')
     const axis = document.createElement('select')
     const directions = id === 'chengdu'

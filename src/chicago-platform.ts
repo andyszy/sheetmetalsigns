@@ -63,10 +63,42 @@ export function drawChicagoSign(ctx: CanvasRenderingContext2D, sign: ChicagoSign
     align: CanvasTextAlign = 'center', ink = '#fff') {
     const { family, weight } = transitFont('chicago',value)
     ctx.textAlign = align
+    ctx.fillStyle = ink
+    if (sign.role === 'overhead') {
+      // Bold Helvetica's slash overhangs both bearings. The Roosevelt separator is lighter.
+      const runs = value.split(/(\/)/).filter(Boolean)
+      function measure() {
+        ctx.letterSpacing = `${-.024*size}px`
+        let width = 0
+        const parts = runs.map(run => {
+          const font = `${run === '/' ? 400 : weight} ${size}px ${family}`
+          ctx.font = font
+          const offset = width
+          width += ctx.measureText(run).width
+          return { run, font, offset }
+        })
+        return { parts, width }
+      }
+      let layout = measure()
+      if (layout.width > room) {
+        size *= room/layout.width
+        layout = measure()
+      }
+      const start = x - (align === 'right' ? layout.width : align === 'center' ? layout.width/2 : 0)
+      ctx.textAlign = 'left'
+      for (const { run, font, offset } of layout.parts) {
+        ctx.font = font
+        ctx.fillText(run,start+offset,y)
+      }
+      return
+    }
     ctx.font = `${weight} ${size}px ${family}`
     const measured = ctx.measureText(value).width
     if (measured > room) ctx.font = `${weight} ${size*room/measured}px ${family}`
-    ctx.fillStyle = ink
+    if (sign.role === 'platform') {
+      const m = ctx.measureText(value)
+      y += ((m.actualBoundingBoxAscent ?? 0) - (m.actualBoundingBoxDescent ?? 0))/2
+    }
     ctx.fillText(value,x,y)
   }
 

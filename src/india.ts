@@ -76,8 +76,11 @@ function pune({ name, name2 }: Sign) {
   const city = label('पुणे महानगरपालिका','Noto Serif Devanagari',11,0,true)
   const main = label(name.trim(),'Noto Serif Devanagari',29,0,true)
   const second = label(name2?.trim() ?? '','Noto Serif Devanagari',29,0,true)
-  const rule = 20+city.ascent+city.descent
-  const h = rule+42+main.ascent+main.descent+(second.width ? 13+second.ascent+second.descent : 0)
+  const headline = 23+city.ascent
+  const rule = headline+city.descent+9
+  const first = rule+15+main.ascent
+  const last = first+main.descent+(second.width ? 13+second.ascent+second.descent : 0)
+  const h = last+31
   const w = Math.max(h*2.5,Math.max(city.width,main.width,second.width)+h*.66)
   const d = drawing(w,h,.42)
   const violet = '#774d9c'
@@ -86,10 +89,10 @@ function pune({ name, name2 }: Sign) {
     polygon(d,[[inset,h/2],[x,inset],[w-x,inset],[w-inset,h/2],[w-x,h-inset],[x,h-inset]],
       inset === 0 || inset === 11 ? white : violet,!inset)
   }
-  center(d,city,16+city.ascent)
+  center(d,city,headline)
   rect(d,h*.33,rule,w-h*.66,1,0,white)
-  center(d,main,rule+15+main.ascent)
-  center(d,second,h-27-second.descent)
+  center(d,main,first)
+  center(d,second,last-second.descent)
   return d
 }
 

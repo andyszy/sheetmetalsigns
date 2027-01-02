@@ -24,9 +24,11 @@ faces = [
     ("cabin", 700, "Cabin Bold"),
     ("cinzel", 600),
     ("dinish", 600),
+    ("dinish-condensed", 600),
     ("encode-sans-condensed", 500),
     ("gothic-a1", 700),
     ("libre-baskerville", 700),
+    ("noto-naskh-arabic", 700),
     ("noto-sans-sundanese", 600),
     ("noto-serif-devanagari", 700),
     ("oswald", 600),
@@ -34,6 +36,7 @@ faces = [
     ("overpass", 600),
     ("roboto", 800),
     ("roboto-slab", 600),
+    ("roboto-slab", 900, "Roboto Slab Black"),
     ("stardos-stencil", 400),
     ("teko", 400, "Teko Regular"),
     ("teko", 600),
@@ -70,7 +73,9 @@ for slug, weight, *name in faces:
         parts = ["devanagari"]
     if slug == "barlow":
         parts.append("vietnamese")
-    if slug in ("stardos-stencil", "dinish"):
+    if slug == "noto-naskh-arabic":
+        parts = ["arabic"]
+    if slug in ("stardos-stencil", "dinish", "dinish-condensed"):
         parts = ["latin"]
     if slug == "overpass":
         parts += ["cyrillic", "cyrillic-ext"]
@@ -137,6 +142,31 @@ A reusable photograph, a municipal recommendation or an installed font is not pe
 to distribute a font or trace a modern redraw. If rights are unclear, use an identified
 open substitute or independently draw lettering from cleared references and retain its
 source and provenance. Label approximations as such; never present them as official fonts.
+
+### Typography review before release
+
+Give new or changed lettering a separate high-effort ("extra hard") visual review.
+For uncertain matches or batches, get an independent second read (for example,
+Opus 5.6) of the photographs and renders before sharing the proposed font names.
+Ask what differs, not whether the proposal looks good. Resolve disagreements
+against the source, not by model vote.
+
+1. Record the installation, date and source. Distinguish a same-name photo from
+   a related plate or a specification. A dated example is not a current standard.
+2. Record the distinctive features of each line and script before selecting a
+   face. Render the exact inscription after fonts load. Compare at least three
+   candidates (including the existing face when revising) at
+   equal visible letter height, checking distinctive glyphs (a, g, l, sharp S,
+   digits and punctuation), joins, stroke weight, proportions and terminals.
+3. Compare the whole plate at matched blade height and at thumbnail size. Check
+   ink margins, baselines, descenders, tracking, word gaps, rules and markers.
+   Measure line width relative to cap height and plate aspect ratio where the
+   photo allows. Investigate discrepancies above 10% rather than letting the
+   plate grow to hide a poor fit. Check short and long edits, actual PNG output
+   and local-font fallbacks.
+4. Keep a private before/after proof and note remaining differences, including
+   anything an oblique or blurry photo cannot establish. Passing fit tests do
+   not establish likeness. Fix visible mismatches before publishing.
 
 ## Inventory
 

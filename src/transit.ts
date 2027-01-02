@@ -20,8 +20,24 @@ const preferred: Partial<Record<TransitSystem, string>> = {
   'la-metro': '"Scala Sans", "FF Scala Sans", ',
 }
 
+export function berlinVariant(text: string) {
+  switch (text.trim().toLowerCase()) {
+    case 'yorckstraße': return 'yorck'
+    case 'parchimer allee': return 'parchimer'
+  }
+}
+
 export function transitFont(system: TransitSystem, text: string): { family: string; weight: number; fonts: Font[] } {
   switch (system) {
+    case 'berlin': {
+      // Visual approximations of two different U7 installations, not BVG specifications.
+      const variant = berlinVariant(text)
+      const face = variant === 'parchimer' ? 'Encode Sans Condensed' : 'DINish'
+      const { fonts } = coverage(text.normalize('NFC'),face)
+      const local = variant === 'yorck' ? '"Comic Sans MS", ' : ''
+      const weight = variant === 'yorck' ? 700 : variant === 'parchimer' ? 500 : 600
+      return { family: local + fonts.map(f => `"${f.family}", `).join('') + 'sans-serif', weight, fonts }
+    }
     case 'nyc': case 'bart': case 'chicago': case 'vienna':
       return { family: helvetica, weight: 700, fonts: [] }
     case 'caltrain':
@@ -47,8 +63,8 @@ export function transitFont(system: TransitSystem, text: string): { family: stri
       return { family: `Helvetica, "Helvetica Neue", "Source Sans 3", ${chinese}sans-serif`, weight: song.weight, fonts }
     }
     case 'mrt': case 'bangkok': case 'metro': case 'muni': case 'vta': case 'skyline':
-    case 'mexico-city': case 'stockholm': case 'prague': case 'la-metro': case 'warsaw': case 'berlin': {
-      const face = system === 'la-metro' || system === 'berlin' ? 'DINish'
+    case 'mexico-city': case 'stockholm': case 'prague': case 'la-metro': case 'warsaw': {
+      const face = system === 'la-metro' ? 'DINish'
         : system === 'metro' || system === 'mrt' ? 'Barlow Condensed'
         : system === 'stockholm' || system === 'prague' || system === 'warsaw' ? 'Overpass' : 'Barlow'
       const { fonts } = coverage(text.normalize('NFC'),face)

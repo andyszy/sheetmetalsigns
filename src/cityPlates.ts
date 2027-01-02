@@ -1,4 +1,4 @@
-import { center, drawing, frame, panel, plate, rect } from './drawing.js'
+import { center, drawing, frame, panel, path, plate, polygon, rect } from './drawing.js'
 import { label } from './fonts.js'
 import type { Sign } from './names.js'
 
@@ -18,11 +18,18 @@ function surabaya({ name, name2 }: Sign) {
   const street = label(name.trim().toUpperCase(),'Teko Regular',30,.035)
   const former = label(name2?.trim().toUpperCase() ?? '','Teko Regular',11,.055)
   const ink = '#494447'
-  const d = plate(Math.max(330,street.width+60,former.width+60),86,.32,'#fffaf2',1)
-  frame(d,3,ink,6)
-  frame(d,10,ink,1.4,9)
-  center(d,street,former.width ? 52 : 58,ink)
-  center(d,former,70,ink)
+  const w = Math.max(330,street.width+60,former.width+60)
+  const d = plate(w,86,.32,ink,1)
+  const edge = (inset: number, r: number) =>
+    `M${inset+r} ${inset} H${w-inset-r} a${r} ${r} 0 0 0 ${r} ${r}
+     V${86-inset-r} a${r} ${r} 0 0 0 ${-r} ${r}
+     H${inset+r} a${r} ${r} 0 0 0 ${-r} ${-r}
+     V${inset+r} a${r} ${r} 0 0 0 ${r} ${-r}Z`
+  path(d,edge(6,9),'#fffaf2')
+  path(d,edge(9,12),ink,1.2)
+  for (const x of [14,w-14]) for (const y of [14,72]) rect(d,x-1.5,y-1.5,3,3,1.5,ink)
+  center(d,street,former.width ? 55 : 58,ink)
+  center(d,former,72,ink)
   return d
 }
 
@@ -87,27 +94,29 @@ function lima({ name }: Sign) {
 }
 
 function lagos({ name }: Sign) {
-  const street = label(name.trim().toUpperCase(),'Oswald Bold',33)
+  const street = label(name.trim().toUpperCase(),'Roboto',35,-.025)
   const yellow = '#ffec22'
   const d = plate(Math.max(218,street.width+22),66,.2,yellow,0)
   rect(d,0,7,d.width,52,0,'#854533')
-  center(d,street,49,yellow)
+  center(d,street,50.5,yellow)
   return d
 }
 
 function darEsSalaam({ name }: Sign) {
-  const street = label(name.trim().toUpperCase(),'Oswald',31)
+  const street = label(name.trim().toUpperCase(),'Barlow Condensed',41,-.018)
   const d = plate(Math.max(204,street.width+42),62,.16,'#eca62c',2)
   const ink = '#201d1b'
-  rect(d,5,5,d.width-22,52,1,ink,1.5)
-  center(d,street,46,ink,d.width/2-6)
+  rect(d,4,4,d.width-20,54,6,ink,1.5)
+  center(d,street,51.5,ink,d.width/2-6)
   return d
 }
 
 function nairobi({ name }: Sign) {
-  const street = label(name.trim().toUpperCase(),'Barlow Condensed',28,.04)
-  const d = plate(Math.max(280,street.width+58),46,.15,'#fff9ed',0)
-  center(d,street,37,'#283f68')
+  const street = label(name.trim().toUpperCase(),'Barlow Condensed',26,.04)
+  const w = Math.max(280,street.width+58), x = w/2
+  const d = drawing(w,46,.15,20)
+  polygon(d,[[0,20],[x-12,20],[x-12,0],[x+12,0],[x+12,20],[w,20],[w,66],[0,66]],'#fff9ed',true)
+  center(d,street,59,'#283f68')
   return d
 }
 
@@ -130,7 +139,7 @@ function accra({ name }: Sign) {
 
 function addisAbaba({ name, name2 }: Sign) {
   const local = label(name.trim(),'Overpass',24,0,true)
-  const latin = label(name2?.trim() ?? '','Oswald',23,.02)
+  const latin = label(name2?.trim() ?? '','Archivo Narrow',23,.02)
   const h = local.ascent+local.descent+30+(latin.width ? 34 : 0)
   const d = plate(Math.max(252,local.width+34,latin.width+34),h,.3,'#fafafa',0)
   frame(d,2,'#90a8c4',4)
