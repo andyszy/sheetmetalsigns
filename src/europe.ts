@@ -1,5 +1,5 @@
 import { center, drawing, frame, panel, path, plate, polygon, put, rect, type Drawing } from './drawing.js'
-import { label } from './fonts.js'
+import { coverage, label } from './fonts.js'
 import { inscription } from './inscription.js'
 import type { Sign } from './names.js'
 
@@ -130,24 +130,242 @@ function bologna({ name }: Sign) {
   return d
 }
 
+// The simplified one-colour arms, traced by eye from a photographed plate, ten units to the millimetre.
+function madridArms(d: Drawing, x: number, y: number, field: string) {
+  const draw = (data: string, color = white) => path(d,data,color,0,x,y,.1)
+  let crown = 'M105 205V122Q100 86 52 82Q58 58 95 62Q104 72 122 78Q124 90 140 96Q142 110 160 112Q166 126 182 134'
+  for (const c of [252,389,526]) {
+    crown += `Q${c-52} 126 ${c-46} 112Q${c-28} 108 ${c-28} 92Q${c-10} 88 ${c} 58`
+      + `Q${c+10} 88 ${c+28} 92Q${c+28} 108 ${c+46} 112Q${c+52} 126 ${c+69} 134`
+  }
+  draw(crown+'Q612 126 618 112Q636 110 638 96Q654 90 656 78Q674 72 683 62Q720 58 726 82Q678 86 673 122V205Z')
+  for (const top of [208,244,280]) rect(d,x+9.6,y+top/10,58.6,3.2,1.6,white)
+  draw('M105 308H673V800C673 940 540 985 389 985S105 940 105 800Z')
+  // Crown piercings and jewels, then the seven stars of the border.
+  for (const c of [150,220,286,354,422,490,558,628]) draw(`M${c-16} 150Q${c} 172 ${c+16} 150Q${c+14} 176 ${c} 176T${c-16} 150Z`,field)
+  for (const c of [252,526]) draw(`M${c-52} 246Q${c-34} 260 ${c-52} 274H${c+52}Q${c+34} 260 ${c+52} 246Z M${c-34} 260Q${c} 236 ${c+34} 260Q${c} 284 ${c-34} 260Z`,field)
+  for (const c of [165,340,438,613]) draw(`M${c-5} 246H${c+5}V274H${c-5}Z`,field)
+  for (const [sx,sy] of [[152,358],[389,358],[626,358],[152,582],[626,582],[152,808],[626,808]]) {
+    draw(`M${sx} ${sy-20}L${sx+17} ${sy+10}H${sx-17}Z M${sx} ${sy+20}L${sx-17} ${sy-10}H${sx+17}Z`,field)
+  }
+  draw('M203 408H575V798H203Z M205 830H573Q530 882 389 882T205 830Z',field)
+  // Strawberry tree, and the bear standing against it.
+  draw('M389 414C470 414 516 450 516 496S470 578 420 578V770Q420 790 432 800H346Q362 790 362 770V578C300 578 262 542 262 496S308 414 389 414Z')
+  draw('M422 594Q424 576 440 580L452 588Q466 578 476 586Q494 588 490 604L486 624Q510 672 514 706Q536 742 528 764Q524 780 536 800H456Q452 744 432 708L416 676Q412 664 426 660L436 650L428 622Q414 612 422 594Z')
+}
+
+const madridTypes = /^((?:CALLE|PLAZA|AVENIDA|PASEO|GLORIETA|RONDA|CUESTA|TRAVES[IÍ]A|CAMINO|CARRERA|CARRETERA|COSTANILLA|PASAJE|PASADIZO|CALLEJ[OÓ]N|PLAZUELA|PUERTA|BULEVAR|PARQUE|JARD[IÍ]N(?:ES)?|(?:CAVA|CORREDERA)(?=(?: ALTA| BAJA)? DE))(?: (?:ALTA|BAJA)(?= DE))?(?: (?:DE LAS|DE LOS|DE LA|DEL|DE))?) (.+)$/
+
+// Plates spell the street type out, so everyday abbreviations are expanded.
+function madridParts(name: string) {
+  const full = capitals(name).normalize('NFC').replace(/^(C\/|AVDA\.?|AVD\.|AV\.|PZA\.?|PL\.|P[º°]\.?) ?(?=\S)/,(_,short: string) =>
+    short[0] === 'C' ? 'CALLE ' : short[0] === 'A' ? 'AVENIDA ' : /^P[º°]/.test(short) ? 'PASEO ' : 'PLAZA ')
+  const [, kind = '', street = full] = madridTypes.exec(full) ?? []
+  return { kind, street }
+}
+
 function madrid({ name }: Sign) {
-  const words = capitals(name).match(/^(CALLE DE LA|CALLE DEL|CALLE DE|PLAZA DE|CALLE|PLAZA) (.+)$/)
-  const w = 192
-  const d = drawing(w,w,.6)
-  panel(d,'#fffbea')
-  const blue = '#214e85', ochre = '#d19432', x = w/2
-  frame(d,5,blue,4)
-  frame(d,10,ochre,2)
-  // A hand-painted city gate with terracotta rooftops and a low sun.
-  rect(d,x+18,19,27,27,13.5,'#edb449')
-  path(d,'M-69 0Q-48 -11 -31 -7L0 -22L32 -8Q49 -16 69 0Z','#8b9e68',0,x,76)
-  path(d,'M-52 0V-15H-32V-30H-19V-22H19V-30H32V-15H52V0Z','#e6bc7e',0,x,76)
-  path(d,'M-56 -15L-46 -23L-34 -15ZM-36 -30L-25 -46L-15 -30ZM-19 -22L0 -34L19 -22ZM15 -30L25 -46L36 -30ZM34 -15L46 -23L56 -15Z','#ae5237',0,x,76)
-  path(d,'M-9 0V-10A9 9 0 0 1 9 -10V0ZM-28 -22H-23V-12H-28ZM23 -22H28V-12H23ZM-42 -10H-37V-4H-42ZM37 -10H42V-4H37Z',blue,0,x,76)
-  rect(d,x-70,76,140,2,1,blue)
-  inscription(d,words?.[1] ?? '',112,16,156,blue)
-  inscription(d,words?.[2] ?? capitals(name),words ? 157 : 140,28,158,blue)
-  tiles(d,64)
+  // City model of 2013: Pantone 2757 C, 250 mm high, 450 to 1200 mm wide in 50 mm steps.
+  const blue = '#001e60', edge = 153, margin = 45
+  const { kind, street } = madridParts(name)
+  const run = (value: string, cap: number) => {
+    const face = coverage(value,'Madrid Enamel').missing ? 'Barlow Condensed' : 'Madrid Enamel'
+    const full = label(value,face,cap)
+    return label(value,face,cap*Math.min(1,(1200-edge-margin)/full.width))
+  }
+  const top = run(kind,48), main = run(street,70)
+  const w = Math.min(1200,Math.max(450,Math.ceil((edge+Math.max(top.width,main.width)+margin)/50)*50))
+  const d = plate(w,250,.25,white,3)
+  rect(d,6,6,w-12,238,1,blue)
+  frame(d,.6,'#00000030',1.2,2.4)
+  for (const x of w > 700 ? [17,w/2,w-17] : [17,w-17]) {
+    for (const y of [17,233]) {
+      rect(d,x-4,y-4,8,8,4,'#b9bec6')
+      path(d,'M-2.2 0H2.2M0 -2.2V2.2','#4c525c',1.1,x,y)
+    }
+  }
+  madridArms(d,39,kind ? 44 : 73,blue)
+  put(d,top,edge-4,92,white)
+  put(d,main,edge-6,kind ? 204 : 160,white)
+  return d
+}
+
+// Real plaques illustrate their own street. These four invented scenes follow the kinds that recur among them.
+const brush = (d: Drawing) => (data: string, color: string, x = 0, y = 0, scale = 1, stroke = 0) => path(d,data,color,stroke,x,y,scale)
+
+function shrubs(d: Drawing, places: [number, number, number][]) {
+  const draw = brush(d)
+  for (const [x,y,scale] of places) {
+    draw('M-16 0Q-20 -6 -13 -8Q-13 -14 -6 -12Q-1 -18 5 -12Q12 -14 13 -7Q20 -5 16 0Z','#7f9862',x,y,scale)
+    draw('M-10 -2Q-12 -6 -7 -7M-3 -3Q-5 -9 1 -10M6 -2Q4 -7 10 -7','#46674b',x,y,scale,1.3)
+  }
+}
+
+// The Puerta de Alcalá beyond an avenue of poplars.
+function madridAvenue(d: Drawing) {
+  const draw = brush(d)
+  draw('M4 112Q40 96 78 104Q120 92 164 103Q204 95 236 110V143Q180 139 120 142T4 142Z','#dcd99a')
+  draw('M4 124Q50 108 96 118Q140 128 236 116V143Q180 139 120 142T4 142Z','#b9c283')
+  draw('M112 104H128Q134 122 176 141Q120 143 66 141Q106 122 112 104Z','#e3b98a')
+  draw('M116 106Q112 124 86 141M124 106Q130 124 152 141','#c48f62',0,0,1,.8)
+  // Sepia stonework, five bays: three arches between two square doorways.
+  draw('M-38 0V-27H-14V-31H14V-27H38V0Z','#ecc9ae',120,106)
+  draw('M-40 -27H-14V-29.5H-40ZM14 -27H40V-29.5H14ZM-15 -31H15V-34H-15ZM-10 -34L0 -40L10 -34Z','#c98f72',120,106)
+  draw('M-4 0V-16A4 4 0 0 1 4 -16V0ZM-21 0V-14A4 4 0 0 1 -13 -14V0ZM13 0V-14A4 4 0 0 1 21 -14V0ZM-34 0V-13H-28V0ZM28 0V-13H34V0Z','#94604f',120,106)
+  draw('M-38 -23H-14M14 -23H38M-25 0V-27M-9.5 0V-31M9.5 0V-31M25 0V-27M-38 0V-27M38 0V-27','#b07a60',120,106,1,.7)
+  draw('M-32 -29.5V-33M-20 -29.5V-33M20 -29.5V-33M32 -29.5V-33M-6 -36V-40M6 -36V-40','#b07a60',120,106,1,1.3)
+  // Poplars shrink towards the gate, so the far ones go down first.
+  const poplar = 'M0 -100L4 -90L3 -87L8 -78L6 -75L11 -64L8 -61L13 -49L10 -46L14 -35L10 -31L12 -22L6 -18L0 -14L-7 -18L-12 -23L-9 -31L-14 -36L-10 -46L-13 -50L-8 -60L-11 -65L-6 -75L-8 -79L-3 -87L-4 -91Z'
+  const shade = 'M0 -100L4 -90L3 -87L8 -78L6 -75L11 -64L8 -61L13 -49L10 -46L14 -35L10 -31L12 -22L6 -18L0 -14L3 -26L0 -36L4 -46L0 -58L3 -70L0 -80L2 -90Z'
+  const strokes = 'M-2 -84L-5 -78M-1 -72L-7 -64M-3 -60L-9 -51M-1 -48L-9 -38M-3 -34L-8 -26M5 -70L8 -65M5 -54L10 -47M5 -36L10 -29M3 -24L7 -20'
+  for (const [away,foot,scale] of [[50,110,.62],[64,116,.8],[81,124,1],[100,134,1.2]]) {
+    for (const x of [120-away,120+away]) {
+      draw('M-1.6 -18H1.6L2.4 0H-2.4Z','#a48f78',x,foot,scale)
+      draw(poplar,'#8fa777',x,foot,scale)
+      draw(shade,'#5f8064',x,foot,scale)
+      draw(strokes,'#3f5f4c',x,foot,scale,.9)
+      draw('M-9 1Q0 -2 12 1Q2 4 -9 1Z','#8d9c62',x,foot,scale)
+    }
+  }
+  shrubs(d,[[30,142,1],[58,142,.7],[186,142,.75],[212,142,1.05]])
+}
+
+function madridTree(d: Drawing) {
+  const draw = brush(d)
+  draw('M40 142Q76 126 120 128Q168 126 202 142Z','#c9cf8f')
+  draw('M66 142Q100 133 140 135T186 142Z','#a9b877')
+  draw('M106 138Q116 120 112 102Q102 88 82 82L84 77Q102 80 114 90L110 58L116 57L122 86Q134 72 154 66L156 71Q138 80 129 100Q127 122 138 138Q122 134 106 138Z','#b9783f')
+  draw('M124 90Q134 77 148 71M128 98Q124 120 133 136M121 100Q123 118 119 134','#7d4a26',0,0,1,1.3)
+  // Leaves and almond blossom spiral out from the crown, so every render matches.
+  const spray = (count: number, turn: number, visit: (x: number, y: number, i: number) => void) => {
+    for (let i = 1; i <= count; i++) {
+      const reach = Math.sqrt(i/count), a = i*2.39996+turn
+      visit(Math.round((119+62*reach*Math.cos(a))*10)/10,Math.round((58+42*reach*Math.sin(a))*10)/10,i)
+    }
+  }
+  let dark = '', light = '', petals = '', hearts = ''
+  spray(110,0,(x,y,i) => {
+    const leaf = `M${x-5} ${y+2}q4-7 10-5q-2 7-10 5z`
+    if (i%2) dark += leaf; else light += leaf
+  })
+  spray(54,1.1,(x,y) => {
+    // Five round petals, each an arc between the corners of a pentagon.
+    petals += `M${x} ${(y-2.6).toFixed(1)}`+['2.5 1.8','-.9 2.9','-3.1 0','-.9-2.9','2.4-1.8'].map(side => `a1.6 1.6 0 1 1 ${side}`).join('')+'z'
+    hearts += `M${x-1.1} ${y}h2.2`
+  })
+  draw(dark,'#5f8064')
+  draw(light,'#9db27f')
+  draw(petals,'#f6dcd8')
+  draw(petals,'#c98a8a',0,0,1,.35)
+  draw(hearts,'#b5535a',0,0,1,2.2)
+}
+
+function madridFountain(d: Drawing) {
+  const draw = brush(d)
+  draw('M4 118Q60 110 120 112T236 118V142H4Z','#ead0a4')
+  // Low houses close the square behind the fountain.
+  for (const [x,w,h,wall] of [[8,44,46,'#f0cf7c'],[52,34,36,'#efd9cb'],[156,32,38,'#f3e2b4'],[188,44,48,'#e9b79c']] as [number,number,number,string][]) {
+    draw(`M${x} 118V${118-h}H${x+w}V118Z`,wall)
+    draw(`M${x-3} ${118-h}L${x+4} ${109-h}H${x+w-4}L${x+w+3} ${118-h}Z`,'#c0694a')
+    let panes = ''
+    for (let i = 0; i < 3; i++) for (let y = 126-h; y < 112; y += 15) panes += `M${x+w*(i+.5)/3-2.6} ${y}h5.2v8h-5.2Z`
+    draw(panes,'#5d6f7d')
+  }
+  draw('M46 142Q48 124 120 124T194 142Z','#d5b483')
+  draw('M66 122H174L168 138H72Z','#c9cbc6')
+  draw('M140 122H174L168 138H146Z','#a5aaa8')
+  draw('M62 117H178V123H62Z','#e2e3dd')
+  draw('M72 118H168V120H72Z','#6f9dbb')
+  draw('M112 118L115 92H125L128 118Z','#c9cbc6')
+  draw('M90 84H150Q144 96 120 96T90 84Z','#d8dad5')
+  draw('M124 95Q143 95 150 84H138Q134 92 124 95Z','#a5aaa8')
+  draw('M116 84L118 62H122L124 84Z','#c9cbc6')
+  draw('M104 58H136Q132 66 120 66T104 58Z','#d8dad5')
+  draw('M120 34Q127 44 124 50L126 58H114L116 50Q113 44 120 34Z','#c9cbc6')
+  draw('M106 59Q98 62 96 84M134 59Q142 62 144 84M92 85Q80 90 78 117M148 85Q160 90 162 117M100 88Q92 94 91 117M140 88Q148 94 149 117','#7fb0cf',0,0,1,1.6)
+  draw('M66 122H174M72 138H168','#7c817f',0,0,1,.7)
+  shrubs(d,[[26,142,1],[214,142,1]])
+}
+
+function madridBalconies(d: Drawing) {
+  const draw = brush(d)
+  // One vanishing point: size 1 is the near edge of the tile, 0 is the horizon.
+  const at = (side: number, size: number, up: number) => `${(120+side*116*size).toFixed(1)} ${(100-up*size).toFixed(1)}`
+  const quad = (side: number, near: number, far: number, low: number, high: number) =>
+    `M${at(side,near,low)}L${at(side,far,low)}L${at(side,far,high)}L${at(side,near,high)}Z`
+  draw('M4 142L108 104H132L236 142Z','#e6cfa6')
+  draw('M4 142L108 104H111L44 142ZM236 142L132 104H129L196 142Z','#c9bfae')
+  draw('M108 105V70H132V105Z','#efd9cb')
+  draw('M112 70V52H128V70ZM110 52L120 36L130 52Z','#c0694a')
+  draw('M116 66V60A4 4 0 0 1 124 60V66ZM115 105V90A5 5 0 0 1 125 90V105Z','#7a4a3c')
+  draw('M120 37V29M117 32H123','#7a4a3c',0,0,1,1)
+  const walls = [['#f0cf7c','#e9b79c','#f3e2b4'],['#e6a98a','#f3e2b4','#e8c36a']]
+  for (const [i,side] of [-1,1].entries()) {
+    for (const [j,[near,far,high]] of [[1,.6,86],[.6,.32,98],[.32,.105,92]].entries()) {
+      draw(quad(side,near,far,-42,high),walls[i][j])
+      draw(quad(side,near,far,high-1,high+5),'#b3583d')
+      draw(quad(side,near,far,-42,-31),'#b9a48c')
+      let panes = '', rails = ''
+      for (const bay of [.08,.4,.72]) {
+        const a = near+(far-near)*bay, b = near+(far-near)*(bay+.2)
+        for (const up of [2,30,58]) {
+          panes += quad(side,a,b,up,up+19)
+          rails += `M${at(side,a+.012,up)}L${at(side,b-.012,up)}M${at(side,a+.012,up+7)}L${at(side,b-.012,up+7)}`
+        }
+        panes += quad(side,a,b,-38,-8)
+      }
+      draw(panes,'#596a63')
+      draw(rails,'#2c3338',0,0,1,near > .5 ? 1.1 : .6)
+    }
+  }
+}
+
+// Only the whole name counts: Rosa Luxemburgo is no rose, nor Loreto Prado a meadow.
+const madridTrees = /^(ALMENDROS?|OLMOS?|OLIVOS?|OLIVAR|GRANADOS?|ESPINOS?|ACACIAS?|CASTAÑOS?|NARANJOS?|LIM[OÓ]N|LIMONEROS?|HIGUERAS?|NOGAL(ES)?|PINOS?|ROBLES?|ENCINAS?|MADROÑOS?|[AÁ]RBOL(ES)?|PRIMAVERA|FLOR(ES)?|ROSAS?)( ALTA| BAJA)?$/
+function madridScene(kind: string, street: string) {
+  if (madridTrees.test(street)) return madridTree
+  if (/^(PASEO|AVENIDA|RONDA|CAMINO|CARRETERA|PARQUE|JARD)/.test(kind) || /^(ALAMEDA|HUERTAS?|JARDINES|PRADO)$/.test(street)) return madridAvenue
+  if (/^(PLAZA|PLAZUELA|GLORIETA|PUERTA)/.test(kind) || /^(FUENTES?|CAÑOS)( |$)/.test(street)) return madridFountain
+  return madridBalconies
+}
+
+// Ceramic plaques remain in the historic centre: nine white tiles, a scene and brushed capitals.
+function madridTiles({ name }: Sign) {
+  const blue = '#1b2440', room = 218
+  const d = drawing(240,240,.6)
+  panel(d,'#fbf8f1')
+  const run = (value: string, cap: number) => label(value,coverage(value,'Madrid Tile').missing ? 'Libre Baskerville' : 'Madrid Tile',cap)
+  const { kind, street } = madridParts(name)
+  // Long names take two rows, broken at the space nearest the middle.
+  const single = kind ? 38 : 46, spaces = [...street.matchAll(/ /g)].map(m => m.index)
+  const rows = [street]
+  if (spaces.length && run(street,single).width > room*1.6) {
+    const middle = spaces.reduce((a,b) => Math.abs(b-street.length/2) < Math.abs(a-street.length/2) ? b : a)
+    rows.splice(0,1,street.slice(0,middle),street.slice(middle+1))
+  }
+  const two = rows.length > 1, top = d.items.length
+  madridScene(kind,street)(d)
+  // Two rows stay larger than the street type, so the scene gives up the space.
+  if (kind && two) for (const item of d.items.slice(top)) if (item.kind === 'path') {
+    item.x = 120+(item.x-120)*.86
+    item.y = 4+(item.y-4)*.86
+    item.scale *= .86
+  }
+  if (kind) {
+    // The article is smaller than the street type and shares its baseline.
+    const [, type, article = ''] = /^(.+?)(?: (DE.*))?$/.exec(kind)!, gap = article ? 7 : 0
+    const [cap, small, baseline] = two ? [24,18,156] : [29,21,180]
+    const fit = Math.min(1,(room-gap)/(run(type,cap).width+run(article,small).width))
+    const first = run(type,cap*fit), second = run(article,small*fit)
+    const x = (240-first.width-gap-second.width)/2
+    put(d,first,x,baseline,blue)
+    put(d,second,x+first.width+gap,baseline,blue)
+  }
+  const cap = two ? 28 : single
+  const fit = Math.min(1,room/Math.max(...rows.map(row => run(row,cap).width)))
+  const baselines = two ? kind ? [193,230] : [188,226] : [kind ? 228 : 210]
+  rows.forEach((row,i) => center(d,run(row,cap*fit),baselines[i],blue))
+  tiles(d,80)
   return d
 }
 
@@ -435,7 +653,7 @@ function moscow({ name, name2, block }: Sign) {
 }
 
 export const europe = {
-  lisbon, rome, venice, florence, bologna, madrid, barcelona, amsterdam, vienna, prague, budapest,
+  lisbon, rome, venice, florence, bologna, madrid, 'madrid-tiles': madridTiles, barcelona, amsterdam, vienna, prague, budapest,
   copenhagen, stockholm, helsinki, 'helsinki-old': helsinkiOld, brussels, dublin, edinburgh, liverpool, athens, zurich,
   warsaw, szczecin, moscow,
 }

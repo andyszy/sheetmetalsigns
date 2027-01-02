@@ -98,5 +98,7 @@ against the source, not by model vote.
 | Tinos 400 | Version 1.340 | [@fontsource/tinos 5.3.1](https://www.npmjs.com/package/@fontsource/tinos/v/5.3.1) | [OFL 1.1](fonts/tinos-OFL.txt) | None | latin, unchanged | 17,848 |
 | Tinos 400 | Version 1.340 | [@fontsource/tinos 5.3.1](https://www.npmjs.com/package/@fontsource/tinos/v/5.3.1) | [OFL 1.1](fonts/tinos-OFL.txt) | None | latin-ext, unchanged | 76,348 |
 | Helsinki Enamel 400 | 1.000 | [Original outlines](scripts/helsinki.py) | [MIT](LICENSE) | None | Uppercase street lettering | 2,104 |
+| Madrid Enamel 400 | 1.000 | [Original outlines](scripts/madrid.py) | [MIT](LICENSE) | None | Uppercase street lettering | 2,320 |
+| Madrid Tile 400 | 1.000 | [Original outlines](scripts/madrid_tiles.py) | [MIT](LICENSE) | None | Uppercase street lettering | 2,596 |
 | Daikonic Transit Sans 250–600 | Release 1.5.12 | [Daikonic](https://github.com/daikonic-org/transit-typeface/tree/e6b207f7d5293cecdfa1f0994ee2da0b1b779454/releases/1.5.12/sans/WOFF2) | [OFL 1.1](fonts/DaikonicTransitSans-OFL.txt), [NOTICE](fonts/DaikonicTransitSans-NOTICE.txt) | Railway | upright variable, unchanged | 70,416 |
 | MetroSong TC 600 | 2.003-H1 | [MetroSong](https://github.com/hekuo5310/MetroSong/blob/557149fe6073bdefd5ac8997a66ca115c5635016/fonts/MetroSongTC-Medium.ttf) | [OFL 1.1](fonts/MetroSong-OFL.txt) | None | WOFF2 compression only | 4,046,008 |

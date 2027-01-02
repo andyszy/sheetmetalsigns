@@ -7,7 +7,9 @@ from string import digits, punctuation
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
-from helsinki import build_enamel
+from helsinki import build_helsinki
+from madrid import build_madrid
+from madrid_tiles import build_tiles
 
 out = Path("fonts")
 out.mkdir(exist_ok=True)
@@ -110,13 +112,16 @@ for slug, weight, *name in faces:
         rfn = "Stardos" if reserved and slug == "stardos-stencil" else "Encode Sans" if reserved and slug == "encode-sans-condensed" else "See license" if reserved else "None"
         rows.append(f"| {family} {weight} | {revision} | {source} | [{license_name}]({license_path}) | {rfn} | {change} | {dest.stat().st_size:,} |")
 
-enamel = out / "helsinki-enamel.woff2"
-build_enamel(enamel)
-font = TTFont(enamel)
-cmap = sorted(font.getBestCmap().items())
-metrics[enamel.name] = ["Helsinki Enamel", 400, font["head"].unitsPerEm,
-                        "".join(chr(c) for c, _ in cmap), [font["hmtx"][g][0] for _, g in cmap]]
-rows.append(f"| Helsinki Enamel 400 | 1.000 | [Original outlines](scripts/helsinki.py) | [MIT](LICENSE) | None | Uppercase street lettering | {enamel.stat().st_size:,} |")
+for name, slug, build in [("helsinki-enamel", "helsinki", build_helsinki), ("madrid-enamel", "madrid", build_madrid),
+                          ("madrid-tile", "madrid_tiles", build_tiles)]:
+    enamel = out / f"{name}.woff2"
+    build(enamel)
+    font = TTFont(enamel)
+    family = font["name"].getDebugName(1)
+    cmap = sorted(font.getBestCmap().items())
+    metrics[enamel.name] = [family, 400, font["head"].unitsPerEm,
+                            "".join(chr(c) for c, _ in cmap), [font["hmtx"][g][0] for _, g in cmap]]
+    rows.append(f"| {family} 400 | 1.000 | [Original outlines](scripts/{slug}.py) | [MIT](LICENSE) | None | Uppercase street lettering | {enamel.stat().st_size:,} |")
 
 transit = out / "DaikonicTransitSans-VF.woff2"
 source = "https://github.com/daikonic-org/transit-typeface/tree/e6b207f7d5293cecdfa1f0994ee2da0b1b779454/releases/1.5.12/sans/WOFF2"

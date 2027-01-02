@@ -1,7 +1,7 @@
 import { openSync } from 'fontkit'
 import { afterEach, expect, it, vi } from 'vitest'
 import { examples } from '../demo/signs.js'
-import { draw, fontsFor, loadFonts, loadTransitFonts, toSVG, transitFont } from '../src/index.ts'
+import { draw, fontsFor, loadFonts, loadTransitFonts, measure, toSVG, transitFont } from '../src/index.ts'
 import { metrics, syllables } from '../src/advances.ts'
 import { generic } from '../src/world.ts'
 
@@ -67,6 +67,54 @@ it('sets the historic Helsinki strips in enamel capitals without changing modern
   const font = face(enamel.file)
   expect([...'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ0123456789-'].every(ch => font.hasGlyphForCodePoint(ch.codePointAt(0)))).toBe(true)
   expect(toSVG('helsinki',sign)).toContain('SMS Arimo Bold')
+})
+
+it('sets the Madrid plate in its own capitals at the city’s sizes', () => {
+  const sizes = name => { const { width, height } = measure('madrid',{name}); return [width,height].map(m => Math.round(m*1000)) }
+  expect(toSVG('madrid',{name:'Calle de la Maestra Justa Freire'})).toMatch(/>CALLE DE LA<.*>MAESTRA JUSTA FREIRE</)
+  expect(toSVG('madrid',{name:'Gran Vía'})).toContain('>GRAN VÍA<')
+  const lines = name => [...toSVG('madrid',{name}).matchAll(/>([^<>]+)<\/text>/g)].map(([,line]) => line)
+  expect(lines('C/ de Alcalá')).toEqual(['CALLE DE','ALCALÁ'])
+  expect(lines('Avda. de la Albufera')).toEqual(['AVENIDA DE LA','ALBUFERA'])
+  expect(lines('Corredera Baja de San Pablo')).toEqual(['CORREDERA BAJA DE','SAN PABLO'])
+  expect(lines('Cava Baja')).toEqual(['CAVA BAJA'])
+  expect(sizes('Plaza de Cibeles')).toEqual([450,250])
+  const [wide] = sizes('Calle del General Kirkpatrick')
+  expect(wide).toBeGreaterThan(450)
+  expect(wide % 50).toBe(0)
+  expect(sizes('Calle de '+'Nuestra Señora de la Concepción '.repeat(4))).toEqual([1200,250])
+  const [enamel] = fontsFor('madrid',{name:'Calle de Alcalá'})
+  const font = face(enamel.file)
+  expect([...'ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÜÑÇ0123456789-'].every(ch => font.hasGlyphForCodePoint(ch.codePointAt(0)))).toBe(true)
+  expect(fontsFor('madrid',{name:'Calle de Dvořák'}).map(f => f.family).join()).toContain('Barlow Condensed')
+})
+
+it('letters the Madrid tiles with a smaller article and breaks long names', () => {
+  const sizes = svg => Object.fromEntries([...svg.matchAll(/font-size="([\d.]+)".*?>([^<]+)<\/text>/g)].map(([,size,text]) => [text,Number(size)]))
+  const short = sizes(toSVG('madrid-tiles',{name:'Calle de la Alameda'}))
+  expect(Object.keys(short)).toEqual(['CALLE','DE LA','ALAMEDA'])
+  expect(short['DE LA']).toBeLessThan(short.CALLE)
+  expect(short.ALAMEDA).toBeGreaterThan(short.CALLE)
+  const long = sizes(toSVG('madrid-tiles',{name:'Calle del Doctor Fourquet'}))
+  expect(Object.keys(long)).toEqual(['CALLE','DEL','DOCTOR','FOURQUET'])
+  expect(long.DOCTOR).toBeGreaterThan(long.CALLE)
+  expect(long.FOURQUET).toBe(long.DOCTOR)
+  expect(Object.keys(sizes(toSVG('madrid-tiles',{name:'Corredera Alta de San Pablo'})))).toEqual(['CORREDERA ALTA','DE','SAN PABLO'])
+  for (const style of ['madrid','madrid-tiles']) {
+    const accented = 'Travesía de Alcalá'
+    expect(toSVG(style,{name:accented.normalize('NFD')})).toBe(toSVG(style,{name:accented}))
+  }
+  expect(Object.keys(sizes(toSVG('madrid-tiles',{name:'Gran Vía'})))).toEqual(['GRAN VÍA'])
+  const scene = name => toSVG('madrid-tiles',{name}).split('<text')[0]
+  const [avenue,tree,square,street] = ['Calle de la Alameda','Calle del Almendro','Plaza de Lavapiés','Calle de Cuchilleros'].map(scene)
+  expect(new Set([avenue,tree,square,street]).size).toBe(4)
+  expect(scene('Paseo del Prado')).toBe(avenue)
+  expect(scene('Calle del Árbol')).toBe(tree)
+  expect(scene('Plaza Mayor')).toBe(square)
+  const shapes = svg => [...svg.matchAll(/ d="([^"]+)"/g)].map(([,d]) => d).join()
+  for (const name of ['Calle de Florencia','Calle de Rosa Luxemburgo','Calle de Loreto Prado y Enrique Chicote']) expect(shapes(scene(name))).toBe(shapes(street))
+  expect(fontsFor('madrid-tiles',{name:'Calle del 7 de Julio'}).map(f => f.family)).toEqual(['SMS Madrid Tile'])
+  expect(fontsFor('madrid-tiles',{name:'Calle del Águila'}).map(f => f.family)).toEqual(['SMS Madrid Tile'])
 })
 
 it('centers Bengali lettering using the local face and joined-script shaping', () => {
