@@ -490,20 +490,6 @@ function sydney({ name, block }: Sign) {
   return d
 }
 
-function wellington({ name, name2 }: Sign) {
-  const main = label(name,'Overpass',35)
-  const second = label(name2?.trim() ?? '','Overpass',23)
-  const w = Math.max(234,main.width+55,second.width+55)
-  const d = blade(w,second.width ? 108 : 72,.25,'#133752',4)
-  rect(d,7,7,9,d.height-14,1,'#ffc939')
-  put(d,main,28,52)
-  if (second.width) {
-    rect(d,28,65,w-44,1,0,'#a2c2c8')
-    put(d,second,28,96,'#ffde74')
-  }
-  return d
-}
-
 function capeTown({ name }: Sign) {
   const main = label(caps(name),'Barlow Condensed',46,.062)
   const d = blade(Math.max(204,main.width+34),80,.2,'#f8f7ed',0)
@@ -519,5 +505,5 @@ export const americas = {
   'san-juan': sign => ceramic(sign,false), 'buenos-aires': buenosAires, 'buenos-aires-casa': buenosAires,
   'buenos-aires-blue': sign => buenosAires(sign,true), 'rio-de-janeiro': rio,
   'rio-corner': rioCorner, 'sao-paulo': saoPaulo,
-  sydney, wellington, 'cape-town': capeTown, johannesburg: capeTown,
+  sydney, 'cape-town': capeTown, johannesburg: capeTown,
 } satisfies Record<string, (sign: Sign) => Drawing>

@@ -10,7 +10,7 @@ fabrication specifications.
 [![Street signs from London, Tokyo, Oakland, Stanford, Paris and New York](maker/public/street-signs.png)](https://tactile.earth/signs/)
 
 [Try Sign Maker](https://tactile.earth/signs/) to preview your street on
-174 designs with 386 examples and download a transparent PNG. Local examples appear by default;
+174 designs with 387 examples and download a transparent PNG. Local examples appear by default;
 type a name to compare it across cities, or clear it to restore the examples.
 These are city-inspired illustrations, not exact reproductions of municipal standards.
 For example, Athens uses drawn capitals based on the [Ermou plaque](https://commons.wikimedia.org/wiki/File:Place_name_sign,_Odos_Ermou_(cropped).jpg).
@@ -122,7 +122,7 @@ of a [temporary pedestrian wayfinding trial](https://tenjin.keizai.biz/headline/
 not a citywide standard. Set `block` to a marker such as `#0` or leave it blank.
 
 The regional examples include [Brisbane's CBD blade](https://docs.brisbane.qld.gov.au/standard-drawings/v23-City-Plan/3000-series-Traffic-management/BSD-3102-C-Street-name-plate-setout-sign-code-G5-2.pdf),
-[Auckland's street-name blade](https://at.govt.nz/media/165098/1009-street-name-blade-design-all-other-cbd.pdf)
+[Auckland's](https://rtl.co.nz/product/cs143-206/street-name-blades-auckland-council-acc) and [Wellington's](https://rtl.co.nz/product/cs23-200/street-name-blades-wellington-city-council-wcc) street-name blades
 and [Edmonton's quadrant signs](https://www.edmonton.ca/public-files/assets/document?path=PDF/Guidelines_for_Street_Identification_Signs.pdf).
 Other examples, including Hyderabad, Ahmedabad, Karachi and Lahore, are
 interpretations rather than verified city standards.

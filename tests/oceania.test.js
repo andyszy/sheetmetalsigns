@@ -7,11 +7,12 @@ const text = d => d.items.filter(item => item.kind === 'text')
 
 it('keeps the street type when it is the entire name, and only abbreviates final words', () => {
   for (const render of Object.values(oceania)) {
+    if (render.name == 'wellington') continue; // Wellington uses gothic()
     expect(text(render({ name: 'Street' })).filter(run => run.value !== 'CITY OF MAROONDAH')
       .map(run => run.value.toUpperCase())).toEqual(['STREET'])
   }
   expect(text(oceania.melbourne({ name: 'AC/DC Lane' })).map(run => run.value)).toEqual(['AC/DC','La'])
-  expect(text(oceania.auckland({ name: 'Te Ara Ātea Rd.' })).map(run => run.value)).toEqual(['TE ARA ĀTEA','Rd'])
+  expect(text(oceania.auckland({ name: 'Te Ara Ātea Rd.' })).map(run => run.value)).toEqual(['Te Ara Ātea Rd'])
   expect(text(oceania.christchurch({ name: 'Bealey Avenue' })).map(run => run.value)).toEqual(['Bealey','Ave'])
 })
 

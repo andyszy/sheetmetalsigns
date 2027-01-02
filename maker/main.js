@@ -25,6 +25,7 @@ const arrows = {
   'new-york-downtown': oneWay, istanbul: twoWay, izmir: twoWay, santiago: twoWay,
   talca: twoWay, temuco: twoWay, 'las-condes-el-golf': twoWay,
   'buenos-aires': pedestrian, 'buenos-aires-blue': pedestrian,
+  auckland: twoWay, wellington: twoWay,
 }
 const fields = {
   pune: ['name2', 'Second line'],
@@ -93,7 +94,7 @@ const fields = {
   macau: ['name2', 'Chinese name'],
   dubai: ['name2', 'Arabic name'],
   ...Object.fromEntries(['helsinki', 'brussels', 'dublin', 'athens', 'bangkok', 'taipei',
-    'shanghai', 'mumbai', 'jerusalem', 'wellington']
+    'shanghai', 'mumbai', 'jerusalem']
     .map(id => [id, ['name2', 'Second line']])),
   'rio-de-janeiro': ['name2', 'Biography'],
   vienna: ['district', 'District'],
@@ -319,7 +320,7 @@ function select(id, sample) {
   if (id === 'chennai') add('block', 'Ward', sample?.block)
   if (id === 'rio-de-janeiro') add('block', 'Postal code', sample?.block)
   if (['warsaw', 'krakow', 'poznan', 'ankara', 'szczecin', 'shanghai', 'rio-de-janeiro', 'sao-paulo', 'belo-horizonte',
-    'brisbane', 'korea', 'istanbul', 'santiago-centro', 'temuco'].includes(id)) {
+    'brisbane', 'korea', 'istanbul', 'santiago-centro', 'temuco', 'auckland'].includes(id)) {
     add('from', 'From', sample?.range?.from)
     add('to', 'To', sample?.range?.to)
   }
